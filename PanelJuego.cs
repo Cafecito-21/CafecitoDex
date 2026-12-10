@@ -1,0 +1,611 @@
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Linq;
+using System.IO;
+using System.Collections.Generic;
+using System.Windows.Forms;
+
+internal sealed class PanelJuego : Form {
+    internal static readonly string[] Temas={"Rastreador","Bosque","Medianoche","Ciruela","Café tostado"};
+    internal static readonly Color[] Fondos={Color.FromArgb(24,24,34),Color.FromArgb(23,38,31),Color.FromArgb(22,31,48),Color.FromArgb(40,28,42),Color.FromArgb(37,30,26)};
+    internal static Color Tinta(int indice){return new[]{Color.FromArgb(202,198,225),Color.PaleGreen,Color.LightSteelBlue,Color.Plum,Color.Wheat}[indice];}
+    readonly Font nombreEvento=new Font("Segoe UI",12,FontStyle.Bold);
+    readonly Font tituloCorto=new Font("Segoe UI",11,FontStyle.Bold);
+    readonly Font engranaje=new Font("Segoe UI Symbol",12);
+    readonly Font titulo=new Font("Segoe UI",15,FontStyle.Bold), letra=new Font("Segoe UI",9), marca=new Font("Segoe UI",8,FontStyle.Bold);
+    readonly IconosPokemon iconos=new IconosPokemon();
+    readonly IconosBalls iconosBalls=new IconosBalls();
+    internal int CargarSpritesBalls(string raiz){int n=iconosBalls.Cargar(raiz);Invalidate();return n;}
+    internal int CargarRomBalls(string ruta){int n=iconosBalls.CargarRom(ruta);Invalidate();return n;}
+    internal void BuscarRomBalls(){iconosBalls.BuscarRomLocal();Invalidate();}
+    internal async void CargarIconosEncuentros(bool web){
+        var carga=iconosBalls.CargarObjetos(web);
+        Invalidate();
+        await carga;
+        if(!IsDisposed)Invalidate();
+    }
+    const int AltoFila=39;
+    int tema,indice,filasPagina=9;
+    bool arrastraBarra; bool compacto,arrastrando;
+    bool captura, hordasPrimero, senueloActivo;
+    readonly ToolTip ayuda=new ToolTip();
+    Point origen, inicio; Rectangle marco;
+    double fx, fy=.30;
+    internal void PosicionInicial(){fx=0;fy=.30;}
+    Rectangle[] zonasProtegidas=new Rectangle[0];
+    AparicionActiva[] apariciones=new AparicionActiva[0];
+    DateTime horaAvisos;
+    ClaseAviso? tipoAbierto;
+    int indiceAparicion;
+    bool arrastraHistorial;
+    const int AltoEvento=130, AltoMovimiento=29, AltoDetalle=179;
+    AparicionActiva detalleEvento;
+    int indiceMovimiento;
+    string[] Repertorio(AparicionActiva evento){
+        if(evento==null)return new string[0];
+        var aviso=evento.Aviso;
+        if(aviso.Ataques.Length>0)
+            return aviso.Ataques.Where(a=>ClaseRiesgo(a,aviso.Especie)!=null).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        return RiesgosPorNivel(aviso.Especie,0);
+    }
+    static readonly HashSet<string> Retroceso=new HashSet<string>(StringComparer.OrdinalIgnoreCase){
+        "Derribo","Doble Filo","Sumisión","Placaje Eléctrico","Envite Ígneo","Pájaro Osado",
+        "Mazazo","Testarazo","Voltio Cruel","Patada Salto","Patada Salto Alta"
+    };
+    static readonly HashSet<string> Sacrificio=new HashSet<string>(StringComparer.OrdinalIgnoreCase){
+        "Autodestrucción","Explosión","Legado","Deseo Cura","Danza Lunar","Sacrificio"
+    };
+    string ClaseRiesgo(string ataque,string especie){
+        if(Retroceso.Contains(ataque))return ataque.StartsWith("Patada ",StringComparison.OrdinalIgnoreCase)?"Daño si falla":"Retroceso";
+        if(Sacrificio.Contains(ataque))return "Se debilita al usarlo";
+        if(string.Equals(ataque,"Canto Mortal",StringComparison.OrdinalIgnoreCase))return "Se debilita tras 3 turnos";
+        if(string.Equals(ataque,"Maldición",StringComparison.OrdinalIgnoreCase)&&fantasmas.Contains(especie))return "Pierde la mitad de sus PS máximos";
+        return null;
+    }
+    string[] RiesgosPorNivel(string especie,int nivel){
+        string riesgos;
+        if(!movimientos.TryGetValue(especie,out riesgos))return new string[0];
+        var lista=new List<string>();
+        foreach(string fila in riesgos.Split('·')){
+            var partes=fila.Trim().Split(new[]{" nv. "},StringSplitOptions.None);
+            int desde;
+            if(partes.Length==2&&int.TryParse(partes[1],out desde)&&(nivel<=0||desde<=nivel)&&ClaseRiesgo(partes[0],especie)!=null)
+                lista.Add(fila.Trim());
+        }
+        return lista.ToArray();
+    }
+    readonly HashSet<string> fantasmas=CargarFantasmas();
+    static HashSet<string> CargarFantasmas(){
+        string ruta=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"pokemon-fantasma.tsv");
+        return new HashSet<string>(File.Exists(ruta)?File.ReadLines(ruta):new string[0],StringComparer.OrdinalIgnoreCase);
+    }
+    string[] riesgosCaptura=new string[0];
+    int altoRiesgos;
+    internal void RiesgosCaptura(string especie,int nivel){
+        // A level inferred from unreadable text must not be treated as an exact moveset.
+        var nuevos=nivel>0?RiesgosPorNivel(especie,nivel):new string[0];
+        if(!riesgosCaptura.SequenceEqual(nuevos)){riesgosCaptura=nuevos;Invalidate();}
+    }
+    string DescribirRiesgo(string riesgo,string especie){
+        string ataque=riesgo.Split(new[]{" nv. "},StringSplitOptions.None)[0];
+        string motivo=ClaseRiesgo(ataque,especie);
+        return riesgo+(motivo==null?"":" · "+motivo);
+    }
+    int altoDisponible;
+    int CupoMovimientos {get{return Math.Max(1,Math.Min(10,(altoDisponible-45-AltoDetalle)/AltoMovimiento));}}
+    int MaxMovimientos {get{return Math.Max(0,Repertorio(detalleEvento).Length-CupoMovimientos);}}
+    int MaxDesplazamiento {get{return detalleEvento==null?MaxHistorial:MaxMovimientos;}}
+    int IndiceDesplazamiento {get{return detalleEvento==null?indiceAparicion:indiceMovimiento;}}
+    readonly Dictionary<string,string> movimientos=CargarMovimientos();
+    static Dictionary<string,string> CargarMovimientos(){
+        var resultado=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+        var ruta=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"movimientos-riesgo.tsv");
+        if(File.Exists(ruta))foreach(var linea in File.ReadLines(ruta)){
+            var columnas=linea.Split('\t');
+            if(columnas.Length==2)resultado[columnas[0]]=columnas[1];
+        }
+        return resultado;
+    }
+    AparicionActiva[] EventosVisibles {get{
+        if(!tipoAbierto.HasValue)return new AparicionActiva[0];
+        var lista=apariciones.Where(x=>x.Aviso.Clase==tipoAbierto.Value&&(!x.Aviso.Alfa||x.Aviso.Especie.Length>0||x.Fin>horaAvisos));
+        if(tipoAbierto==ClaseAviso.Alfa)return lista.OrderByDescending(x=>x.Fin>horaAvisos).ThenByDescending(x=>x.Inicio).Take(1).ToArray();
+        return lista.OrderByDescending(x=>x.Fin>horaAvisos).ThenByDescending(x=>x.Inicio).ToArray();
+    }}
+    int CupoEventos {get{return Math.Max(1,Math.Min(3,(altoDisponible-45-AltoAgenda)/AltoEvento));}}
+    int MaxHistorial {get{return Math.Max(0,EventosVisibles.Length-CupoEventos);}}
+    int AltoAgenda {get{return tipoAbierto==ClaseAviso.Alfa?67:tipoAbierto==ClaseAviso.Fenomeno?26:0;}}
+    int InicioHistorial {get{return detalleEvento!=null?37+AltoDetalle:37+AltoAgenda;}}
+    Rectangle PistaHistorial {get{return new Rectangle(Width-15,InicioHistorial,8,Math.Max(1,Height-InicioHistorial-4));}}
+    void MoverHistorial(int delta){
+        int nuevo=Math.Max(0,Math.Min(MaxDesplazamiento,IndiceDesplazamiento+delta));
+        if(detalleEvento==null)indiceAparicion=nuevo;else indiceMovimiento=nuevo;
+        Invalidate();
+    }
+    internal ContextMenuStrip MenuTemas{get;set;}
+    Rectangle ControlTemas{get{return new Rectangle(Width-57,4,26,25);}}
+    Rectangle ControlReiniciar{get{return EstadoCompacto?new Rectangle(Width-33,8,26,30):Width>=300?new Rectangle(Width-84,4,25,25):Rectangle.Empty;}}
+    int EspacioReiniciar{get{return Width>=300?27:0;}}
+    internal Action Reiniciar;
+    internal void Reiniciando(){
+        tipoAbierto=null;detalleEvento=null;compacto=false;indice=0;
+        Datos("Buscando ubicación","PokéMMO",new string[0][],"Volviendo a leer el juego…");
+    }
+    int AltoContenido { get { return Height; } }
+    Rectangle BotonAviso(bool alfa){
+        if(Width<250)return alfa?new Rectangle(Width-105,5,44,24):new Rectangle(Width-161,5,53,24);
+        if(alfa)return new Rectangle(Width-121-EspacioReiniciar,5,59,24);
+        return new Rectangle(Width-193-EspacioReiniciar,5,68,24);
+    }
+    Rectangle BotonFenomenos {get{var sw=BotonAviso(false);int w=Width<250?40:103;return new Rectangle(sw.Left-w-4,5,w,24);}}
+    Rectangle BotonRutas {get{return new Rectangle(8,5,Math.Max(0,BotonFenomenos.Left-10),25);}}
+    Rectangle CajaTitulo(){
+        int derecha=Width-(captura?9:68);
+        int izquierda=captura&&iconos.Buscar(encabezado)!=null?48:11;
+        return new Rectangle(izquierda,31,derecha-izquierda,30);
+    }
+    string encabezado="Conectando…", detalle="PokéMMO", vacio="Leyendo la ubicación del juego.";
+    string[][] filas=new string[0][];
+    internal Action<bool> CambiarHordas;
+    internal bool HordasPrimero{get{return hordasPrimero;}set{hordasPrimero=value;indice=0;Invalidate();}}
+    Rectangle ControlHordas{get{return new Rectangle(Width-36,35,25,25);}}
+    internal Action CambiarSenuelo;
+    internal bool SenueloActivo{get{return senueloActivo;}}
+    Rectangle ControlSenuelo{get{return new Rectangle(Width-64,35,25,25);}}
+    internal PanelJuego(){
+        FormBorderStyle=FormBorderStyle.None; ShowInTaskbar=false;TopMost=true;
+        StartPosition=FormStartPosition.Manual;AutoScaleMode=AutoScaleMode.None;
+        DoubleBuffered=true;Opacity=.94;BackColor=Fondos[0];
+        MouseWheel+=(s,e)=>{
+            int salto=e.Delta<0?1:-1;
+            if(tipoAbierto.HasValue&&e.Y>=InicioHistorial)MoverHistorial(salto);
+            else Desplazar(indice+salto);
+        };AccessibleName="Rastreador de Cafecito Chill";
+    }
+    protected override bool ShowWithoutActivation{get{return true;}}
+    protected override CreateParams CreateParams{get{var p=base.CreateParams;p.ExStyle|=0x08000000|0x80;return p;}}
+    protected override void WndProc(ref Message m){if(m.Msg==0x21){m.Result=(IntPtr)3;return;}base.WndProc(ref m);}
+    internal void Tema(int i){tema=Math.Max(0,Math.Min(Temas.Length-1,i));BackColor=Fondos[tema];Invalidate();}
+    int Limite {get{return Math.Max(0,filas.Length-filasPagina);}}
+    void Desplazar(int nueva){indice=Math.Max(0,Math.Min(Limite,nueva));Invalidate();}
+    Rectangle Pista {get{return new Rectangle(Width-15,82,8,Math.Max(1,AltoContenido-altoRiesgos-109));}}
+    void MoverBarra(int y){
+        var pista=Pista;
+        Desplazar((int)Math.Round((y-pista.Top)/(double)pista.Height*Limite));
+    }
+    internal void Datos(string t,string d,string[][] f,string msg,bool esCaptura=false){
+        if(esCaptura==captura&&t==encabezado&&d==detalle&&msg==vacio&&f.Length==filas.Length&&f.Select((fila,i)=>fila.SequenceEqual(filas[i])).All(v=>v))return;
+        if(esCaptura&&(!captura||filas.Length==0&&f.Length>0)&&tipoAbierto.HasValue){
+            tipoAbierto=null;detalleEvento=null;
+        }
+        if(esCaptura!=captura||t!=encabezado||filas.Length!=f.Length)indice=0;
+        if(!esCaptura||f.Length==0||t!=encabezado)riesgosCaptura=new string[0];
+        captura=esCaptura;encabezado=t;detalle=d;filas=f;vacio=msg;Invalidate();
+    }
+    const string MensajePvP="En combate. Buena suerte.";
+    const string MensajeSafari="Combate en Zona Safari";
+    bool EstadoCompacto {get{return encabezado==MensajePvP||encabezado==MensajeSafari;}}
+    internal void MomentoSafari(){tipoAbierto=null;detalleEvento=null;Datos(MensajeSafari,"",new string[0][],"",true);}
+    internal void MomentoPvP(){tipoAbierto=null;detalleEvento=null;Datos(MensajePvP,"",new string[0][],"",true);}
+    internal void Anclar(Rectangle juego,params Rectangle[] evitar){
+        marco=juego;zonasProtegidas=evitar;
+        if(juego.Width<180||juego.Height<90){Hide();return;}
+        int w=Math.Min(tipoAbierto.HasValue?434:captura?385:402,juego.Width);
+        int x=juego.Left+Math.Min(juego.Width-w,(int)(juego.Width*fx));
+        int y=juego.Top+Math.Min(juego.Height-90,(int)(juego.Height*fy));
+        // Anchor the header. Changing mode or row count only resizes the body.
+        int fondo=juego.Bottom;
+        foreach(var zona in evitar){
+            if(zona.Right>x&&zona.Left<x+w&&zona.Top>=y+90)fondo=Math.Min(fondo,zona.Top);
+        }
+        altoDisponible=fondo-y;
+        int visiblesRiesgo=captura&&!compacto&&!tipoAbierto.HasValue&&filas.Length>0&&riesgosCaptura.Length>0
+            ?Math.Max(0,Math.Min(riesgosCaptura.Length,(altoDisponible-102-AltoFila-46)/17)):0;
+        altoRiesgos=visiblesRiesgo>0?46+visiblesRiesgo*17:0;
+        filasPagina=Math.Max(1,Math.Min(9,(altoDisponible-102-altoRiesgos)/AltoFila));
+        indice=Math.Min(indice,Limite);
+        indiceAparicion=Math.Min(indiceAparicion,MaxHistorial);
+        indiceMovimiento=Math.Min(indiceMovimiento,MaxMovimientos);
+        int h=(EstadoCompacto?45:compacto?34:102+altoRiesgos+Math.Max(1,Math.Min(filasPagina,filas.Length))*AltoFila);
+        if(tipoAbierto.HasValue){
+            int contenido=tipoAbierto==ClaseAviso.Fenomeno&&EventosVisibles.Length==0?AltoAgenda+34:detalleEvento==null?AltoAgenda+Math.Max(1,Math.Min(CupoEventos,EventosVisibles.Length))*AltoEvento:
+                AltoDetalle+Math.Max(1,Math.Min(CupoMovimientos,Repertorio(detalleEvento).Length))*AltoMovimiento;
+            h=37+contenido+8;
+        }
+        var caja=new Rectangle(x,y,w,Math.Min(altoDisponible,h));
+        if(!arrastrando&&Bounds!=caja)Bounds=caja;
+        if(!Visible)Show();
+    }
+    internal static GraphicsPath Bordes(int w,int h,int r){
+        var p=new GraphicsPath();
+        p.AddArc(0,0,r,r,180,90);p.AddArc(w-r,0,r,r,270,90);p.AddArc(w-r,h-r,r,r,0,90);p.AddArc(0,h-r,r,r,90,90);p.CloseFigure();return p;
+    }
+    protected override void OnSizeChanged(EventArgs e){base.OnSizeChanged(e);if(Width<12||Height<12)return;using(var path=Bordes(Width,Height,12)){var old=Region;Region=new Region(path);if(old!=null)old.Dispose();}}
+    internal static void Texto(Graphics g,string texto,Font f,Color c,Rectangle r,bool right=false){
+        TextRenderer.DrawText(g,texto,f,r,c,TextFormatFlags.NoPadding|TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter|(right?TextFormatFlags.Right:TextFormatFlags.Left));
+    }
+    internal static void Bola(Graphics g,int x,int y,int size,Color color){
+        var r=new Rectangle(x,y,size,size);
+        using(var b=new SolidBrush(Color.FromArgb(232,231,238)))g.FillEllipse(b,r);
+        using(var b=new SolidBrush(color))g.FillPie(b,r,180,180);
+        using(var p=new Pen(Color.FromArgb(34,32,40),Math.Max(1,size/11f))){g.DrawEllipse(p,r);g.DrawLine(p,x+1,y+size/2,x+size-1,y+size/2);}
+        int d=Math.Max(4,size/3);var centro=new Rectangle(x+(size-d)/2,y+(size-d)/2,d,d);
+        g.FillEllipse(Brushes.WhiteSmoke,centro);g.DrawEllipse(Pens.Black,centro);
+    }
+    internal void MostrarApariciones(AparicionActiva[] activas,DateTime ahora){
+        int cantidadAnterior=EventosVisibles.Length;
+        bool cambio=apariciones.Length>0||activas.Length>0||tipoAbierto.HasValue;
+        horaAvisos=ahora;
+        apariciones=activas;
+        if(detalleEvento!=null)
+            detalleEvento=activas.FirstOrDefault(a=>a.Aviso.Clave==detalleEvento.Aviso.Clave&&a.Inicio==detalleEvento.Inicio)??detalleEvento;
+        indiceAparicion=Math.Min(indiceAparicion,MaxHistorial);
+        if(Visible&&EventosVisibles.Length!=cantidadAnterior&&(MenuTemas==null||!MenuTemas.Visible))Anclar(marco,zonasProtegidas);
+        if(cambio)Invalidate();
+    }
+    bool SobreAviso(Point pos,bool alfa){return BotonAviso(alfa).Contains(pos);}
+    void AbrirAviso(bool alfa){AbrirClase(alfa?ClaseAviso.Alfa:ClaseAviso.Swarm);}
+    void AbrirClase(ClaseAviso clase){
+        tipoAbierto=tipoAbierto==clase?(ClaseAviso?)null:clase;
+        detalleEvento=null;
+        indiceAparicion=0;
+        MostrarApariciones(apariciones,horaAvisos==DateTime.MinValue?DateTime.UtcNow:horaAvisos);
+        if(!marco.IsEmpty)Anclar(marco,zonasProtegidas);
+        Invalidate();
+    }
+    static void Punto(Graphics g,Color color,int x,int y,int diametro){
+        using(var tinta=new SolidBrush(color))g.FillEllipse(tinta,x,y,diametro,diametro);
+    }
+    string RelojEvento(DateTime hora){
+        string dia=hora.ToLocalTime().Date==horaAvisos.ToLocalTime().Date?"":hora.ToLocalTime().ToString("dd/MM")+" ";
+        return dia+Dex.Hora12(hora);
+    }
+    Rectangle BotonMovimientos(int y){return new Rectangle(Width-137,y+102,113,23);}
+    void DibujarEvento(Graphics g,AparicionActiva registro,int y,int alto,Color acento,Color texto,string etiqueta,bool detalle=false){
+        var aviso=registro.Aviso;
+        if(aviso.Fenomeno){
+            using(var fondo=new SolidBrush(Color.FromArgb(31,acento)))g.FillRectangle(fondo,10,y,Width-29,alto-5);
+            Punto(g,Color.Wheat,19,y+13,7);
+            Texto(g,alto<AltoEvento?"Nuevo reporte de fenómeno":aviso.Lugar,tituloCorto,texto,new Rectangle(33,y+4,Width-52,22));
+            string ubicacion=aviso.Lugar+(aviso.Evento.Length>0?" · CH "+aviso.Evento:"");
+            Texto(g,alto<AltoEvento?ubicacion:"Teselia"+(aviso.Evento.Length>0?" · CH "+aviso.Evento:""),letra,acento,new Rectangle(33,y+24,Width-52,17));
+            if(alto>=AltoEvento){
+                Texto(g,"Leído en pantalla · "+RelojEvento(registro.Inicio),letra,texto,new Rectangle(33,y+52,Width-52,18));
+                Texto(g,"Reporte no verificado; fin desconocido.",marca,Color.Wheat,new Rectangle(33,y+76,Width-52,18));
+            }
+            return;
+        }
+        bool activo=registro.Fin>horaAvisos;
+        var estado=activo?Color.FromArgb(131,228,177):Color.FromArgb(255,156,161);
+        using(var fondo=new SolidBrush(Color.FromArgb(activo?31:19,acento)))g.FillRectangle(fondo,10,y,Width-29,alto-5);
+        int icono=alto<AltoEvento?35:64;
+        int izquierda=20+icono;
+        Punto(g,Color.FromArgb(32,acento),16,y+5,icono);
+        if(alto>=AltoEvento){
+            using(var suelo=new SolidBrush(Color.FromArgb(55,acento)))g.FillEllipse(suelo,26,y+49,44,15);
+            using(var sombra=new SolidBrush(Color.FromArgb(70,BackColor)))g.FillEllipse(sombra,34,y+53,28,7);
+        }
+        int lado=alto<AltoEvento?28:48;
+        DibujarSprite(g,iconos.BuscarEvento(aviso.Especie),
+            new Rectangle(16+(icono-lado)/2,y+5+(icono-lado)/2,lado,lado));
+        string nombre=aviso.Especie.Length==0?"Alfa sin identificar":aviso.Especie;
+        if(alto<AltoEvento){
+            Texto(g,etiqueta+" · "+nombre,tituloCorto,texto,new Rectangle(izquierda,y+1,Width-izquierda-18,20));
+            Texto(g,aviso.Lugar,letra,acento,new Rectangle(izquierda,y+21,Width-izquierda-18,16));
+            return;
+        }
+        int ancho=Width-izquierda-24;
+        int anchoEstado=Width>=286?82:16;
+        Texto(g,nombre,nombreEvento,texto,new Rectangle(izquierda,y+4,ancho-anchoEstado,22));
+        Punto(g,estado,Width-24-anchoEstado,y+12,8);
+        if(anchoEstado>16)Texto(g,activo?"Activo":"Finalizado",marca,estado,new Rectangle(Width-93,y+4,70,23));
+        Texto(g,aviso.Region,tituloCorto,acento,new Rectangle(izquierda,y+26,ancho,20),true);
+        Texto(g,aviso.Lugar,tituloCorto,texto,new Rectangle(izquierda,y+46,ancho,21));
+        string hora=(registro.HoraPublicada?"Inicio ≈ ":"Visto a las ")+RelojEvento(registro.Inicio);
+        Texto(g,hora,letra,texto,new Rectangle(izquierda,y+68,ancho,17));
+        string fin=(activo?"Termina ≈ ":"Terminó ≈ ")+RelojEvento(registro.Fin);
+        Texto(g,fin,letra,acento,new Rectangle(izquierda,y+85,ancho,17));
+        int segundos=Math.Max(0,(int)Math.Ceiling((registro.Fin-horaAvisos).TotalSeconds));
+        string pie=activo?string.Format("≈ {0:00}:{1:00} restantes",segundos/60,segundos%60):etiqueta;
+        if(aviso.Evento.Length>0&&pie.Length==0)pie=aviso.Evento;
+        int derecha=Width-22;
+        if(!detalle&&Repertorio(registro).Length>0){
+            var boton=BotonMovimientos(y);
+            derecha=boton.Left-4;
+            using(var tinta=new SolidBrush(Color.FromArgb(37,acento)))g.FillRectangle(tinta,boton);
+            Texto(g,"Riesgos ›",marca,acento,new Rectangle(boton.X+7,boton.Y,boton.Width-10,boton.Height));
+        }
+        Texto(g,pie,marca,acento,new Rectangle(17,y+103,derecha-17,19));
+    }
+    AparicionActiva EventoEnBoton(Point punto){
+        if(detalleEvento!=null||!tipoAbierto.HasValue||punto.Y<InicioHistorial)return null;
+        int desplazamiento=punto.Y-InicioHistorial;
+        if(desplazamiento/AltoEvento>=CupoEventos)return null;
+        var evento=EventosVisibles.Skip(indiceAparicion+desplazamiento/AltoEvento).FirstOrDefault();
+        return evento!=null&&Repertorio(evento).Length>0&&BotonMovimientos(InicioHistorial+(desplazamiento/AltoEvento)*AltoEvento).Contains(punto)?evento:null;
+    }
+    Rectangle VolverMovimientos {get{return new Rectangle(9,38,100,23);}}
+    void VerMovimientos(AparicionActiva evento){
+        detalleEvento=evento;indiceMovimiento=0;Anclar(marco,zonasProtegidas);Invalidate();
+    }
+    void DibujarAgendaAlfa(Graphics g,Color acento,Color texto){
+        var ultimo=apariciones.FirstOrDefault(a=>a.Aviso.Alfa&&a.Aviso.Especie.Length>0);
+        bool turnoReportado=ultimo!=null&&Dex.InicioTurnoAlfa(ultimo.Inicio)==Dex.InicioTurnoAlfa(horaAvisos);
+        var apertura=Dex.AperturaAlfa(horaAvisos,turnoReportado);
+        bool esperando=apertura>horaAvisos;
+        var espera=apertura-horaAvisos;
+        Texto(g,esperando?"Próxima ventana de alfa":"Ventana de alfa abierta",marca,acento,new Rectangle(15,37,Width-30,18));
+        Texto(g,esperando?Dex.Hora12(apertura):"Hasta "+Dex.Hora12(apertura.AddMinutes(285)),tituloCorto,texto,new Rectangle(15,55,Width-30,22));
+        string abajo=esperando?string.Format("Abre en {0} h {1:00} min {2:00} s",(int)espera.TotalHours,espera.Minutes,espera.Seconds):"Puede aparecer en cualquier momento";
+        Texto(g,abajo,letra,acento,new Rectangle(15,78,Width-30,20));
+    }
+    void DibujarApariciones(Graphics g,Color acento,Color texto){
+        foreach(bool alfa in new[]{false,true}){
+            var clase=alfa?ClaseAviso.Alfa:ClaseAviso.Swarm;
+            int n=apariciones.Count(a=>a.Aviso.Clase==clase&&a.Fin>horaAvisos);
+            var boton=BotonAviso(alfa);
+            using(var fondo=new SolidBrush(Color.FromArgb(tipoAbierto==clase?62:22,acento)))g.FillRectangle(fondo,boton);
+            string etiqueta=alfa?"Alfas":"Swarms";
+            bool punto=n>0&&Width>=250;
+            if(punto)Punto(g,Color.PaleGreen,boton.Right-9,boton.Top+9,5);
+            Texto(g,etiqueta,marca,punto?Color.PaleGreen:acento,new Rectangle(boton.X+4,boton.Y,boton.Width-(punto?12:8),boton.Height));
+        }
+        var fen=BotonFenomenos;
+        using(var fondo=new SolidBrush(Color.FromArgb(tipoAbierto==ClaseAviso.Fenomeno?62:22,acento)))g.FillRectangle(fondo,fen);
+        bool reciente=apariciones.Any(a=>a.Aviso.Fenomeno&&a.Recibido.AddSeconds(12)>horaAvisos);
+        Texto(g,Width<250?"Fen.":"Fenómenos",marca,reciente?Color.PaleGreen:acento,new Rectangle(fen.X+4,fen.Y,fen.Width-8,fen.Height));
+        if(!tipoAbierto.HasValue)return;
+        if(detalleEvento!=null){
+            Texto(g,"‹  Volver",marca,acento,VolverMovimientos);
+            DibujarEvento(g,detalleEvento,61,AltoEvento,acento,texto,"",true);
+            var ataques=Repertorio(detalleEvento);
+            bool confirmado=detalleEvento.Aviso.Ataques.Length>0;
+            string tituloAtaques=confirmado?"Riesgos reportados":"Movimientos que puede usar";
+            Texto(g,tituloAtaques,tituloCorto,acento,new Rectangle(17,191,Width-34,20));
+            int yAtaque=InicioHistorial;
+            if(ataques.Length==0)
+                Texto(g,confirmado?"Sin riesgo en los ataques reportados.":"Sin riesgos por nivel en el catálogo.",letra,texto,new Rectangle(17,yAtaque,Width-34,AltoMovimiento));
+            foreach(string ataque in ataques.Skip(indiceMovimiento).Take(CupoMovimientos)){
+                using(var fondo=new SolidBrush(Color.FromArgb(22,acento)))g.FillRectangle(fondo,10,yAtaque,Width-29,AltoMovimiento-3);
+                string nota=DescribirRiesgo(ataque,detalleEvento.Aviso.Especie);
+                Texto(g,nota,letra,Color.Wheat,new Rectangle(18,yAtaque,Width-45,AltoMovimiento-3));
+                yAtaque+=AltoMovimiento;
+            }
+            DibujarBarraEventos(g,acento,Repertorio(detalleEvento).Length,CupoMovimientos);
+            return;
+        }
+        if(tipoAbierto==ClaseAviso.Alfa)DibujarAgendaAlfa(g,acento,texto);
+        if(tipoAbierto==ClaseAviso.Fenomeno){
+            Texto(g,"Fenómenos de Teselia",tituloCorto,texto,new Rectangle(15,37,Width-30,23));
+
+        }
+        var lista=EventosVisibles;
+        if(lista.Length==0)Texto(g,tipoAbierto==ClaseAviso.Fenomeno?"No hay ningún fenómeno reportado en este momento.":"Sin reportes registrados aún.",letra,acento,new Rectangle(15,InicioHistorial+4,Width-30,28));
+        int y=InicioHistorial;
+        var ultimoKanto=lista.FirstOrDefault(a=>a.Aviso.Clase==ClaseAviso.Swarm&&a.Aviso.Region=="Kanto");
+        foreach(var visto in lista.Skip(indiceAparicion).Take(CupoEventos)){
+            string etiqueta=visto==ultimoKanto?"Último de Kanto":visto==lista[0]?"Último reporte":"";
+            DibujarEvento(g,visto,y,AltoEvento,acento,texto,etiqueta);
+            y+=AltoEvento;
+        }
+        DibujarBarraEventos(g,acento,lista.Length,CupoEventos);
+    }
+    void DibujarBarraEventos(Graphics g,Color acento,int total,int visibles){
+        if(MaxDesplazamiento==0)return;
+        var pista=PistaHistorial;
+        int h=Math.Min(pista.Height,Math.Max(16,pista.Height*visibles/total));
+        using(var fondo=new SolidBrush(Color.FromArgb(30,acento)))g.FillRectangle(fondo,pista);
+        using(var manija=new SolidBrush(acento))g.FillRectangle(manija,pista.Left,
+            pista.Top+(pista.Height-h)*IndiceDesplazamiento/MaxDesplazamiento,pista.Width,h);
+    }
+    internal bool ProbarApariciones(){
+        Anclar(new Rectangle(0,0,1000,720));
+        bool ok=SobreAviso(BotonAviso(false).Location,false)&&SobreAviso(BotonAviso(true).Location,true)
+            &&BotonFenomenos.Right<BotonAviso(false).Left&&BotonRutas.Right<BotonFenomenos.Left
+            &&BotonAviso(false).Right<BotonAviso(true).Left&&BotonAviso(true).Right<ControlTemas.Left;
+        AbrirAviso(false);
+        ok=ok&&EventosVisibles.Any(a=>a.Aviso.Region=="Teselia")&&EventosVisibles.Any(a=>a.Aviso.Region=="Kanto")
+            &&EventosVisibles.Any(a=>a.Fin<=horaAvisos);
+        using(var imagen=new Bitmap(Width,Height))DrawToBitmap(imagen,ClientRectangle);
+        AbrirAviso(true);
+        ok=ok&&EventosVisibles.Any(a=>a.Aviso.Alfa)&&movimientos["Venusaur"].Contains("Derribo");
+        AbrirClase(ClaseAviso.Fenomeno);
+        using(var imagen=new Bitmap(Width,Height))DrawToBitmap(imagen,ClientRectangle);
+        ok=ok&&EventosVisibles.Length==2&&EventosVisibles.All(a=>a.Aviso.Fenomeno&&a.Fin==DateTime.MinValue);
+        tipoAbierto=null;Hide();
+        return ok;
+    }
+    internal bool ProbarSinApariciones(){return apariciones.Length==0;}
+    protected override void OnPaint(PaintEventArgs e){
+        var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;
+        Color muted=Tinta(tema), fg=Color.WhiteSmoke;
+        if(EstadoCompacto&&!tipoAbierto.HasValue){
+            Texto(g,encabezado,letra,fg,new Rectangle(14,0,Width-50,AltoContenido));
+            Texto(g,"↻",engranaje,fg,ControlReiniciar);
+            return;
+        }
+        DibujarApariciones(g,muted,fg);
+        if(tipoAbierto.HasValue){
+            var volver=BotonRutas;
+            using(var tinta=new SolidBrush(Color.FromArgb(36,muted)))g.FillRectangle(tinta,volver);
+            Texto(g,captura?"‹ Captura":"‹ Rutas",marca,muted,new Rectangle(volver.X+3,volver.Y,Math.Max(1,volver.Width-5),volver.Height));
+        }else{
+            Bola(g,12,11,13,Color.IndianRed);
+            Texto(g,captura?"CAPTURA":BotonFenomenos.Left<105?"ZONA":"ENCUENTROS",marca,muted,new Rectangle(28,5,Math.Max(0,BotonFenomenos.Left-30),25));
+        }
+        Texto(g,"↻",engranaje,fg,ControlReiniciar);
+        Texto(g,"⚙",engranaje,fg,ControlTemas);
+        Texto(g,compacto?"⌄":"^",letra,fg,new Rectangle(Width-27,4,23,25));
+        if(compacto||tipoAbierto.HasValue)return;
+        if(captura)DibujarSprite(g,iconos.Buscar(encabezado),new Rectangle(9,32,36,29));
+        var cajaTitulo=CajaTitulo();
+        var fuenteTitulo=TextRenderer.MeasureText(g,encabezado,titulo,Size.Empty,TextFormatFlags.NoPadding).Width<=cajaTitulo.Width
+            ?titulo:tituloCorto;
+        Texto(g,encabezado,fuenteTitulo,fg,cajaTitulo);
+        if(!captura){
+            DibujarSenuelo(g,muted);
+            var control=ControlHordas;
+            using(var b=new SolidBrush(Color.FromArgb(hordasPrimero?74:23,muted)))g.FillRectangle(b,control);
+            if(hordasPrimero)
+                using(var p=new Pen(muted))g.DrawRectangle(p,control.X,control.Y,control.Width-1,control.Height-1);
+            var berry=iconosBalls.Buscar("Baya Zanama");
+            if(berry!=null)DibujarSprite(g,berry,new Rectangle(control.X+3,control.Y+2,control.Width-6,control.Height-4));
+            else{
+                using(var b=new SolidBrush(Color.FromArgb(226,143,67)))g.FillEllipse(b,control.X+5,control.Y+7,13,13);
+                using(var b=new SolidBrush(Color.FromArgb(146,197,101)))g.FillEllipse(b,control.X+11,control.Y+4,8,5);
+            }
+        }
+        Texto(g,detalle,marca,muted,new Rectangle(12,61,Width-24,18));
+        int y=81;
+        foreach(var row in filas.Skip(indice).Take(filasPagina)){
+            using(var b=new SolidBrush(Color.FromArgb(21,Color.White)))g.FillRectangle(b,10,y,Width-31,36);
+            var sprite=captura?iconosBalls.Buscar(row[0]):iconos.Buscar(row[0]);
+            if(sprite==null&&!captura)Bola(g,16,y+10,18,row[1].Contains("Surf")?Color.SteelBlue:row[1].Contains("Hierba")?Color.MediumSeaGreen:Color.IndianRed);
+            DibujarSprite(g,sprite,new Rectangle(10,y+1,34,34));
+            int inicio=sprite==null&&captura?18:47;
+            Texto(g,row[0],letra,fg,new Rectangle(inicio,y,Width/2-inicio+12,36));
+            var cajaMetodo=new Rectangle(Width/2+1,y,Width/2-26,36);
+            int separador=row[1].LastIndexOf(" · ",StringComparison.Ordinal);
+            bool horda=!captura&&(row[1].Contains("×5")||row[1].Contains("×3"));
+            if(horda&&separador>=0&&TextRenderer.MeasureText(g,row[1],marca,Size.Empty,TextFormatFlags.NoPadding).Width>cajaMetodo.Width){
+                Texto(g,row[1].Substring(0,separador),marca,muted,new Rectangle(cajaMetodo.X,y+1,cajaMetodo.Width,18),true);
+                Texto(g,row[1].Substring(separador+3),marca,muted,new Rectangle(cajaMetodo.X,y+17,cajaMetodo.Width,18),true);
+            }else Texto(g,row[1],captura?letra:marca,muted,cajaMetodo,true);
+            if(row[1]=="Señuelo")DibujarSprite(g,iconosBalls.Buscar("Señuelo Experto"),new Rectangle(Width-104,y+6,24,24));
+            y+=AltoFila;
+        }
+        if(filas.Length==0)Texto(g,vacio,letra,fg,new Rectangle(12,y,Width-24,26));
+        if(altoRiesgos>0)DibujarRiesgosCaptura(g);
+        Bola(g,12,AltoContenido-18,12,Color.IndianRed);
+        Texto(g,"Cafecito Chill",marca,muted,new Rectangle(30,AltoContenido-23,120,20));
+        if(Limite>0){
+            var pista=Pista;
+            using(var b=new SolidBrush(Color.FromArgb(28,Color.White)))g.FillRectangle(b,pista);
+            int h=Math.Max(14,pista.Height*filasPagina/filas.Length);
+            int yScroll=pista.Top+(pista.Height-h)*indice/Limite;
+            using(var b=new SolidBrush(muted))g.FillRectangle(b,pista.X,yScroll,pista.Width,h);
+        }
+    }
+    void DibujarRiesgosCaptura(Graphics g){
+        var caja=new Rectangle(10,AltoContenido-23-altoRiesgos,Width-31,altoRiesgos-3);
+        using(var fondo=new SolidBrush(Color.FromArgb(44,ColourRiesgo)))g.FillRectangle(fondo,caja);
+        using(var linea=new SolidBrush(ColourRiesgo))g.FillRectangle(linea,caja.Left,caja.Top,2,caja.Height);
+        DibujarSprite(g,iconos.BuscarEvento(encabezado),new Rectangle(caja.Left+8,caja.Top+4,29,26));
+        Texto(g,encabezado+" · Riesgo de debilitarse",marca,ColourRiesgo,new Rectangle(caja.Left+42,caja.Top+4,caja.Width-49,16));
+        int visibles=Math.Max(0,(altoRiesgos-46)/17);
+        string nota=visibles<riesgosCaptura.Length?"Posibles por nivel · +"+(riesgosCaptura.Length-visibles)+" más":"Posibles por nivel, no confirmados";
+        Texto(g,nota,letra,Color.WhiteSmoke,new Rectangle(caja.Left+42,caja.Top+20,caja.Width-50,16));
+        for(int i=0;i<visibles;i++){
+            Texto(g,DescribirRiesgo(riesgosCaptura[i],encabezado),marca,ColourRiesgo,
+                new Rectangle(caja.Left+11,caja.Top+38+i*17,caja.Width-16,17));
+        }
+    }
+    static readonly Color ColourRiesgo=Color.FromArgb(255,202,137);
+    void DibujarSenuelo(Graphics g,Color acento){
+        var r=ControlSenuelo;
+        using(var b=new SolidBrush(Color.FromArgb(senueloActivo?74:23,acento)))g.FillRectangle(b,r);
+        if(senueloActivo)
+            using(var p=new Pen(acento))g.DrawRectangle(p,r.X,r.Y,r.Width-1,r.Height-1);
+        var sprite=iconosBalls.Buscar("Señuelo Experto");
+        if(sprite!=null){
+            DibujarSprite(g,sprite,new Rectangle(r.X+3,r.Y+2,r.Width-6,r.Height-4));
+            return;
+        }
+        // The control remains legible without game sprites or a network connection.
+        using(var tinta=new SolidBrush(acento))
+        using(var etiqueta=new SolidBrush(BackColor)){
+            g.FillRectangle(tinta,r.X+9,r.Y+11,9,9);
+            g.FillRectangle(tinta,r.X+10,r.Y+7,6,4);
+            g.FillRectangle(tinta,r.X+7,r.Y+6,7,2);
+            g.FillEllipse(tinta,r.X+3,r.Y+5,2,2);
+            g.FillEllipse(tinta,r.X+4,r.Y+9,2,2);
+            g.FillRectangle(etiqueta,r.X+10,r.Y+14,7,3);
+        }
+    }
+    static void DibujarSprite(Graphics g,Image sprite,Rectangle caja){
+        if(sprite==null)return;
+        float escala=Math.Min(caja.Width/(float)sprite.Width,caja.Height/(float)sprite.Height);
+        float ancho=sprite.Width*escala,alto=sprite.Height*escala;
+        g.InterpolationMode=InterpolationMode.NearestNeighbor;
+        g.PixelOffsetMode=PixelOffsetMode.Half;
+        g.DrawImage(sprite,caja.X+(caja.Width-ancho)/2,caja.Y+(caja.Height-alto)/2,ancho,alto);
+    }
+    protected override void OnMouseDown(MouseEventArgs e){
+        base.OnMouseDown(e);
+        if(tipoAbierto.HasValue&&MaxDesplazamiento>0&&e.Button==MouseButtons.Left&&PistaHistorial.Contains(e.Location)){
+            arrastraHistorial=true;Capture=true;
+            MoverHistorial((e.Y-PistaHistorial.Top)*MaxDesplazamiento/PistaHistorial.Height-IndiceDesplazamiento);
+            return;
+        }
+        if(!tipoAbierto.HasValue&&!compacto&&Limite>0&&e.Button==MouseButtons.Left&&e.X>=Width-22&&e.Y>=Pista.Top&&e.Y<=Pista.Bottom){
+            arrastraBarra=true;Capture=true;MoverBarra(e.Y);return;
+        }
+        if(e.Button==MouseButtons.Left&&e.Y<=32&&e.X<BotonFenomenos.Left&&!(tipoAbierto.HasValue&&BotonRutas.Contains(e.Location))){origen=Cursor.Position;inicio=Location;arrastrando=true;Capture=true;}
+    }
+    protected override void OnMouseMove(MouseEventArgs e){
+        if(arrastraHistorial){MoverHistorial((e.Y-PistaHistorial.Top)*MaxDesplazamiento/PistaHistorial.Height-IndiceDesplazamiento);return;}
+        if(arrastraBarra){MoverBarra(e.Y);return;}
+        if(!arrastrando){
+            bool enZona=!tipoAbierto.HasValue&&!captura&&!compacto;
+            bool sobreHordas=enZona&&ControlHordas.Contains(e.Location);
+            bool sobreSenuelo=enZona&&ControlSenuelo.Contains(e.Location);
+            bool sobreTemas=!EstadoCompacto&&ControlTemas.Contains(e.Location);
+            bool sobreReiniciar=ControlReiniciar.Contains(e.Location);
+            string mensaje=sobreReiniciar?"Reiniciar lectura":sobreTemas?"Tema de color":sobreHordas?"Baya Zanama · "+(hordasPrimero?"volver a los encuentros de la zona":"mostrar hordas"):
+                sobreSenuelo?"Señuelo · "+(senueloActivo?"volver a los encuentros de la zona":"mostrar encuentros de la zona con señuelo"):"";
+            Cursor=sobreReiniciar||sobreTemas||sobreHordas||sobreSenuelo||tipoAbierto.HasValue&&BotonRutas.Contains(e.Location)||EventoEnBoton(e.Location)!=null||detalleEvento!=null&&VolverMovimientos.Contains(e.Location)||BotonFenomenos.Contains(e.Location)||SobreAviso(e.Location,false)||SobreAviso(e.Location,true)?Cursors.Hand:Cursors.Default;
+            if(ayuda.GetToolTip(this)!=mensaje)ayuda.SetToolTip(this,mensaje);
+        }
+        if(!arrastrando)return;Point pos=Cursor.Position;int dx=pos.X-origen.X,dy=pos.Y-origen.Y;
+        if(Math.Abs(dx)+Math.Abs(dy)<4)return;
+        Location=new Point(Math.Max(marco.Left,Math.Min(marco.Right-Width,inicio.X+dx)),Math.Max(marco.Top,Math.Min(marco.Bottom-90,inicio.Y+dy)));
+        fx=(Left-marco.Left)/(double)Math.Max(1,marco.Width);fy=(Top-marco.Top)/(double)Math.Max(1,marco.Height);
+    }
+    protected override void OnMouseUp(MouseEventArgs e){
+        if(arrastraHistorial){arrastraHistorial=false;Capture=false;return;}
+        if(arrastraBarra){arrastraBarra=false;Capture=false;return;}
+        if(arrastrando){arrastrando=false;Capture=false;Anclar(marco,zonasProtegidas);return;}
+        if(e.Button!=MouseButtons.Left)return;
+        if(ControlReiniciar.Contains(e.Location)){if(Reiniciar!=null)Reiniciar();return;}
+        if(EstadoCompacto)return;
+        if(!EstadoCompacto&&ControlTemas.Contains(e.Location)){
+            if(MenuTemas==null)return;
+            MenuTemas.Show(this,new Point(ControlTemas.Left,ControlTemas.Bottom));
+            return;
+        }
+        if(BotonFenomenos.Contains(e.Location)){AbrirClase(ClaseAviso.Fenomeno);return;}
+        if(SobreAviso(e.Location,false)){AbrirAviso(false);return;}
+        if(SobreAviso(e.Location,true)){AbrirAviso(true);return;}
+        if(tipoAbierto.HasValue){
+            if(BotonRutas.Contains(e.Location)||e.Y<33&&e.X>=Width-30){AbrirClase(tipoAbierto.Value);return;}
+            if(detalleEvento!=null&&VolverMovimientos.Contains(e.Location)){VerMovimientos(null);return;}
+            var evento=EventoEnBoton(e.Location);
+            if(evento!=null)VerMovimientos(evento);
+            return;
+        }
+        if(!captura&&!compacto&&ControlSenuelo.Contains(e.Location)){
+            senueloActivo=!senueloActivo;
+            indice=0;
+            if(senueloActivo&&HordasPrimero){
+                HordasPrimero=false;
+                if(CambiarHordas!=null)CambiarHordas(false);
+                else if(CambiarSenuelo!=null)CambiarSenuelo();
+            }else if(CambiarSenuelo!=null)CambiarSenuelo();
+            Invalidate();
+            Anclar(marco,zonasProtegidas);
+            return;
+        }
+        if(!captura&&!compacto&&ControlHordas.Contains(e.Location)){
+            senueloActivo=false;
+            HordasPrimero=!HordasPrimero;
+            if(CambiarHordas!=null)CambiarHordas(HordasPrimero);
+            Anclar(marco,zonasProtegidas);
+            return;
+        }
+        if(!EstadoCompacto&&e.Y<33&&e.X>=Width-30){
+            compacto=!compacto;Anclar(marco,zonasProtegidas);Invalidate();
+        }
+    }
+    protected override void Dispose(bool disposing){if(disposing){ayuda.Dispose();iconos.Dispose();iconosBalls.Dispose();titulo.Dispose();letra.Dispose();marca.Dispose();engranaje.Dispose();tituloCorto.Dispose();nombreEvento.Dispose();}base.Dispose(disposing);}
+}
