@@ -36,7 +36,6 @@ internal static class EstadoVisual {
             }
             if(z<6)return 0;
         }
-        // Los cuatro bordes deben separarse de la escena que está detrás del icono.
         int contorno=0;
         foreach(int k in new[]{2,4,6}){
             int d=(2*k+1)*lado/16;
@@ -47,7 +46,6 @@ internal static class EstadoVisual {
         }
         return contorno>=8?contorno+esquinasCoinciden:0;
     }
-    // 1: sueño o congelación. 2: parálisis, quemadura o veneno.
     internal static int? Leer(Bitmap imagen,Rectangle nombre){
         int alto=nombre.Height;
         if(alto<6||nombre.Left<5)return null;

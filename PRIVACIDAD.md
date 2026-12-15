@@ -1,11 +1,6 @@
-# Privacidad de Cafecito Dex 1.51
+# Privacidad
 
-- No requiere cuenta, login ni permisos de administrador. No introduce pulsaciones en PokéMMO, no modifica sus archivos y no se conecta al servidor del juego.
-- La detección analiza localmente píxeles de la pantalla visible en partes de la ventana del juego, como el rótulo, los PS y el texto del combate, mediante el OCR de Windows. No sube imágenes, texto leído, información de la cuenta ni estadísticas de uso. No guarda grabaciones ni pide al cliente que dibuje contenido oculto.
-- La app guarda preferencias y marcas de captura en el perfil local de Windows. Para mostrar las Poké Balls originales, el Dex lee solo sus gráficos de objetos de una copia local compatible de Pokémon Negro o Blanco. Usa la ruta que ya habías seleccionado o busca archivos .nds en la carpeta roms de PokéMMO o en Descargas/ROMS POKEMMO. También puede leer PNG de las carpetas locales de sprites. No modifica ni transmite esos archivos. El ZIP no incluye ROMs ni los sprites de Poké Balls extraídos.
-- Para avisos públicos consulta mmobreeder.com y, como respaldo, pikammo.fr. También puede pedir dos PNG públicos a mmobreeder.com. Son peticiones HTTPS sin captura adjunta, y como en cualquier conexión, esos sitios pueden ver la IP y los metadatos normales de la petición.
-- Si prefieres no hacer esas peticiones, desactiva “Consultar avisos e iconos públicos por Internet” en Apariencia y créditos. La detección en pantalla, el catálogo local y los cálculos no requieren Internet. Los avisos web dejan de actualizarse.
-- Esta compilación no está firmada. Incluye el código y Compilar.ps1 para que se pueda revisar y compilar. No se recomienda desactivar SmartScreen ni el antivirus. Este documento no sustituye una revisión independiente de seguridad ni la aprobación de PokéMMO.
-
-Al pulsar Salir o cerrar la ventana con ×, se detienen la lectura, el sonido y las consultas, se retiran los avisos y termina el proceso. Cerrar el proceso de PokéMMO tras detectarlo también cierra por completo el Dex. Windows solo informa que el proceso terminó, sin leer su memoria. Minimizar o cambiar de ventana no es salir. Cafecito Dex no instala servicios, tareas programadas ni entradas de inicio automático. Ábrelo manualmente cuando quieras usarlo.
-
+- El Dex lee texto e imágenes visibles de PokéMMO con el OCR de Windows. No graba ni envía capturas, texto, datos de cuenta o estadísticas de uso. No automatiza acciones ni se conecta al servidor del juego.
+- Las preferencias y marcas se guardan en Windows. Los sprites originales se leen de archivos locales: la ROM de Pokémon Negro o Blanco ya seleccionada, la carpeta roms de PokéMMO, Descargas/ROMS POKEMMO o PNG compatibles. El Dex no modifica ni envía estos archivos. El ZIP no incluye ROMs.
+- Si activas «Consultar avisos e iconos públicos por Internet», el Dex consulta MMOBreeder y PikaMMO por HTTPS. Esos sitios reciben la IP y los datos normales de la conexión. Puedes desactivar la opción en **Color y créditos**.
+- El Dex no se inicia solo. Al salir del Dex o cerrar el PokéMMO vinculado, se detienen los procesos, las consultas y el sonido.

@@ -82,7 +82,6 @@ internal sealed class PanelJuego : Form {
     string[] riesgosCaptura=new string[0];
     int altoRiesgos;
     internal void RiesgosCaptura(string especie,int nivel){
-        // A level inferred from unreadable text must not be treated as an exact moveset.
         var nuevos=nivel>0?RiesgosPorNivel(especie,nivel):new string[0];
         if(!riesgosCaptura.SequenceEqual(nuevos)){riesgosCaptura=nuevos;Invalidate();}
     }
@@ -281,11 +280,9 @@ internal sealed class PanelJuego : Form {
     internal void Anclar(Rectangle juego,params Rectangle[] evitar){
         marco=juego;zonasProtegidas=evitar;
         if(juego.Width<180||juego.Height<90){Hide();return;}
-        // El ancho no depende del OCR ni de la pestaña: el encabezado queda fijo.
         int w=Math.Min(434,juego.Width);
         int x=juego.Left+Math.Min(juego.Width-w,(int)Math.Round(juego.Width*fx));
         int y=juego.Top+Math.Min(juego.Height-90,(int)Math.Round(juego.Height*fy));
-        // Anchor the header. Changing mode or row count only resizes the body.
         int fondo=juego.Bottom;
         foreach(var zona in evitar){
             if(zona.Right>x&&zona.Left<x+w&&zona.Top>=y+90)fondo=Math.Min(fondo,zona.Top);
@@ -603,7 +600,6 @@ internal sealed class PanelJuego : Form {
             DibujarSprite(g,sprite,new Rectangle(r.X+3,r.Y+2,r.Width-6,r.Height-4));
             return;
         }
-        // The control remains legible without game sprites or a network connection.
         using(var tinta=new SolidBrush(acento))
         using(var etiqueta=new SolidBrush(BackColor)){
             g.FillRectangle(tinta,r.X+9,r.Y+11,9,9);

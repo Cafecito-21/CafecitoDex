@@ -320,7 +320,6 @@ internal sealed partial class Dex {
         }
     }
     IEnumerable<AvisoAparicion> InterpretarAvisos(string texto){
-        // Permite que el texto del rótulo se parta en varias líneas por el tamaño de la ventana.
         string normal=Regex.Replace(Normalizar(texto),@"\s+"," ");
         for(int i=0;i<PatronesAvisos.Length;i++){
             foreach(Match m in PatronesAvisos[i].Matches(normal)){
@@ -358,7 +357,6 @@ internal sealed partial class Dex {
     }
     IEnumerable<AvisoAparicion> InterpretarFilasMapa(string texto){
         foreach(string linea in texto.Split('\n')){
-            // El tema puede mostrar las flechas y el código de color como texto literal.
             string limpio=Regex.Replace(Normalizar(linea),@"[^\p{L}\d.'’♀♂ -]+"," ");
             limpio=Regex.Replace(limpio,@"\s+"," ").Trim();
             limpio=Regex.Replace(limpio,@"\b(?:man[an]da|enjambre)\s+de\s+alfa\s+va[cz][i1l][oa0][\d.]{0,2}\b","manada alfa");
@@ -435,8 +433,6 @@ internal sealed partial class Dex {
         proximaLecturaAvisos=ahora.AddMilliseconds(550);
         Rectangle area;
         {
-            // El código de color y el icono al inicio pueden confundir al OCR.
-            // Se alterna el recorte del rótulo del mapa con franjas para otros tamaños o anuncios.
             switch(bandaAvisos++%6){
                 case 1: area=AreaRelativa(juego,.10,.04,.80,.19);break;
                 case 3: area=FranjaMapaCompacto(juego);break;
@@ -447,7 +443,6 @@ internal sealed partial class Dex {
         int version=revision;
         string texto;
         try{
-            // El panel puede cubrir parte de una franja amplia. Los patrones requieren el anuncio completo.
             using(var imagen=CapturarArea(area)){
                 var solape=Rectangle.Intersect(area,panel.Visible?panel.Bounds:Rectangle.Empty);
                 if(!solape.IsEmpty)

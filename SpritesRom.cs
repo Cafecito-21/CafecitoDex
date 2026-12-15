@@ -5,7 +5,6 @@ using System.IO;
 using System.Text;
 
 internal static class SpritesRom {
-    // Members of the item graphics archive in Pokémon Black and White.
     static readonly Dictionary<int,int[]> Miembros=new Dictionary<int,int[]> {
         {2,new[]{4,5}},{3,new[]{6,7}},{4,new[]{8,9}},{5,new[]{10,11}},
         {6,new[]{12,13}},{7,new[]{14,15}},{8,new[]{16,17}},{9,new[]{18,19}},{10,new[]{20,19}},

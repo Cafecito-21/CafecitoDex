@@ -46,7 +46,6 @@ internal static class Lectura {
     static void ObservarCliente(uint pid){
         if(clienteObservado==pid&&esperaCliente!=IntPtr.Zero)return;
         DejarDeEsperarCliente();
-        // SYNCHRONIZE: solo vigila que termine el proceso, sin acceso a su memoria.
         esperaCliente=OpenProcess(0x00100000,false,pid);
         clienteObservado=pid;
     }
@@ -79,8 +78,6 @@ internal static class Lectura {
     internal static bool ZonaDeRivalesTapada(Rectangle areaJuego){
         var juego=VentanaJuego;
         if(juego==IntPtr.Zero)return false;
-        // Comprueba los inicios de las barras y los nombres. Una ventana en el extremo
-        // derecho puede cubrir solo el final de dos barras, dejando visible su PS.
         foreach(double columna in new[]{.18,.25,.32,.43,.50,.61,.69}){
             foreach(double fila in new[]{.108,.132,.169,.192}){
                 if(PuntoTapado(juego,new Point(areaJuego.Left+(int)(areaJuego.Width*columna),
@@ -228,7 +225,6 @@ internal static class Lectura {
         int finFila=filaBarra<0?imagen.Height:Math.Max(inicioFila,filaBarra-escala);
         for(int y=inicioFila;y<finFila;y++){
             int x=0;
-            // Admite el borde de la barra y desplazamientos pequeños del HUD.
             int margen=Math.Min(imagen.Width,Math.Max(2,imagen.Width/35));
             while(x<margen&&!ColorDePS(imagen.GetPixel(x,y),filaBarra>=0))x++;
             if(x==margen)continue;
@@ -247,7 +243,6 @@ internal static class Lectura {
         filaRelleno=-1;
         int alto=Math.Max(1,imagen.Width/215);
         int minimo=imagen.Width*3/4, mejor=0;
-        // El tema oscuro encierra el relleno con dos líneas negras continuas.
         for(int y=alto;y+12*alto<imagen.Height;y++){
             int borde=0, separacion=0;
             for(int x=5;x<imagen.Width-3;x+=2){

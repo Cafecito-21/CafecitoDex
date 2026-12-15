@@ -15,7 +15,6 @@ internal sealed class LecturaZona {
     internal string Estacion { get; private set; }
     string region, candidata;
     DateTime vista, vistaCandidata;
-    // Un segundo intento de OCR puede tardar más de un ciclo en equipos lentos.
     static readonly TimeSpan VentanaConfirmacion=TimeSpan.FromSeconds(3);
     internal LecturaZona(){Hora=-1;}
     internal void Reiniciar(){
@@ -131,7 +130,6 @@ internal sealed partial class Dex {
         string clave=NormalizarZona(baseNombre);
         var conocida=Ubicaciones.FirstOrDefault(f=>f[2]==clave);
         if(conocida==null&&tipo.Success){
-            // Conserva nombres que incluyen su categoría, como “Diglett's Cave”.
             var completa=Regex.Replace(primera,@"\s*[·•|]?\s*(?:CH|CANAL|CHANNEL)\s*\d+.*$","",RegexOptions.IgnoreCase);
             conocida=Ubicaciones.FirstOrDefault(f=>f[2]==NormalizarZona(completa));
         }
@@ -260,7 +258,6 @@ internal sealed partial class Dex {
         if(lectura!=null&&RutaCompatible(lectura,region.Text))return lectura;
         if(alternativa!=null&&RutaCompatible(alternativa,region.Text))return alternativa;
         if(lectura==null)return alternativa;
-        // En un borde de alto contraste el OCR puede leer un trazo dos veces.
         var candidatas=Enumerable.Range(1,lectura.Length-1)
             .Where(i=>lectura[i]==lectura[i-1])
             .Select(i=>lectura.Remove(i,1))
@@ -307,7 +304,6 @@ internal sealed partial class Dex {
     }
     string ConservarPiso(string leido,string confirmado,string region){
         if(PuedeSerPisoDudoso(leido,confirmado,region)){
-            // Keep the last good location through glare and staircase animations.
             if(confirmado!=null&&PisoCatalogado(confirmado,region))return null;
             if(DesglosaPisos(BaseZona(leido),region))return BaseZona(leido);
         }
@@ -328,7 +324,7 @@ internal sealed partial class Dex {
             var candidatas=Ubicaciones.Where(f=>f[1]==nombre).Select(f=>f[0]).Distinct().ToArray();
             return candidatas.Length==1?candidatas[0]:!vencida&&candidatas.Contains(anterior)?anterior:null;
         }
-        if(numero!=null)return RegionDeRuta(numero,anterior); // An ambiguous route is not evidence of changing regions.
+        if(numero!=null)return RegionDeRuta(numero,anterior);
         return anterior;
     }
     void PintarZona(string nombre,string numero,int hora,string estacion,string mensajePesca,bool pendiente){

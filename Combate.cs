@@ -30,8 +30,6 @@ internal sealed partial class Dex {
         return Regex.IsMatch(Normalizar(texto),@"\b(?:combate pvp|pvp battle|repeticion pvp|jugador contra jugador|player vs player)\b");
     }
 
-    // A trainer announcement is stronger than a visible HUD. Restrict this to
-    // announcements; the ordinary word "entrenador" in chat is not evidence.
     const string ClaseEntrenador = @"(?:nadador[a]?|pescador[a]?|montaner[oa]|entrenador[a]?|as|criador[a]?|camperista|dominguero|joven|ornitologo|ornitologa|bird keeper)";
     static bool EsCombateNoSalvaje(string texto){
         var normal=Normalizar(texto);
@@ -227,7 +225,6 @@ internal sealed partial class Dex {
         if(!juego.Contains(chat)||panel.Visible&&panel.Bounds.IntersectsWith(chat))return "";
         using(var imagen=CapturarArea(chat)){
             if(!zonas.ContainsKey("turnos")){
-                // In the upper part the battle window covers the right half of the chat.
                 int borde=(int)(juego.Width*.146);
                 int alto=Math.Min(imagen.Height,Math.Max(0,juego.Top+(int)(juego.Height*.746)-chat.Top));
                 if(borde<imagen.Width&&alto>0)
@@ -257,7 +254,6 @@ internal sealed partial class Dex {
         if(pvpConfirmado)MostrarCombateNoSalvaje();
         else if(safariCombate)MostrarSafari();
         else if(salvajeConfirmado&&rivalActivo!=null&&!combateMultiple&&maximoRivales<=1&&!recontarAlVolver&&vivos<=1){
-            // A transient occlusion must not replace a verified single capture panel.
             psEnPausa=true;
             RenderizarCaptura();
         }
@@ -281,8 +277,6 @@ internal sealed partial class Dex {
     }
     bool espectadorConfirmado;
     DateTime hastaEspectador, volverALeerPvP;
-    // Competitive battles display a centered VS alongside nicknames and turn/timer.
-    // The native B/Cerrar button is only present when spectating.
     static bool TieneVersusPvP(string texto){
         return Regex.IsMatch(Normalizar(texto),@"\b(?:vs|v5)\b");
     }
@@ -313,8 +307,6 @@ internal sealed partial class Dex {
             if(!PuedeCerrarEspectador(cerrar))return marcadorCompleto?1:0;
         }
         if(marcadorCompleto)return 2;
-        // A video overlay may hide the turn counter. Require the centered VS,
-        // the opposing-side clock and the native spectator button together.
         var zonaVersus=AreaRelativa(juego,.475,.046,.052,.045);
         using(var recorte=CapturarArea(zonaVersus)){
             if(!TieneVersusPvP(await Lectura.TextoClaro(recorte,174)))return 0;
@@ -330,7 +322,6 @@ internal sealed partial class Dex {
         return Regex.IsMatch(Normalizar(texto??""),@"\b(?:servidor\s+de\s+comer[cg][i1l]o|global\s+trade\s+link)\b");
     }
     async Task<bool> VerComercioAbierto(Rectangle juego){
-        // The centered trade window's rows can resemble several HP bars.
         var cabecera=AreaRelativa(juego,.06,.08,.62,.14);
         if(cabecera.IsEmpty)return false;
         if(Lectura.RotuloTapado(cabecera)||panel.Visible&&panel.Bounds.IntersectsWith(cabecera))return false;
@@ -374,9 +365,7 @@ internal sealed partial class Dex {
         var rotulo=AreaRelativa(juego,.176,.132,.16,.033);
         var chat=AreaChat(juego);
         var menu=AreaRelativa(juego,.168,.622,.252,.114);
-        // Los rivales de una horda pueden ocupar dos alturas distintas en el HUD.
         var banda=AreaRelativa(juego,.12,.092,.76,.184);
-        // No redimensionar antes del OCR: el anclaje final usa el HUD confirmado.
         BarraRival[] marcos;
         using(var imagen=CapturarArea(banda))marcos=BarrasRivales.Leer(imagen,juego.Width,juego.Height);
         bool tapado=Lectura.ZonaDeRivalesTapada(juego)||(panel.Visible&&panel.Bounds.IntersectsWith(banda));
@@ -417,7 +406,6 @@ internal sealed partial class Dex {
             if(!SigueEnJuego(juego,version))return true;
         }
         string dialogoInicial="";
-        // Catch confirmation belongs to the current dialog, not the scrollback.
         if(rivalActivo!=null&&salvajeConfirmado&&DateTime.UtcNow>=proximoDialogo){
             proximoDialogo=DateTime.UtcNow.AddMilliseconds(650);
             dialogoInicial=await LeerDialogoDeBatalla(juego);
@@ -434,9 +422,6 @@ internal sealed partial class Dex {
                 MostrarCombateNoSalvaje();panel.Anclar(juego,banda,menu,chat);return true;
             }
         }
-        // The ordinary dark-theme single-opponent HUD has its own left slot.
-        // Positively identify the species there before clearing an old multi count;
-        // real horde slots use a different layout.
         var candidatoIndividual=vivos.FirstOrDefault(b=>EsMarcoIndividual(b,juego,banda));
         var marcoIndividual=candidatoIndividual==null?Rectangle.Empty:MarcoEnPantalla(candidatoIndividual,banda);
         var ahoraIndividual=DateTime.UtcNow;
@@ -498,7 +483,6 @@ internal sealed partial class Dex {
             }
         }
         if(!hudDesplazado&&!marcoOscuro&&(!marcoPS||!salud.HasValue)){
-            // When the battle UI scale differs from the client scale, the dark bar shifts vertically.
             var busqueda=AreaRelativa(juego,.178,.125,.143,.13);
             if(!panel.Visible||!panel.Bounds.IntersectsWith(busqueda)){
                 int fila;
@@ -529,8 +513,6 @@ internal sealed partial class Dex {
             rivalHud=RivalVisible(cabecera,true);
         }
         if(rivalHud==null&&marcoOscuro){
-            // El rótulo animado puede mezclar el nombre con píxeles del bosque y con la Poké Ball.
-            // Lee una franja más estrecha con otro umbral, manteniendo el nivel como comprobación.
             var estrecha=new Rectangle(rotulo.Left+1,rotulo.Top+rotulo.Height*2/9,
                 Math.Max(12,(int)(rotulo.Width*.62)),Math.Max(8,(int)(rotulo.Height*.70)));
             foreach(int ajuste in new[]{0,1}){
@@ -566,20 +548,15 @@ internal sealed partial class Dex {
             string encontrado;
             if(rivalHud==null&&nombresCombate.TryGetValue(Normalizar(alterno.Trim()),out encontrado))rivalHud=encontrado;
         }
-        // A framed HP bar is positive battle evidence even when OCR misses the
-        // name. Never discard that frame and redisplay the encounter catalog.
         bool barraSinNombre=marcoPS&&salud.HasValue&&rivalHud==null&&vivos.Length==0;
         if(!barraSinNombre)posibleBarraSinNombreDesde=DateTime.MinValue;
         else if(posibleBarraSinNombreDesde==DateTime.MinValue)posibleBarraSinNombreDesde=DateTime.UtcNow;
-        // A dark shape in the map can mimic HP. Don't trap GPS indefinitely
-        // without a name, a chat rival or an already confirmed battle.
         bool batallaVisible=rivalHud!=null||vivos.Length>0||barraSinNombre&&
             (rivalActivo!=null||DateTime.UtcNow-posibleBarraSinNombreDesde<TimeSpan.FromSeconds(1));
         if(rivalHud==null&&marcoPS&&rivalActivo!=null)AplicarIcono(icono,iconoLeido);
         string textoMenu=dialogoInicial;
         if(!batallaVisible&&DateTime.UtcNow>=proximoAviso){
             proximoAviso=DateTime.UtcNow.AddMilliseconds(360);
-            // One wider scan includes both the buttons and the wild intro.
             var dialogoAncho=AreaRelativa(juego,.157,.615,.59,.127);
             textoMenu=await LeerArea(dialogoAncho,juego,2);
             if(!SigueEnJuego(juego,version))return true;
@@ -641,8 +618,6 @@ internal sealed partial class Dex {
         var encuentro=aparece??RivalDelChat(textoMenu)??RivalDelChat(chatVerificado);
         bool introduccion=aparece!=null;
         int turnoLeido=Math.Max(TurnoChat(chatVerificado),TurnoChat(textoMenu));
-        // Do not momentarily publish percentages before checking an explicit
-        // trainer/PvP announcement. A newly visible wild intro beats old chat.
         bool anuncioNoSalvaje=EsCombateNoSalvaje(textoMenu)||!introduccion&&EsCombateNoSalvaje(chatVerificado);
         if((pvpConfirmado&&!introduccion)||anuncioNoSalvaje){
             if(anuncioNoSalvaje)combateEntrenador=!EsPvP(textoMenu)&&!EsPvP(chatVerificado);
@@ -650,8 +625,6 @@ internal sealed partial class Dex {
             MostrarCombateNoSalvaje();panel.Anclar(juego,barra,rotulo,menu,chat);return true;
         }
         if(introduccion&&rivalHud!=null&&rivalHud!=aparece){
-            // The current opening dialogue names the new encounter. A leftover
-            // or misread plate must not attach another opponent's HP to it.
             rivalHud=null;
             salud=null;
             cabecera="";
@@ -675,8 +648,6 @@ internal sealed partial class Dex {
             return true;
         }
 
-        // Do not attach current HP to a previous opponent when an unreadable
-        // remaining horde bar can belong to another slot.
         if(rivalHud==null&&combateMultiple&&vivos.Length==1&&rivalActivo!=null){
             MostrarCenso(juego,banda,menu,chat,1,false);
             return true;
@@ -704,7 +675,6 @@ internal sealed partial class Dex {
         return true;
     }
     static string UnirNivelOcr(string cabecera){
-        // Bright textures can make Windows OCR insert an apostrophe into "22".
         return Regex.Replace(cabecera, @"(?<=[0-9])\s*['’´•]\s*(?=[0-9])", "");
     }
     void ActualizarNivelRival(string cabecera){

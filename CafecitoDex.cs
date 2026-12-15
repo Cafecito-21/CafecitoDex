@@ -167,8 +167,6 @@ internal sealed partial class Dex : Form {
             if(capturaInciertaDesde==DateTime.MinValue)capturaInciertaDesde=ahora;
             var juego=ObtenerAreaJuego();
             if(juego.IsEmpty&&!ClienteEnTransicion()){panel.Hide();return;}
-            // Una captura inválida durante un resize no reemplaza el contenido por
-            // una portada de error para volver a dibujarlo un instante después.
             if(panel.Visible&&ahora-capturaInciertaDesde<TimeSpan.FromMilliseconds(950))return;
         }else{
             mensaje="Volviendo a leer la ubicación.";
@@ -222,7 +220,7 @@ internal sealed partial class Dex : Form {
         Fila(opciones,Nota("Tema de color"),colores);
         opciones.Controls.Add(Nota("Arrastra el encabezado para mover la tarjeta. Usa la flecha para contraerla y la rueda para recorrer la lista."));
         opciones.Controls.Add(Nota("Cafecito Chill · Diseño de Cafecito Dex"));
-        opciones.Controls.Add(Nota("Fuentes: MMOBreeder (rutas y avisos), PokéMMO Tools / PokéMMO Hub (tasas base) y PikaMMO (avisos de respaldo). Créditos y enlaces en LEEME.md."));
+        opciones.Controls.Add(Nota("Fuentes: MMOBreeder (rutas y avisos), PokéMMO Tools / PokéMMO Hub (tasas base) y PikaMMO (avisos de respaldo). Créditos y enlaces en README.md."));
         var menu=new ContextMenuStrip();
         Action colorearMenu=()=>menu.Renderer=new ToolStripProfessionalRenderer(new ColoresMenu(colores.SelectedIndex)){RoundedEdges=false};
         colorearMenu();
@@ -268,7 +266,6 @@ internal sealed partial class Dex : Form {
     }
     void ReiniciarLectura(){
         if(cerrandoDex||IsDisposed)return;
-        // Invalidate an in-flight OCR result; let the current timer tick finish.
         revision++;
         LimpiarCombate();
         lecturaZona.Reiniciar();
@@ -368,8 +365,6 @@ internal sealed partial class Dex : Form {
         string pistaRegion=gps.Checked?RegionExplicita(texto)??RegionDeLugar(ciudad):null;
         string alternativa=null;
         Rectangle zonaMarcada;
-        // La primera lectura basta si incluye el destino inequívoco.
-        // Solo contrastamos números de ruta cuando pueden confundirse entre regiones.
         if(gps.Checked&&ciudad==null&&!tapado&&(lectura==null||pistaRegion==null)){
             var regionDirecta=RegionDeRuta(lectura,null);
             bool rutaClara=lectura!=null&&regionDirecta!=null&&!Regex.IsMatch(lectura,@"(.)\1")&&Regex.IsMatch(Normalizar(PrimeraLinea(texto)),@"\b(?:ch|canal|channel)\s*\d+\b");
@@ -408,8 +403,6 @@ internal sealed partial class Dex : Form {
                 }
             }
         }
-        // A high-contrast pass over the full HUD recovers white digits over terrain
-        // even when the narrow header crop misses their baseline or drops a digit.
         if(gps.Checked&&!tapado&&(ciudad==null||!Ubicaciones.Any(f=>f[1]==BaseZona(ciudad)))&&
             (lectura==null&&alternativa==null||EsRutaCorta(lectura)||EsRutaCorta(alternativa))&&
             (!panel.Visible||!panel.Bounds.IntersectsWith(hud))){
@@ -465,7 +458,6 @@ internal sealed partial class Dex : Form {
             panel.Anclar(juego,hud);
             return;
         }
-        // Publica la transición antes de esperar OCR opcional de pesca.
         var obstaculos=zonas.Values.Concat(new[]{hud}).ToArray();
         bool cambio=region.Text!=regionAnterior||lecturaZona.Ciudad!=ciudadAnterior||lecturaZona.Numero!=numeroAnterior;
         string pesca="";

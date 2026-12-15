@@ -39,7 +39,6 @@ internal static class BarrasRivales {
         for(int y=10*escala;y<h-2*escala;y++){
             int inicio=-1,ultimo=-1;
             for(int x=0;x<w;x+=saltoX){
-                // El borde inferior del HUD pasa de gris claro a medio y termina en un borde oscuro.
                 bool borde=Gris(pixeles[y*w+x],178,242)&&Gris(pixeles[(y+escala)*w+x],74,137)&&
                     Gris(pixeles[(y+2*escala)*w+x],32,87);
                 if(!borde&&Lavanda(pixeles[y*w+x]))
@@ -58,7 +57,6 @@ internal static class BarrasRivales {
                     int lleno=0;
                     for(int fila=y-10*escala;fila<=y-2*escala;fila++){
                         int origen=izquierda;
-                        // El antialias puede desplazar el primer píxel unos pocos puntos.
                         int limite=Math.Min(w,izquierda+Math.Max(4*escala,ancho/40));
                         int primer=Math.Max(inicio,izquierda-4*escala);
                         while(primer<limite&&!Lectura.ColorDePS(Color.FromArgb(pixeles[fila*w+primer]),true))primer++;
@@ -73,8 +71,6 @@ internal static class BarrasRivales {
             }
         }
 
-        // Tema oscuro: el HUD tiene dos bordes casi negros, no una linea gris.
-        // Requiere relleno de PS dentro de ambos bordes para no contar decoracion.
         if(!barras.Any(b=>b.PS>0))for(int y=8*escala;y<h-12*escala;y++){
             int inicio=-1,ultimo=-1;
             for(int x=0;x<w;x+=saltoX){

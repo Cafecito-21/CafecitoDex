@@ -30,7 +30,6 @@ internal sealed partial class Dex {
         if(!SigueEnJuego(juego,version))return;
         string accion;
         bool botones=MenuSafari(menu,out accion);
-        // The latest zone is only a hint; prefer the current header/steps for a new fight.
         if(botones||InteriorSafari(zona)||!lecturaZona.TieneZona||rivalActivo==null){
             var hud=AreaRelativa(juego,0,0,.265,.119);
             string texto=await LeerArea(hud,juego,2);
@@ -44,7 +43,6 @@ internal sealed partial class Dex {
                     if(normal.StartsWith("gran pantano")||normal.StartsWith("great marsh"))regionVista="Sinnoh";
                     else if(Regex.IsMatch(normal,@"\b(?:zona|area) (?:central|este|oeste|east|west)\b"))regionVista="Kanto";
                 }
-                // Do not use previously read region alone to infer Kanto from an unnamed Safari map.
                 if(regionVista!="Kanto"&&regionVista!="Johto"&&regionVista!="Hoenn"&&regionVista!="Sinnoh")regionVista="";
                 if(regionVista=="Sinnoh"&&!botones)accion="Barro / Roca";
                 safariCombate=true;regionSafari=regionVista;zonaSafari=zona??"";accionSafari=accion;
