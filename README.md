@@ -2,7 +2,7 @@
 
 Panel no oficial para Windows con encuentros por zona, estimaciones de captura y avisos de Swarms y Alfas.
 
-**[Descargar para Windows](https://github.com/Cafecito-21/CafecitoDex/archive/refs/heads/main.zip)** · Versión en pruebas 1.52
+**[Descargar para Windows](https://github.com/Cafecito-21/CafecitoDex/archive/refs/heads/main.zip)** · Versión en pruebas 1.53
 
 Extrae el ZIP una sola vez, abre PokéMMO y ejecuta **CafecitoDex.exe** desde la carpeta extraída. Pulsa **Vincular PokéMMO**. Requiere Windows 10 u 11 de 64 bits y .NET Framework 4.8. El ejecutable no tiene firma digital.
 

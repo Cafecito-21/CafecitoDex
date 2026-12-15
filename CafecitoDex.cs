@@ -482,7 +482,7 @@ internal sealed partial class Dex : Form {
     }
     void Actualizar(){
         tasa.Enabled=!auto.Checked&&especie.SelectedIndex==0;
-        if(alfaEnCombate){resultado.Text="Captura Alfa: tasas sin verificar.";return;}
+        if(alfaEnCombate){resultado.Text=MensajeCapturaAlfa;return;}
         if((auto.Checked&&!valido)||hp.Value<=0){resultado.Text="Sin estimación de captura.";return;}
         resultado.Text=string.Join(Environment.NewLine,Probabilidades((int)turno.Value).Select(f=>f[0]+"   "+f[1]));
     }
@@ -519,7 +519,7 @@ internal sealed partial class Dex : Form {
                 if(form.RivalVisible("Alpha Lucario Lv. 64")!="Lucario"||form.RivalDelAviso("¡Un Lucario Alfa salvaje!")!="Lucario"
                     ||!AlfaEnTexto("Lucario (Alfa) Nv. 64","Lucario")||AlfaEnTexto("Ruinas Alfa","Lucario"))return 81;
                 form.ActivarRival("Lucario",50);form.alfaEnCombate=true;form.salvajeConfirmado=true;
-                if(form.Probabilidades(2,true).Length!=0)return 82;
+                form.Actualizar(); if(form.Probabilidades(2,true).Length!=0||form.resultado.Text!="No hay porcentaje confirmado durante los Alfas.")return 82;
                 form.LimpiarCombate();
                 return form.alfaEnCombate||form.Probabilidades(2,true).Length!=23?83:0;
             }

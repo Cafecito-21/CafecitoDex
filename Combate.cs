@@ -695,6 +695,7 @@ internal sealed partial class Dex {
         int leido;
         if(nivel.Success&&int.TryParse(nivel.Groups[1].Value,out leido)&&leido>=1&&leido<=100)nivelRival=leido;
     }
+    const string MensajeCapturaAlfa="No hay porcentaje confirmado durante los Alfas.";
     void RenderizarCaptura(){
         if(pvpConfirmado){MostrarCombateNoSalvaje();return;}
         if(!salvajeConfirmado){
@@ -703,7 +704,7 @@ internal sealed partial class Dex {
         }
         if(safariCombate){MostrarSafari();return;}
         if(alfaEnCombate){
-            panel.Datos(rivalActivo+" Alfa",hp.Value+"% PS",new string[0][],"Captura Alfa: tasas sin verificar.",true);
+            panel.Datos(rivalActivo+" Alfa",hp.Value+"% PS",new string[0][],MensajeCapturaAlfa,true);
             return;
         }
         bool estimado=turnoDetectado==0&&DateTime.UtcNow<turnoVisualHasta;
