@@ -186,7 +186,7 @@ internal sealed partial class Dex {
     }
     static bool CoincideMetodo(string[] fila,string metodo){
         bool esSenuelo=fila[5]=="Señuelo"||fila[6]=="Señuelo"||fila[7]=="Señuelo";
-        bool especial=fila[3]=="Sombra"||fila[5]=="Fenómeno"||esSenuelo||fila[3]=="Golpe Roca";
+        bool especial=fila[3]=="Sombra"||esSenuelo||fila[3]=="Golpe Roca";
         if(metodo=="Señuelo")return esSenuelo;
         if(metodo=="Todos")return true;
         if(metodo=="Especiales")return especial;
@@ -334,7 +334,7 @@ internal sealed partial class Dex {
     void PintarZona(string nombre,string numero,int hora,string estacion,string mensajePesca,bool pendiente){
         string zona=numero??nombre;
         if(zona==null){
-            panel.Datos("Buscando ubicación","Región por confirmar",new string[0][],"Esperando el rótulo del juego.");
+            panel.DatosZona(null,"Encuentros","",new string[0][],"Actualizando ubicación.",DateTime.UtcNow);
             return;
         }
         if(ruta.Items.Contains(zona)&&ruta.Text!=zona)ruta.SelectedItem=zona;
@@ -348,30 +348,30 @@ internal sealed partial class Dex {
         string periodo=hora==5?"Mañana":hora==6?"Día":hora==7?"Noche":"";
         string titulo=numero==null?zonaCatalogo:"Ruta "+numero;
         if(string.IsNullOrEmpty(region.Text)){
-            panel.Datos(titulo,"Región por confirmar",new string[0][],"Buscando una señal de la región.");
+            panel.DatosZona(null,"Encuentros","",new string[0][],"Actualizando ubicación.",DateTime.UtcNow);
             return;
         }
         string[][] deZona;
         if(!catalogoPorZona.TryGetValue(clave,out deZona)){
             if(numero==null&&zona.IndexOf('(')<0&&Subzonas.Any(f=>f[0]==region.Text&&f[1]==zona)){
-                panel.Datos(titulo,region.Text,new string[0][],"Esperando el piso o la sección.");
+                panel.DatosZona(null,titulo,region.Text,new string[0][],"Esperando el piso o la sección.",DateTime.UtcNow);
                 return;
             }
             if(nombre=="Caverna Agudeza"||nombre=="Zona Sobrevivir"){
-                panel.Datos(titulo,region.Text,new string[0][],"Sin encuentros registrados aquí.");
+                panel.DatosZona(clave,titulo,region.Text,new string[0][],"Sin encuentros registrados aquí.",DateTime.UtcNow);
                 return;
             }
             if(nombre!=null&&nombre.StartsWith("Bajo el agua (",StringComparison.Ordinal)){
-                panel.Datos(titulo,region.Text,new string[0][],"Sin datos confirmados de buceo.");
+                panel.DatosZona(clave,titulo,region.Text,new string[0][],"Sin datos confirmados de buceo.",DateTime.UtcNow);
                 return;
             }
             bool pendienteCatalogo=numero!=null||nombre!=null&&(EsSubterraneo(nombre)||
                 Ubicaciones.Any(f=>f[0]==region.Text&&f[1]==nombre.Split('(')[0].Trim()));
             if(pendienteCatalogo){
-                panel.Datos(titulo,region.Text,new string[0][],"Tabla de encuentros no disponible");
+                panel.DatosZona(clave,titulo,region.Text,new string[0][],"Tabla de encuentros no disponible",DateTime.UtcNow);
                 return;
             }
-            panel.Datos(titulo,region.Text,new string[0][],"Sin encuentros");
+            panel.DatosZona(clave,titulo,region.Text,new string[0][],"Sin encuentros",DateTime.UtcNow);
             return;
         }
         bool hayMetodo=deZona.Any(f=>CoincideMetodo(f,elegido));
@@ -381,7 +381,7 @@ internal sealed partial class Dex {
         string detalle=string.Join(" · ",etiquetas.Where(v=>!string.IsNullOrEmpty(v)));
         if(pendiente)detalle="Última ubicación · "+detalle;
         if(hayMetodo&&(hora<0||estacion==null)&&elegido!="Señuelo"){
-            panel.Datos(titulo,detalle,new string[0][],"Leyendo hora y estación…");
+            panel.DatosZona(null,titulo,detalle,new string[0][],"Leyendo hora y estación…",DateTime.UtcNow);
             return;
         }
         if(faltan.Checked){
@@ -390,7 +390,7 @@ internal sealed partial class Dex {
             }
         }
         var filas=Filtrar(deZona,elegido,hora,estacion);
-        panel.Datos(titulo,detalle,filas,elegido=="Hordas"?"Sin hordas para este horario.":
-            elegido=="Señuelo"?"No hay encuentros con señuelo.":"Sin encuentros");
+        panel.DatosZona(clave,titulo,detalle,filas,elegido=="Hordas"?"Sin hordas para este horario.":
+            elegido=="Señuelo"?"No hay encuentros con señuelo.":"Sin encuentros",DateTime.UtcNow);
     }
 }

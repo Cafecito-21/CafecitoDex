@@ -3487,7 +3487,6 @@ Hoenn	119	Carvanha	Supercaña	30-40	80%	80%	80%	Otoño
 Hoenn	119	Carvanha	Supercaña	30-40	65%	65%	65%	Primavera, Verano, Invierno
 Hoenn	119	Sharpedo	Supercaña	30-40	35%	35%	35%	Primavera, Verano, Invierno
 Hoenn	119	Sharpedo	Supercaña	30-40	20%	20%	20%	Otoño
-Hoenn	119	Feebas	Supercaña	20-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Hoenn	120	Marill	Hierba	28-30	20%	20%	10%	Invierno
 Hoenn	120	Linoone	Hierba	28-31	20%	20%	20%	Invierno
 Hoenn	120	Oddish	Hierba	28-30	—	—	15%	Primavera
@@ -5545,8 +5544,6 @@ Teselia	1	Patrat	Hierba	2-4	45%	45%	45%	Todo el año
 Teselia	1	Lillipup	Hierba	2-4	45%	45%	45%	Todo el año
 Teselia	1	Jigglypuff	Hierba	2-4	10%	10%	10%	Todo el año
 Teselia	1	Wingull	Hierba	7	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	1	Audino	Hierba	3-4	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	1	Scraggy	Hierba	3-4	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	1	Scraggy	Hierba agitada	32-34	35%	35%	55%	Verano, Otoño
 Teselia	1	Scraggy	Hierba agitada	32-34	25%	25%	45%	Primavera
 Teselia	1	Watchog	Hierba agitada	33-35	30%	30%	20%	Primavera
@@ -5564,21 +5561,12 @@ Teselia	1	Jigglypuff	Horda · Hierba agitada ×5	30-31	2.5%	2.5%	2.5%	Verano
 Teselia	1	Spheal	Horda · Hierba agitada ×5	30-31	2.5%	2.5%	2.5%	Invierno
 Teselia	1	Watchog	Horda · Hierba agitada ×5	30-31	2.5%	2.5%	2.5%	Primavera, Invierno
 Teselia	1	Herdier	Horda · Hierba agitada ×5	30-31	2.5%	2.5%	2.5%	Primavera, Verano
-Teselia	1	Fearow	Sombra	34-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	1	Wingull	Sombra	34-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	1	Rufflet	Sombra	34-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	1	Vullaby	Sombra	34-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	1	Basculin	Surf	31-33	95%	95%	95%	Primavera, Verano, Otoño
 Teselia	1	Basculin	Surf	31-33	75%	75%	75%	Invierno
 Teselia	1	Spheal	Surf	31-33	20%	20%	20%	Invierno
 Teselia	1	Shellder	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	1	Mantine	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	1	Basculin	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	1	Alomomola	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	1	Basculin	Horda · Surf ×5	29-30	5%	5%	5%	Todo el año
 Teselia	1	Basculin	Supercaña	30-40	100%	100%	100%	Todo el año
-Teselia	1	Qwilfish	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	1	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	1	Jigglypuff	Horda · Dulce Aroma ×3	2	50%	50%	50%	Primavera, Otoño
 Teselia	1	Patrat	Horda · Dulce Aroma ×3	2	50%	50%	50%	Verano, Otoño, Invierno
 Teselia	1	Lillipup	Horda · Dulce Aroma ×3	2	50%	50%	50%	Primavera, Verano, Invierno
@@ -5591,13 +5579,6 @@ Teselia	2	Purrloin	Hierba	4-6	10%	10%	30%	Primavera, Verano, Invierno
 Teselia	2	Jigglypuff	Hierba	4-6	10%	10%	10%	Todo el año
 Teselia	2	Lickitung	Hierba	4	5%	5%	5%	Todo el año
 Teselia	2	Hoothoot	Hierba	9	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	2	Jigglypuff	Hierba	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	2	Dunsparce	Hierba	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	2	Audino	Hierba	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	2	Spearow	Sombra	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	2	Swablu	Sombra	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	2	Rufflet	Sombra	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	2	Vullaby	Sombra	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	2	Patrat	Horda · Dulce Aroma ×3	2-3	100%	100%	100%	Primavera
 Teselia	2	Patrat	Horda · Dulce Aroma ×3	2-3	100%	100%	50%	Otoño
 Teselia	2	Lillipup	Horda · Dulce Aroma ×3	2-3	100%	100%	50%	Verano
@@ -5624,9 +5605,6 @@ Teselia	3	Budew	Hierba	8-11	10%	10%	—	Primavera
 Teselia	3	Lillipup	Hierba	8-11	10%	10%	10%	Verano
 Teselia	3	Yanma	Hierba	7-10	5%	5%	—	Invierno
 Teselia	3	Tepig	Hierba	14	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	3	Psyduck	Hierba	12-14	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	3	Buizel	Hierba	12-14	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	3	Audino	Hierba	12-14	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	3	Budew	Horda · Hierba ×3	6-7	5%	5%	—	Primavera
 Teselia	3	Patrat	Horda · Hierba ×3	6-7	2.5%	2.5%	5%	Otoño
 Teselia	3	Purrloin	Horda · Hierba ×3	6-7	—	—	5%	Primavera
@@ -5662,16 +5640,11 @@ Teselia	3	Budew	Horda · Hierba agitada ×3	8-9	2.5%	2.5%	—	Primavera
 Teselia	3	Patrat	Horda · Hierba agitada ×3	8-9	2.5%	2.5%	2.5%	Invierno
 Teselia	3	Lillipup	Horda · Hierba agitada ×3	8-9	2.5%	2.5%	2.5%	Invierno
 Teselia	3	Pidove	Horda · Hierba agitada ×3	8-9	2.5%	2.5%	—	Verano
-Teselia	3	Swablu	Sombra	12-14	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	3	Ducklett	Sombra	12-14	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	3	Basculin	Surf	31-33	65%	65%	65%	Primavera, Verano, Invierno
 Teselia	3	Basculin	Surf	31-33	55%	55%	55%	Otoño
 Teselia	3	Corphish	Surf	31-33	40%	40%	40%	Otoño
 Teselia	3	Corphish	Surf	31-33	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	3	Floatzel	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	3	Golduck	Surf	33-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	3	Floatzel	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	3	Basculin	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	3	Basculin	Horda · Surf ×5	29-30	5%	5%	5%	Verano, Otoño, Invierno
 Teselia	3	Corphish	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Primavera
 Teselia	3	Basculin	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Primavera
@@ -5679,9 +5652,6 @@ Teselia	3	Goldeen	Supercaña	30-40	80%	80%	80%	Otoño
 Teselia	3	Goldeen	Supercaña	30-40	70%	70%	70%	Primavera, Verano, Invierno
 Teselia	3	Basculin	Supercaña	30-40	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	3	Basculin	Supercaña	30-40	20%	20%	20%	Otoño
-Teselia	3	Poliwhirl	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	3	Seaking	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	3	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	4	Sandile	Hierba	17-19	40%	40%	15%	Otoño
 Teselia	4	Darumaka	Hierba	17-19	35%	35%	40%	Verano
 Teselia	4	Sandile	Hierba	17-19	35%	35%	10%	Verano
@@ -5705,13 +5675,8 @@ Teselia	4	Minccino	Horda · Hierba ×3	15-16	2.5%	2.5%	5%	Primavera
 Teselia	4	Sandile	Horda · Hierba ×3	15-16	2.5%	2.5%	—	Primavera, Verano
 Teselia	4	Trubbish	Horda · Hierba ×3	15-16	2.5%	2.5%	2.5%	Invierno
 Teselia	4	Minccino	Horda · Hierba ×3	15-16	2.5%	2.5%	2.5%	Invierno
-Teselia	4	Sigilyph	Sombra	19-21	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	4	Rufflet	Sombra	19-21	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	4	Vullaby	Sombra	19-21	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	4	Frillish	Surf	31-33	95%	95%	95%	Todo el año
 Teselia	4	Kingler	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	4	Jellicent	Surf	40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	4	Alomomola	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	4	Frillish	Horda · Surf ×5	29-30	5%	5%	5%	Todo el año
 Teselia	4	Luvdisc	Supercaña	30-40	70%	70%	70%	Verano
 Teselia	4	Luvdisc	Supercaña	30-40	50%	50%	50%	Primavera, Otoño
@@ -5728,11 +5693,6 @@ Teselia	4	Krabby	Supercaña	30-40	5%	5%	5%	Verano
 Teselia	4	Qwilfish	Supercaña	30-40	5%	5%	5%	Verano
 Teselia	4	Clamperl	Supercaña	30-40	5%	5%	5%	Verano
 Teselia	4	Finneon	Supercaña	30-40	5%	5%	5%	Invierno
-Teselia	4	Kingler	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	4	Huntail	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	4	Gorebyss	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	4	Relicanth	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	4	Luvdisc	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	4	Dwebble	Golpe Roca	20-22	90%	90%	90%	Verano
 Teselia	4	Dwebble	Golpe Roca	20-22	80%	80%	80%	Primavera, Otoño
 Teselia	4	Dwebble	Golpe Roca	20-22	60%	60%	60%	Invierno
@@ -5753,10 +5713,6 @@ Teselia	5	Solosis	Hierba	22-23	20%	20%	15%	Verano
 Teselia	5	Ponyta	Hierba	22-23	15%	15%	15%	Verano
 Teselia	5	Liepard	Hierba	22-23	—	—	15%	Verano
 Teselia	5	Drifloon	Hierba	26	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	5	Ditto	Hierba	23-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	5	Audino	Hierba	23-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	5	Cinccino	Hierba	23-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	5	Emolga	Hierba	23-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	5	Trubbish	Horda · Hierba ×3	20-21	5%	5%	2.5%	Otoño
 Teselia	5	Minccino	Horda · Hierba ×3	20-21	5%	5%	5%	Invierno
 Teselia	5	Solosis	Horda · Hierba ×3	20-21	5%	5%	2%	Primavera
@@ -5808,10 +5764,6 @@ Teselia	6	Shelmet	Hierba	24-25	10%	10%	5%	Invierno
 Teselia	6	Ponyta	Hierba	24-25	5%	5%	5%	Verano
 Teselia	6	Swadloon	Hierba	24-26	5%	5%	5%	Otoño
 Teselia	6	Oshawott	Hierba	29	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	6	Audino	Hierba	29-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	6	Leavanny	Hierba	29-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	6	Emolga	Hierba	29-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	6	Escavalier	Hierba	29-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	6	Marill	Horda · Hierba ×5	22-23	5%	5%	5%	Invierno
 Teselia	6	Swadloon	Horda · Hierba ×5	22-23	5%	5%	5%	Primavera
 Teselia	6	Swadloon	Horda · Hierba ×5	22-23	3%	3%	2%	Otoño
@@ -5843,14 +5795,9 @@ Teselia	6	Ponyta	Hierba agitada	27-28	5%	5%	5%	Verano
 Teselia	6	Swadloon	Hierba agitada	27-29	5%	5%	5%	Otoño
 Teselia	6	Accelgor	Hierba agitada	32	Señuelo	Señuelo	Señuelo	Todo el año
 Teselia	6	Deerling	Horda · Hierba agitada ×5	25-26	5%	5%	5%	Todo el año
-Teselia	6	Swablu	Sombra	29-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	6	Ducklett	Sombra	29-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	6	Basculin	Surf	31-33	75%	75%	55%	Todo el año
 Teselia	6	Marill	Surf	31-33	20%	20%	40%	Todo el año
 Teselia	6	Bibarel	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	6	Golduck	Surf	33-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	6	Floatzel	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	6	Basculin	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	6	Marill	Horda · Surf ×5	29-30	5%	5%	5%	Verano
 Teselia	6	Basculin	Horda · Surf ×5	29-30	5%	5%	5%	Invierno
 Teselia	6	Marill	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Primavera, Otoño
@@ -5861,9 +5808,6 @@ Teselia	6	Poliwag	Supercaña	30-40	30%	30%	50%	Primavera, Verano
 Teselia	6	Poliwag	Supercaña	30-40	15%	15%	25%	Otoño, Invierno
 Teselia	6	Poliwhirl	Supercaña	30-40	10%	10%	20%	Primavera, Verano
 Teselia	6	Poliwhirl	Supercaña	30-40	5%	5%	10%	Otoño, Invierno
-Teselia	6	Poliwhirl	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	6	Politoed	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	6	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	7	Zebstrika	Hierba	27-29	25%	25%	25%	Otoño
 Teselia	7	Zangoose	Hierba	27-29	15%	15%	20%	Invierno
 Teselia	7	Seviper	Hierba	27-29	15%	15%	20%	Verano
@@ -5883,10 +5827,6 @@ Teselia	7	Watchog	Hierba	27-28	10%	10%	10%	Primavera, Verano, Otoño
 Teselia	7	Watchog	Hierba	27-28	10%	10%	5%	Invierno
 Teselia	7	Foongus	Hierba	27-28	5%	5%	10%	Otoño, Invierno
 Teselia	7	Pignite	Hierba	32	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	7	Ponyta	Hierba	31-32	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	7	Unfezant	Hierba	32	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	7	Audino	Hierba	31-32	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	7	Emolga	Hierba	31-32	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	7	Watchog	Horda · Hierba ×5	25-26	2.5%	2.5%	2.5%	Otoño
 Teselia	7	Zebstrika	Horda · Hierba ×5	27	2.5%	2.5%	2.5%	Verano
 Teselia	7	Deerling	Horda · Hierba ×5	25-26	2.5%	2.5%	2.5%	Todo el año
@@ -5944,18 +5884,12 @@ Teselia	8	Palpitoad	Surf	32-34	15%	15%	30%	Primavera, Verano
 Teselia	8	Palpitoad	Surf	32-34	10%	10%	20%	Otoño
 Teselia	8	Palpitoad	Surf	32-34	10%	10%	15%	Invierno
 Teselia	8	Seismitoad	Surf	37	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	8	Dewgong	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	8	Sealeo	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	8	Seismitoad	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	8	Palpitoad	Horda · Surf ×5	30-31	2.5%	2.5%	3%	Primavera, Verano, Otoño
 Teselia	8	Seel	Horda · Surf ×5	30-31	2.5%	2.5%	2.5%	Invierno
 Teselia	8	Stunfisk	Horda · Surf ×5	30-31	2.5%	2.5%	2%	Primavera, Verano, Otoño
 Teselia	8	Stunfisk	Horda · Surf ×5	30-31	2.5%	2.5%	2.5%	Invierno
 Teselia	8	Barboach	Supercaña	30-40	70%	70%	70%	Todo el año
 Teselia	8	Stunfisk	Supercaña	30-40	30%	30%	30%	Todo el año
-Teselia	8	Barboach	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	8	Whiscash	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	8	Stunfisk	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	9	Minccino	Hierba	35-37	25%	25%	10%	Primavera, Verano, Invierno
 Teselia	9	Pawniard	Hierba	35-37	20%	20%	25%	Otoño
 Teselia	9	Minccino	Hierba	35-37	20%	20%	10%	Otoño
@@ -5971,9 +5905,6 @@ Teselia	9	Sableye	Hierba	35-37	10%	10%	10%	Otoño
 Teselia	9	Garbodor	Hierba	36-37	10%	10%	10%	Primavera, Verano, Invierno
 Teselia	9	Garbodor	Hierba	36-37	10%	10%	5%	Otoño
 Teselia	9	Reuniclus	Hierba	41	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	9	Absol	Hierba	41-42	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	9	Cinccino	Hierba	41-42	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	9	Emolga	Hierba	41-42	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	9	Grimer	Horda · Hierba ×5	33-34	5%	5%	5%	Primavera
 Teselia	9	Gothorita	Horda · Hierba ×5	33-34	5%	5%	5%	Otoño
 Teselia	9	Duosion	Horda · Hierba ×5	33-34	5%	5%	5%	Invierno
@@ -6020,9 +5951,6 @@ Teselia	10	Vullaby	Hierba	36-38	10%	10%	5%	Invierno
 Teselia	10	Throh	Hierba	36-38	5%	5%	5%	Primavera, Verano, Otoño
 Teselia	10	Sawk	Hierba	36-38	5%	5%	5%	Primavera, Verano, Otoño
 Teselia	10	Marowak	Hierba	41	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	10	Absol	Hierba	43-44	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	10	Stoutland	Hierba	43-44	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	10	Emolga	Hierba	43-44	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	10	Herdier	Horda · Hierba ×5	34-35	5%	5%	5%	Verano
 Teselia	10	Foongus	Horda · Hierba ×5	34-35	5%	5%	5%	Primavera
 Teselia	10	Herdier	Horda · Hierba ×5	34-35	2.5%	2.5%	2.5%	Invierno
@@ -6053,16 +5981,8 @@ Teselia	10	Vullaby	Horda · Hierba agitada ×5	37-38	5%	5%	5%	Otoño
 Teselia	10	Throh	Horda · Hierba agitada ×5	37-38	2.5%	2.5%	2.5%	Primavera
 Teselia	10	Sawk	Horda · Hierba agitada ×5	37-38	2.5%	2.5%	2.5%	Primavera
 Teselia	10	Rufflet	Horda · Hierba agitada ×5	37-38	2.5%	2.5%	—	Verano
-Teselia	10	Fearow	Sombra	43-44	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	10	Murkrow	Sombra	43-44	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	10	Altaria	Sombra	43-44	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	10	Honchkrow	Sombra	43-44	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	10	Boldore	Golpe Roca	39-41	90%	90%	90%	Todo el año
 Teselia	10	Gigalith	Golpe Roca	39-41	10%	10%	10%	Todo el año
-Teselia	10	Stoutland	Hierba	36	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	10	Audino	Hierba	33-36	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	10	Throh	Hierba	36	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	10	Emolga	Hierba	34	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	11	Golduck	Hierba	51-52	20%	20%	15%	Invierno
 Teselia	11	Marill	Hierba	50-52	20%	20%	10%	Invierno
 Teselia	11	Zangoose	Hierba	51-52	15%	15%	20%	Invierno
@@ -6093,10 +6013,6 @@ Teselia	11	Pawniard	Hierba	50-52	5%	5%	5%	Primavera, Verano
 Teselia	11	Rufflet	Hierba	50-52	5%	5%	—	Invierno
 Teselia	11	Vullaby	Hierba	50-52	5%	5%	5%	Invierno
 Teselia	11	Venomoth	Hierba	55	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	11	Yanma	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	11	Gliscor	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	11	Emolga	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	11	Escavalier	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	11	Golduck	Horda · Hierba ×5	48-49	2.5%	2.5%	5%	Verano
 Teselia	11	Marill	Horda · Hierba ×5	48-49	5%	5%	5%	Otoño
 Teselia	11	Marill	Horda · Hierba ×5	48-49	2.5%	2.5%	2%	Invierno
@@ -6143,14 +6059,9 @@ Teselia	11	Zangoose	Horda · Hierba agitada ×5	51-52	—	—	2.5%	Invierno
 Teselia	11	Seviper	Horda · Hierba agitada ×5	51-52	—	—	2.5%	Verano
 Teselia	11	Shelmet	Horda · Hierba agitada ×5	54	2.5%	2.5%	2%	Otoño
 Teselia	11	Gligar	Horda · Hierba agitada ×5	51-52	—	—	1%	Otoño
-Teselia	11	Fearow	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	11	Gliscor	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	11	Swanna	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	11	Basculin	Surf	50-52	70%	70%	60%	Todo el año
 Teselia	11	Floatzel	Surf	50-52	25%	25%	35%	Todo el año
 Teselia	11	Floatzel	Surf	55	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	11	Floatzel	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	11	Basculin	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	11	Floatzel	Horda · Surf ×5	48-49	5%	5%	5%	Verano
 Teselia	11	Basculin	Horda · Surf ×5	48-49	5%	5%	5%	Invierno
 Teselia	11	Floatzel	Horda · Surf ×5	48-49	2.5%	2.5%	2.5%	Primavera, Otoño
@@ -6159,8 +6070,6 @@ Teselia	11	Goldeen	Supercaña	30-40	80%	80%	80%	Otoño
 Teselia	11	Goldeen	Supercaña	30-40	70%	70%	70%	Primavera, Verano, Invierno
 Teselia	11	Basculin	Supercaña	30-40	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	11	Basculin	Supercaña	30-40	20%	20%	20%	Otoño
-Teselia	11	Seaking	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	11	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	11	Boldore	Golpe Roca	53-55	80%	80%	80%	Todo el año
 Teselia	11	Gigalith	Golpe Roca	53-55	20%	20%	20%	Todo el año
 Teselia	12	Dunsparce	Hierba	53-55	40%	40%	45%	Invierno
@@ -6192,12 +6101,6 @@ Teselia	12	Cherrim	Hierba	52-54	5%	5%	—	Todo el año
 Teselia	12	Tranquill	Hierba	52-54	5%	5%	—	Verano, Invierno
 Teselia	12	Sewaddle	Hierba	52-53	5%	5%	5%	Otoño, Invierno
 Teselia	12	Sunflora	Hierba	58	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	12	Butterfree	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	12	Beedrill	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	12	Sunflora	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	12	Roserade	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	12	Vespiquen	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	12	Emolga	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	12	Rapidash	Horda · Hierba ×5	50-51	5%	5%	5%	Primavera
 Teselia	12	Dunsparce	Horda · Hierba ×5	50-51	5%	5%	5%	Invierno
 Teselia	12	Caterpie	Horda · Hierba ×5	50-51	2.5%	2.5%	2.5%	Otoño
@@ -6241,9 +6144,6 @@ Teselia	12	Metapod	Horda · Hierba agitada ×5	52-53	2.5%	2.5%	2.5%	Verano
 Teselia	12	Kakuna	Horda · Hierba agitada ×5	52-53	2.5%	2.5%	2.5%	Verano
 Teselia	12	Roselia	Horda · Hierba agitada ×5	52-53	2.5%	2.5%	—	Primavera
 Teselia	12	Rapidash	Horda · Hierba agitada ×5	52-53	2%	2%	2%	Invierno
-Teselia	12	Unfezant	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	12	Braviary	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	12	Mandibuzz	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	13	Tangela	Hierba	53-55	40%	40%	40%	Primavera
 Teselia	13	Lunatone	Hierba	53-55	—	—	35%	Invierno
 Teselia	13	Solrock	Hierba	53-55	35%	35%	—	Invierno
@@ -6269,9 +6169,6 @@ Teselia	13	Drifblim	Hierba	53-55	—	—	10%	Primavera
 Teselia	13	Absol	Hierba	53-55	7.5%	7.5%	7.5%	Otoño
 Teselia	13	Absol	Hierba	53-55	5%	5%	5%	Primavera, Verano, Invierno
 Teselia	13	Crobat	Hierba	58	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	13	Nosepass	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	13	Tangrowth	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	13	Emolga	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	13	Tangela	Horda · Hierba ×5	51-52	5%	5%	5%	Primavera
 Teselia	13	Tangela	Horda · Hierba ×5	51-52	2.5%	2.5%	5%	Invierno
 Teselia	13	Swellow	Horda · Hierba ×5	51-52	5%	5%	—	Otoño
@@ -6314,8 +6211,6 @@ Teselia	13	Tangela	Horda · Hierba agitada ×5	54-55	2.5%	2.5%	2.5%	Otoño
 Teselia	13	Swellow	Horda · Hierba agitada ×5	54-55	2.5%	2.5%	—	Primavera
 Teselia	13	Solrock	Horda · Hierba agitada ×5	54-55	2.5%	2.5%	—	Otoño
 Teselia	13	Drifblim	Horda · Hierba agitada ×5	54-55	—	—	2.5%	Otoño
-Teselia	13	Crobat	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	13	Pelipper	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	13	Frillish	Surf	53-54	60%	60%	60%	Otoño
 Teselia	13	Staryu	Surf	53-55	—	—	50%	Verano
 Teselia	13	Frillish	Surf	53-54	50%	50%	50%	Primavera, Invierno
@@ -6330,9 +6225,6 @@ Teselia	13	Wingull	Surf	53-54	10%	10%	5%	Primavera, Verano, Otoño
 Teselia	13	Basculin	Surf	53-55	10%	10%	10%	Todo el año
 Teselia	13	Wingull	Surf	53-54	5%	5%	5%	Invierno
 Teselia	13	Eelektross	Surf	58	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	13	Corsola	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	13	Jellicent	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	13	Alomomola	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	13	Basculin	Horda · Surf ×5	51-52	2.5%	2.5%	5%	Primavera
 Teselia	13	Frillish	Horda · Surf ×5	51-52	2.5%	2.5%	5%	Otoño
 Teselia	13	Pelipper	Horda · Surf ×5	51-52	2.5%	2.5%	—	Primavera, Otoño
@@ -6350,9 +6242,6 @@ Teselia	13	Shellder	Supercaña	30-40	25%	25%	25%	Primavera, Otoño
 Teselia	13	Krabby	Supercaña	30-40	25%	25%	25%	Primavera, Otoño
 Teselia	13	Krabby	Supercaña	30-40	20%	20%	20%	Verano
 Teselia	13	Shellder	Supercaña	30-40	10%	10%	10%	Verano
-Teselia	13	Cloyster	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	13	Kingler	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	13	Luvdisc	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	13	Crustle	Golpe Roca	56-58	100%	100%	100%	Todo el año
 Teselia	14	Jigglypuff	Hierba	51-53	30%	30%	25%	Invierno
 Teselia	14	Golduck	Hierba	51-53	15%	15%	30%	Primavera
@@ -6377,9 +6266,6 @@ Teselia	14	Absol	Hierba	51-53	7.5%	7.5%	7.5%	Otoño
 Teselia	14	Tropius	Hierba	52-53	5%	5%	—	Otoño, Invierno
 Teselia	14	Absol	Hierba	51-53	5%	5%	5%	Primavera, Verano, Invierno
 Teselia	14	Wigglytuff	Hierba	56	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	14	Wigglytuff	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	14	Grumpig	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	14	Emolga	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	14	Jigglypuff	Horda · Hierba ×5	49-50	5%	5%	2.5%	Otoño
 Teselia	14	Golduck	Horda · Hierba ×5	49-50	2%	2%	5%	Verano
 Teselia	14	Golduck	Horda · Hierba ×5	49-50	5%	5%	5%	Invierno
@@ -6420,13 +6306,9 @@ Teselia	14	Altaria	Horda · Hierba agitada ×5	52-53	2.5%	2.5%	—	Verano
 Teselia	14	Mienshao	Horda · Hierba agitada ×5	52-53	2%	2%	2.5%	Primavera
 Teselia	14	Mienshao	Horda · Hierba agitada ×5	52-53	2.5%	2.5%	2.5%	Invierno
 Teselia	14	Tropius	Horda · Hierba agitada ×5	52-53	1%	1%	—	Primavera
-Teselia	14	Pelipper	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	14	Swanna	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	14	Floatzel	Surf	51-53	65%	65%	75%	Todo el año
 Teselia	14	Basculin	Surf	51-53	30%	30%	20%	Todo el año
 Teselia	14	Sharpedo	Surf	56	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	14	Floatzel	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	14	Basculin	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	14	Floatzel	Horda · Surf ×5	49-50	5%	5%	5%	Otoño
 Teselia	14	Basculin	Horda · Surf ×5	49-50	5%	5%	5%	Primavera
 Teselia	14	Floatzel	Horda · Surf ×5	49-50	2.5%	2.5%	2.5%	Verano, Invierno
@@ -6435,8 +6317,6 @@ Teselia	14	Goldeen	Supercaña	30-40	80%	80%	80%	Otoño
 Teselia	14	Goldeen	Supercaña	30-40	70%	70%	70%	Primavera, Verano, Invierno
 Teselia	14	Basculin	Supercaña	30-40	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	14	Basculin	Supercaña	30-40	20%	20%	20%	Otoño
-Teselia	14	Seaking	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	14	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	14	Crustle	Golpe Roca	54-56	100%	100%	100%	Todo el año
 Teselia	15	Scrafty	Hierba	50-52	15%	15%	30%	Otoño
 Teselia	15	Scrafty	Hierba	50-52	15%	15%	25%	Verano
@@ -6464,9 +6344,6 @@ Teselia	15	Sandslash	Hierba	50-52	5%	5%	5%	Invierno
 Teselia	15	Kangaskhan	Hierba	50-52	5%	5%	5%	Todo el año
 Teselia	15	Pupitar	Hierba	51-53	5%	5%	5%	Primavera, Otoño, Invierno
 Teselia	15	Emboar	Hierba	56	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	15	Tyranitar	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	15	Gliscor	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	15	Emolga	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	15	Marowak	Horda · Hierba ×5	48-49	5%	5%	5%	Invierno
 Teselia	15	Watchog	Horda · Hierba ×5	48-49	5%	5%	5%	Primavera
 Teselia	15	Marowak	Horda · Hierba ×5	48-49	2.5%	2.5%	2.5%	Otoño
@@ -6507,10 +6384,6 @@ Teselia	15	Throh	Horda · Hierba agitada ×5	51-52	2.5%	2.5%	2.5%	Invierno
 Teselia	15	Sawk	Horda · Hierba agitada ×5	51-52	2.5%	2.5%	2%	Primavera
 Teselia	15	Sawk	Horda · Hierba agitada ×5	51-52	2.5%	2.5%	2.5%	Invierno
 Teselia	15	Gligar	Horda · Hierba agitada ×5	51-52	—	—	1%	Primavera, Verano
-Teselia	15	Gliscor	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	15	Braviary	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	15	Mandibuzz	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	15	Hydreigon	Sombra	64-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	15	Boldore	Golpe Roca	54-56	80%	80%	80%	Todo el año
 Teselia	15	Gigalith	Golpe Roca	54-56	20%	20%	20%	Todo el año
 Teselia	16	Liepard	Hierba	22-23	—	—	30%	Otoño
@@ -6526,10 +6399,6 @@ Teselia	16	Solosis	Hierba	22-23	20%	20%	15%	Todo el año
 Teselia	16	Ponyta	Hierba	22-23	10%	10%	10%	Verano
 Teselia	16	Murkrow	Hierba	22-23	—	—	10%	Otoño
 Teselia	16	Tangela	Hierba	26	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	16	Vulpix	Hierba	23-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	16	Audino	Hierba	23-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	16	Cinccino	Hierba	23-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	16	Emolga	Hierba	23-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	16	Trubbish	Horda · Hierba ×3	20-21	5%	5%	2.5%	Primavera
 Teselia	16	Solosis	Horda · Hierba ×3	20-21	5%	5%	2.5%	Otoño
 Teselia	16	Trubbish	Horda · Hierba ×3	20-21	3%	3%	2%	Invierno
@@ -6561,17 +6430,11 @@ Teselia	17	Frillish	Surf	31-33	95%	95%	95%	Primavera, Verano, Otoño
 Teselia	17	Frillish	Surf	31-33	75%	75%	75%	Invierno
 Teselia	17	Spheal	Surf	31-33	20%	20%	20%	Invierno
 Teselia	17	Staryu	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	17	Jellicent	Surf	40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	17	Alomomola	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	17	Frillish	Horda · Surf ×5	29-30	5%	5%	5%	Primavera, Verano, Otoño
 Teselia	17	Spheal	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Invierno
 Teselia	17	Frillish	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Invierno
 Teselia	17	Finneon	Supercaña	30-40	65%	65%	65%	Todo el año
 Teselia	17	Horsea	Supercaña	30-40	35%	35%	35%	Todo el año
-Teselia	17	Seadra	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	17	Qwilfish	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	17	Kingdra	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	17	Lumineon	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	18	Scraggy	Hierba	32-33	35%	35%	50%	Otoño
 Teselia	18	Scraggy	Hierba	32-33	30%	30%	45%	Verano
 Teselia	18	Scraggy	Hierba	32-33	20%	20%	35%	Primavera
@@ -6593,9 +6456,6 @@ Teselia	18	Carnivine	Hierba	32-34	5%	5%	5%	Todo el año
 Teselia	18	Throh	Hierba	32-34	5%	5%	5%	Verano
 Teselia	18	Sawk	Hierba	32-34	5%	5%	5%	Verano
 Teselia	18	Dewott	Hierba	37	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	18	Gligar	Hierba	38-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Audino	Hierba	38-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Scrafty	Hierba	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	18	Spheal	Horda · Hierba ×5	30-31	5%	5%	5%	Invierno
 Teselia	18	Watchog	Horda · Hierba ×5	30-31	4%	4%	5%	Primavera
 Teselia	18	Sawk	Horda · Hierba ×5	30-31	4%	4%	5%	Verano
@@ -6629,16 +6489,10 @@ Teselia	18	Scraggy	Horda · Hierba agitada ×5	32-33	5%	5%	5%	Otoño
 Teselia	18	Spheal	Horda · Hierba agitada ×5	32-33	2.5%	2.5%	2.5%	Invierno
 Teselia	18	Sawk	Horda · Hierba agitada ×5	32-33	2.5%	2.5%	2.5%	Invierno
 Teselia	18	Tropius	Horda · Hierba agitada ×5	32-33	1%	1%	—	Primavera, Verano
-Teselia	18	Spearow	Sombra	36-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Pelipper	Sombra	36-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Rufflet	Sombra	36-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Vullaby	Sombra	36-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	18	Frillish	Surf	32-34	95%	95%	95%	Primavera, Verano, Otoño
 Teselia	18	Frillish	Surf	32-34	75%	75%	75%	Invierno
 Teselia	18	Spheal	Surf	32-34	20%	20%	20%	Invierno
 Teselia	18	Starmie	Surf	37	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	18	Jellicent	Surf	40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Alomomola	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	18	Frillish	Horda · Surf ×5	30-31	5%	5%	5%	Todo el año
 Teselia	18	Chinchou	Supercaña	30-40	45%	45%	50%	Invierno
 Teselia	18	Finneon	Supercaña	30-40	45%	45%	50%	Primavera, Verano, Otoño
@@ -6651,10 +6505,6 @@ Teselia	18	Chinchou	Supercaña	30-40	10%	10%	10%	Primavera, Otoño
 Teselia	18	Corsola	Supercaña	30-40	10%	10%	—	Primavera, Otoño
 Teselia	18	Chinchou	Supercaña	30-40	5%	5%	5%	Verano
 Teselia	18	Corsola	Supercaña	30-40	5%	5%	—	Invierno
-Teselia	18	Seadra	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Qwilfish	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Kingdra	Pesca	45-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	18	Lumineon	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	18	Dwebble	Golpe Roca	35-37	60%	60%	60%	Todo el año
 Teselia	18	Crustle	Golpe Roca	35-37	40%	40%	40%	Todo el año
 Kanto	Ciudad Carmín	Tentacool	Surf	33-35	85%	85%	85%	Todo el año
@@ -10600,7 +10450,6 @@ Sinnoh	Monte Corona (B1F)	Magikarp	Caña buena	20-30	55%	55%	55%	Todo el año
 Sinnoh	Monte Corona (B1F)	Barboach	Caña buena	20-30	45%	45%	45%	Todo el año
 Sinnoh	Monte Corona (B1F)	Gyarados	Supercaña	30-40	55%	55%	55%	Todo el año
 Sinnoh	Monte Corona (B1F)	Whiscash	Supercaña	30-40	45%	45%	45%	Todo el año
-Sinnoh	Monte Corona (B1F)	Feebas	Supercaña	20-25	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Sinnoh	Monte Corona (B1F)	Geodude	Golpe Roca	37-38	40%	40%	40%	Todo el año
 Sinnoh	Monte Corona (B1F)	Graveler	Golpe Roca	38-39	35%	35%	35%	Todo el año
 Sinnoh	Monte Corona (B1F)	Nosepass	Golpe Roca	37-38	25%	25%	25%	Todo el año
@@ -11408,12 +11257,6 @@ Teselia	Santuario Abundancia	Murkrow	Hierba	53-55	-	-	5%	Primavera, Verano
 Teselia	Santuario Abundancia	Misdreavus	Hierba	53-55	-	-	5%	Primavera, Verano
 Teselia	Santuario Abundancia	Chimecho	Hierba	53-55	5%	5%	5%	Todo el año
 Teselia	Santuario Abundancia	Serperior	Hierba	58	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Santuario Abundancia	Ninetales	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Azumarill	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Mismagius	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Whimsicott	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Lilligant	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Emolga	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Santuario Abundancia	Stantler	Horda · Hierba ×5	50-51	5%	5%	5%	Invierno
 Teselia	Santuario Abundancia	Vulpix	Horda · Hierba ×5	50-51	-	-	2.5%	Verano
 Teselia	Santuario Abundancia	Stantler	Horda · Hierba ×5	50-51	2.5%	2.5%	2.5%	Verano
@@ -11462,17 +11305,10 @@ Teselia	Santuario Abundancia	Cottonee	Horda · Hierba agitada ×5	50-52	2.5%	2.5
 Teselia	Santuario Abundancia	Noctowl	Horda · Hierba agitada ×5	50-52	-	-	2%	Verano
 Teselia	Santuario Abundancia	Murkrow	Horda · Hierba agitada ×5	50-52	-	-	1%	Primavera, Verano
 Teselia	Santuario Abundancia	Misdreavus	Horda · Hierba agitada ×5	50-52	-	-	1%	Otoño
-Teselia	Santuario Abundancia	Altaria	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Honchkrow	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Swanna	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Santuario Abundancia	Basculin	Surf	52-54	50%	50%	40%	Todo el año
 Teselia	Santuario Abundancia	Slowpoke	Surf	52-54	30%	30%	30%	Todo el año
 Teselia	Santuario Abundancia	Marill	Surf	52-54	15%	15%	25%	Todo el año
 Teselia	Santuario Abundancia	Slowking	Surf	57	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Santuario Abundancia	Slowpoke	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Slowbro	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Slowking	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Basculin	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Santuario Abundancia	Slowpoke	Horda · Surf ×5	50-51	5%	5%	5%	Otoño
 Teselia	Santuario Abundancia	Marill	Horda · Surf ×5	50-51	5%	5%	5%	Primavera
 Teselia	Santuario Abundancia	Slowpoke	Horda · Surf ×5	50-51	2.5%	2.5%	2.5%	Verano, Invierno
@@ -11481,8 +11317,6 @@ Teselia	Santuario Abundancia	Goldeen	Supercaña	30-40	80%	80%	80%	Otoño
 Teselia	Santuario Abundancia	Goldeen	Supercaña	30-40	70%	70%	70%	Primavera, Verano, Invierno
 Teselia	Santuario Abundancia	Basculin	Supercaña	30-40	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	Santuario Abundancia	Basculin	Supercaña	30-40	20%	20%	20%	Otoño
-Teselia	Santuario Abundancia	Seaking	Pesca	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Santuario Abundancia	Basculin	Pesca	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Torre de los Cielos (2F)	Litwick	Interior	29-31	95%	95%	95%	Todo el año
 Teselia	Torre de los Cielos (2F)	Chimecho	Interior	34	Señuelo	Señuelo	Señuelo	Todo el año
 Teselia	Torre de los Cielos (2F)	Litwick	Horda · Interior ×5	27-28	5%	5%	5%	Todo el año
@@ -11536,10 +11370,6 @@ Teselia	Torre de los Cielos (Azotea)	Golbat	Horda · Hierba ×5	27-28	3%	3%	2%	V
 Teselia	Torre de los Cielos (Azotea)	Elgyem	Horda · Hierba ×5	27-28	2%	2%	3%	Primavera, Verano
 Teselia	Torre de los Cielos (Azotea)	Litwick	Horda · Hierba ×5	27-28	3%	3%	2%	Primavera
 Teselia	Torre de los Cielos (Azotea)	Misdreavus	Horda · Hierba ×5	27-28	-	-	1%	Otoño
-Teselia	Torre de los Cielos (Azotea)	Murkrow	Sombra	32-33	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre de los Cielos (Azotea)	Drifloon	Sombra	32-33	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre de los Cielos (Azotea)	Drifblim	Sombra	32-33	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre de los Cielos (Azotea)	Honchkrow	Sombra	32-33	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Gruta Superación (1F)	Woobat	Cueva	54-56	20%	20%	25%	Primavera
 Teselia	Gruta Superación (1F)	Woobat	Cueva	53-55	20%	20%	25%	Verano
 Teselia	Gruta Superación (1F)	Graveler	Cueva	54-56	20%	20%	20%	Invierno
@@ -11562,8 +11392,6 @@ Teselia	Gruta Superación (1F)	Woobat	Horda · Cueva ×5	51-52	2.5%	2.5%	3%	Vera
 Teselia	Gruta Superación (1F)	Graveler	Horda · Cueva ×5	51-52	2.5%	2.5%	2.5%	Invierno
 Teselia	Gruta Superación (1F)	Lickitung	Horda · Cueva ×5	51-52	2.5%	2.5%	2%	Verano
 Teselia	Gruta Superación (1F)	Mawile	Horda · Cueva ×5	51-52	2.5%	2.5%	2.5%	Invierno
-Teselia	Gruta Superación (1F)	Lucario	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Gruta Superación (1F)	Excadrill	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Gruta Superación (1F)	Graveler	Golpe Roca	57-59	80%	80%	80%	Todo el año
 Teselia	Gruta Superación (1F)	Golem	Golpe Roca	57-59	20%	20%	20%	Todo el año
 Teselia	Gruta Superación (B1F)	Woobat	Cueva	54-56	20%	20%	25%	Primavera
@@ -11587,8 +11415,6 @@ Teselia	Gruta Superación (B1F)	Lickitung	Horda · Cueva ×5	51-52	2.5%	2.5%	2.5
 Teselia	Gruta Superación (B1F)	Sableye	Horda · Cueva ×5	51-52	2.5%	2.5%	2.5%	Primavera, Verano, Invierno
 Teselia	Gruta Superación (B1F)	Mawile	Horda · Cueva ×5	51-52	2.5%	2.5%	2.5%	Primavera
 Teselia	Gruta Superación (B1F)	Boldore	Horda · Cueva ×5	51-52	2.5%	2.5%	2.5%	Invierno
-Teselia	Gruta Superación (B1F)	Lucario	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Gruta Superación (B1F)	Excadrill	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Gruta Superación (B1F)	Graveler	Golpe Roca	57-59	80%	80%	80%	Todo el año
 Teselia	Gruta Superación (B1F)	Golem	Golpe Roca	57-59	20%	20%	20%	Todo el año
 Teselia	Gruta Superación (B2F)	Woobat	Cueva	54-56	20%	20%	25%	Primavera
@@ -11613,12 +11439,8 @@ Teselia	Gruta Superación (B2F)	Woobat	Horda · Cueva ×5	51-52	2.5%	2.5%	3%	Pri
 Teselia	Gruta Superación (B2F)	Graveler	Horda · Cueva ×5	51-52	2.5%	2.5%	2%	Primavera
 Teselia	Gruta Superación (B2F)	Mawile	Horda · Cueva ×5	51-52	2.5%	2.5%	2.5%	Otoño
 Teselia	Gruta Superación (B2F)	Boldore	Horda · Cueva ×5	51-52	2.5%	2.5%	2.5%	Otoño
-Teselia	Gruta Superación (B2F)	Lucario	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Gruta Superación (B2F)	Excadrill	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Gruta Superación (B2F)	Basculin	Surf	53-55	95%	95%	95%	Todo el año
 Teselia	Gruta Superación (B2F)	Dragonite	Surf	58	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Gruta Superación (B2F)	Golduck	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Gruta Superación (B2F)	Basculin	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Gruta Superación (B2F)	Basculin	Horda · Surf ×5	51-52	5%	5%	5%	Todo el año
 Teselia	Gruta Superación (B2F)	Basculin	Supercaña	30-40	80%	80%	65%	Otoño, Invierno
 Teselia	Gruta Superación (B2F)	Basculin	Supercaña	30-40	60%	60%	30%	Primavera, Verano
@@ -11626,13 +11448,8 @@ Teselia	Gruta Superación (B2F)	Poliwag	Supercaña	30-40	30%	30%	50%	Primavera, 
 Teselia	Gruta Superación (B2F)	Poliwag	Supercaña	30-40	15%	15%	25%	Otoño, Invierno
 Teselia	Gruta Superación (B2F)	Poliwhirl	Supercaña	30-40	10%	10%	20%	Primavera, Verano
 Teselia	Gruta Superación (B2F)	Poliwhirl	Supercaña	30-40	5%	5%	10%	Otoño, Invierno
-Teselia	Gruta Superación (B2F)	Poliwhirl	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Gruta Superación (B2F)	Poliwrath	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Gruta Superación (B2F)	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Gruta Superación (B2F)	Graveler	Golpe Roca	57-59	80%	80%	80%	Todo el año
 Teselia	Gruta Superación (B2F)	Golem	Golpe Roca	57-59	20%	20%	20%	Todo el año
-Teselia	Cueva Electrorroca	Swablu	Sombra	29-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Electrorroca	Ducklett	Sombra	29-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Electrorroca (1F)	Joltik	Cueva	27-29	42.5%	42.5%	42.5%	Verano
 Teselia	Cueva Electrorroca (1F)	Joltik	Cueva	27-29	32.5%	32.5%	32.5%	Otoño
 Teselia	Cueva Electrorroca (1F)	Joltik	Cueva	27-29	27.5%	27.5%	27.5%	Primavera
@@ -11655,8 +11472,6 @@ Teselia	Cueva Electrorroca (1F)	Boldore	Horda · Cueva ×5	25-26	2.5%	2.5%	2.5%	
 Teselia	Cueva Electrorroca (1F)	Joltik	Horda · Cueva ×5	25-26	2.5%	2.5%	2.5%	Otoño
 Teselia	Cueva Electrorroca (1F)	Ferroseed	Horda · Cueva ×5	25-26	2.5%	2.5%	2.5%	Otoño
 Teselia	Cueva Electrorroca (1F)	Klink	Horda · Cueva ×5	25-26	2.5%	2.5%	2.5%	Invierno
-Teselia	Cueva Electrorroca (1F)	Drilbur	Nube de polvo	30-31	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Electrorroca (1F)	Excadrill	Nube de polvo	31	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Electrorroca (1F)	Roggenrola	Golpe Roca	30-32	50%	50%	50%	Todo el año
 Teselia	Cueva Electrorroca (1F)	Boldore	Golpe Roca	30-32	50%	50%	50%	Todo el año
 Teselia	Cueva Electrorroca (B1F)	Joltik	Cueva	27-29	40%	40%	40%	Verano
@@ -11679,8 +11494,6 @@ Teselia	Cueva Electrorroca (B1F)	Klink	Horda · Cueva ×5	25-26	5%	5%	5%	Inviern
 Teselia	Cueva Electrorroca (B1F)	Boldore	Horda · Cueva ×5	25-26	2.5%	2.5%	2.5%	Verano, Otoño
 Teselia	Cueva Electrorroca (B1F)	Joltik	Horda · Cueva ×5	25-26	2.5%	2.5%	2.5%	Primavera
 Teselia	Cueva Electrorroca (B1F)	Klink	Horda · Cueva ×5	25-26	2.5%	2.5%	2.5%	Primavera, Verano, Otoño
-Teselia	Cueva Electrorroca (B1F)	Drilbur	Nube de polvo	30-31	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Electrorroca (B1F)	Excadrill	Nube de polvo	31	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Electrorroca (B1F)	Roggenrola	Golpe Roca	30-32	50%	50%	50%	Todo el año
 Teselia	Cueva Electrorroca (B1F)	Boldore	Golpe Roca	30-32	50%	50%	50%	Todo el año
 Teselia	Cueva Electrorroca (B2F)	Joltik	Cueva	27-29	35%	35%	35%	Verano
@@ -11704,8 +11517,6 @@ Teselia	Cueva Electrorroca (B2F)	Joltik	Horda · Cueva ×5	25-26	3%	3%	3%	Verano
 Teselia	Cueva Electrorroca (B2F)	Ferroseed	Horda · Cueva ×5	25-26	3%	3%	3%	Primavera
 Teselia	Cueva Electrorroca (B2F)	Klink	Horda · Cueva ×5	25-26	3%	3%	3%	Invierno
 Teselia	Cueva Electrorroca (B2F)	Tynamo	Horda · Cueva ×5	25-26	2%	2%	2%	Todo el año
-Teselia	Cueva Electrorroca (B2F)	Drilbur	Nube de polvo	30-31	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Electrorroca (B2F)	Excadrill	Nube de polvo	31	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Electrorroca (B2F)	Roggenrola	Golpe Roca	30-32	50%	50%	50%	Todo el año
 Teselia	Cueva Electrorroca (B2F)	Boldore	Golpe Roca	30-32	50%	50%	50%	Todo el año
 Teselia	Almacenes Frigoríficos	Herdier	Hierba	24-26	40%	40%	40%	Verano
@@ -11719,10 +11530,6 @@ Teselia	Almacenes Frigoríficos	Timburr	Hierba	24-26	15%	15%	15%	Invierno
 Teselia	Almacenes Frigoríficos	Minccino	Hierba	24-25	15%	15%	15%	Todo el año
 Teselia	Almacenes Frigoríficos	Vanillite	Hierba	24-25	15%	15%	15%	Verano
 Teselia	Almacenes Frigoríficos	Swinub	Hierba	29	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Almacenes Frigoríficos	Sneasel	Hierba	28-29	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Almacenes Frigoríficos	Floatzel	Hierba	28-29	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Almacenes Frigoríficos	Audino	Hierba	28-29	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Almacenes Frigoríficos	Cinccino	Hierba	28-29	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Almacenes Frigoríficos	Herdier	Horda · Hierba ×5	22-23	5%	5%	5%	Verano
 Teselia	Almacenes Frigoríficos	Timburr	Horda · Hierba ×5	22-23	2.5%	2.5%	2.5%	Otoño, Invierno
 Teselia	Almacenes Frigoríficos	Minccino	Horda · Hierba ×5	22-23	2.5%	2.5%	2.5%	Primavera
@@ -11744,8 +11551,6 @@ Teselia	Almacenes Frigoríficos	Herdier	Horda · Hierba agitada ×5	25-26	2.5%	2
 Teselia	Almacenes Frigoríficos	Timburr	Horda · Hierba agitada ×5	25-26	2.5%	2.5%	2.5%	Verano
 Teselia	Almacenes Frigoríficos	Minccino	Horda · Hierba agitada ×5	25-26	2.5%	2.5%	2.5%	Verano
 Teselia	Almacenes Frigoríficos	Vanillite	Horda · Hierba agitada ×5	25-26	2.5%	2.5%	2.5%	Primavera
-Teselia	Almacenes Frigoríficos	Pelipper	Sombra	28-29	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Almacenes Frigoríficos	Ducklett	Sombra	28-29	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Zona Desierto (Interior)	Sandile	Hierba	20-22	35%	35%	15%	Otoño
 Teselia	Zona Desierto (Interior)	Darumaka	Hierba	20-22	20%	20%	30%	Verano, Invierno
 Teselia	Zona Desierto (Interior)	Darumaka	Hierba	20-22	15%	15%	30%	Otoño
@@ -11768,9 +11573,6 @@ Teselia	Zona Desierto (Interior)	Sandshrew	Horda · Hierba ×3	18-19	2.5%	2.5%	2
 Teselia	Zona Desierto (Interior)	Trapinch	Horda · Hierba ×3	18-19	2.5%	2.5%	2.5%	Verano
 Teselia	Zona Desierto (Interior)	Dwebble	Horda · Hierba ×3	18-19	2.5%	2.5%	2.5%	Verano, Invierno
 Teselia	Zona Desierto (Interior)	Sigilyph	Horda · Hierba ×3	18-19	2.5%	2.5%	2.5%	Invierno
-Teselia	Zona Desierto (Interior)	Sigilyph	Sombra	22-24	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Zona Desierto (Interior)	Rufflet	Sombra	22-24	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Zona Desierto (Interior)	Vullaby	Sombra	22-24	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Zona Desierto (Exterior)	Sandile	Hierba	19-22	40%	40%	15%	Otoño
 Teselia	Zona Desierto (Exterior)	Sandile	Hierba	19-22	30%	30%	10%	Verano, Invierno
 Teselia	Zona Desierto (Exterior)	Darumaka	Hierba	19-22	25%	25%	30%	Verano, Invierno
@@ -11791,9 +11593,6 @@ Teselia	Zona Desierto (Exterior)	Scraggy	Horda · Hierba ×3	17-18	2.5%	2.5%	5%	
 Teselia	Zona Desierto (Exterior)	Maractus	Horda · Hierba ×3	17-18	2.5%	2.5%	3%	Primavera
 Teselia	Zona Desierto (Exterior)	Sandile	Horda · Hierba ×3	17-18	2.5%	2.5%	-	Otoño, Invierno
 Teselia	Zona Desierto (Exterior)	Dwebble	Horda · Hierba ×3	17-18	2.5%	2.5%	2%	Primavera
-Teselia	Zona Desierto (Exterior)	Sigilyph	Sombra	22-24	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Zona Desierto (Exterior)	Rufflet	Sombra	22-24	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Zona Desierto (Exterior)	Vullaby	Sombra	22-24	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Torre Duodraco (1F)	Golett	Interior	34-36	55%	55%	55%	Otoño
 Teselia	Torre Duodraco (1F)	Golett	Interior	34-36	50%	50%	50%	Invierno
 Teselia	Torre Duodraco (1F)	Golett	Interior	34-36	45%	45%	45%	Primavera
@@ -11815,8 +11614,6 @@ Teselia	Torre Duodraco (2F)	Golett	Interior	34-36	95%	95%	95%	Todo el año
 Teselia	Torre Duodraco (2F)	Altaria	Interior	39	Señuelo	Señuelo	Señuelo	Todo el año
 Teselia	Torre Duodraco (2F)	Golett	Horda · Interior ×5	32-33	5%	5%	5%	Todo el año
 Teselia	Torre Duodraco (2F)	Golett	Golpe Roca	37-39	100%	100%	100%	Todo el año
-Teselia	Torre Duodraco (7F)	Vibrava	Sombra	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (7F)	Altaria	Sombra	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Torre Duodraco (Entrada)	Deerling	Hierba	33-35	30%	30%	40%	Todo el año
 Teselia	Torre Duodraco (Entrada)	Mienfoo	Hierba	33-35	30%	30%	40%	Primavera, Otoño
 Teselia	Torre Duodraco (Entrada)	Mienfoo	Hierba	33-35	25%	25%	30%	Verano
@@ -11830,10 +11627,6 @@ Teselia	Torre Duodraco (Entrada)	Seel	Hierba	33-35	10%	10%	10%	Invierno
 Teselia	Torre Duodraco (Entrada)	Cubchoo	Hierba	33-35	10%	10%	10%	Invierno
 Teselia	Torre Duodraco (Entrada)	Druddigon	Hierba	33-35	5%	5%	5%	Invierno
 Teselia	Torre Duodraco (Entrada)	Altaria	Hierba	38	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Torre Duodraco (Entrada)	Sneasel	Hierba	37-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Entrada)	Piloswine	Hierba	37-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Entrada)	Mamoswine	Hierba	37-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Entrada)	Emolga	Hierba	37-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Torre Duodraco (Entrada)	Druddigon	Horda · Hierba ×5	31-32	5%	5%	5%	Verano
 Teselia	Torre Duodraco (Entrada)	Seel	Horda · Hierba ×5	31-32	2.5%	2.5%	2.5%	Invierno
 Teselia	Torre Duodraco (Entrada)	Vanillish	Horda · Hierba ×5	35	2.5%	2.5%	2.5%	Invierno
@@ -11858,15 +11651,10 @@ Teselia	Torre Duodraco (Entrada)	Sawsbuck	Horda · Hierba agitada ×5	34-35	2.5%
 Teselia	Torre Duodraco (Entrada)	Beartic	Horda · Hierba agitada ×5	37	2.5%	2.5%	2.5%	Invierno
 Teselia	Torre Duodraco (Entrada)	Mienfoo	Horda · Hierba agitada ×5	34-35	2.5%	2.5%	2.5%	Otoño
 Teselia	Torre Duodraco (Entrada)	Druddigon	Horda · Hierba agitada ×5	34-35	2.5%	2.5%	2.5%	Verano
-Teselia	Torre Duodraco (Entrada)	Vibrava	Sombra	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Entrada)	Altaria	Sombra	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Torre Duodraco (Entrada)	Basculin	Surf	34-36	95%	95%	95%	Primavera, Verano, Otoño
 Teselia	Torre Duodraco (Entrada)	Basculin	Surf	34-36	65%	65%	65%	Invierno
 Teselia	Torre Duodraco (Entrada)	Seel	Surf	34-36	30%	30%	30%	Invierno
 Teselia	Torre Duodraco (Entrada)	Slowbro	Surf	39	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Torre Duodraco (Entrada)	Spheal	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Entrada)	Sealeo	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Entrada)	Basculin	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Torre Duodraco (Entrada)	Seel	Horda · Surf ×5	34-36	5%	5%	5%	Invierno
 Teselia	Torre Duodraco (Entrada)	Basculin	Horda · Surf ×5	34-36	5%	5%	5%	Primavera, Verano, Otoño
 Teselia	Torre Duodraco (Entrada)	Basculin	Supercaña	30-40	85%	85%	85%	Invierno
@@ -11877,9 +11665,6 @@ Teselia	Torre Duodraco (Entrada)	Dratini	Supercaña	30-40	15%	15%	15%	Primavera,
 Teselia	Torre Duodraco (Entrada)	Dratini	Supercaña	30-40	10%	10%	10%	Invierno
 Teselia	Torre Duodraco (Entrada)	Dragonair	Supercaña	30-40	10%	10%	10%	Verano
 Teselia	Torre Duodraco (Entrada)	Dragonair	Supercaña	30-40	5%	5%	5%	Primavera, Otoño, Invierno
-Teselia	Torre Duodraco (Entrada)	Gyarados	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Entrada)	Dragonite	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Entrada)	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Torre Duodraco (Exterior)	Deerling	Hierba	32-34	30%	30%	40%	Todo el año
 Teselia	Torre Duodraco (Exterior)	Mienfoo	Hierba	33-34	30%	30%	40%	Primavera, Otoño
 Teselia	Torre Duodraco (Exterior)	Mienfoo	Hierba	33-34	25%	25%	30%	Verano
@@ -11891,10 +11676,6 @@ Teselia	Torre Duodraco (Exterior)	Tranquill	Hierba	32-34	20%	20%	-	Verano
 Teselia	Torre Duodraco (Exterior)	Druddigon	Hierba	33-34	10%	10%	15%	Primavera, Otoño
 Teselia	Torre Duodraco (Exterior)	Cubchoo	Hierba	33-34	10%	10%	10%	Invierno
 Teselia	Torre Duodraco (Exterior)	Altaria	Hierba	38	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Torre Duodraco (Exterior)	Sneasel	Hierba	37-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Exterior)	Piloswine	Hierba	37-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Exterior)	Weavile	Hierba	37-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Exterior)	Emolga	Hierba	37-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Torre Duodraco (Exterior)	Mienfoo	Horda · Hierba ×5	30-31	5%	5%	5%	Primavera
 Teselia	Torre Duodraco (Exterior)	Mienfoo	Horda · Hierba ×5	30-31	2.5%	2.5%	5%	Otoño
 Teselia	Torre Duodraco (Exterior)	Tranquill	Horda · Hierba ×5	30-31	2.5%	2.5%	-	Otoño
@@ -11908,8 +11689,6 @@ Teselia	Torre Duodraco (Exterior)	Vanillish	Hierba agitada	35-37	25%	25%	20%	Inv
 Teselia	Torre Duodraco (Exterior)	Beartic	Hierba agitada	37	10%	10%	10%	Invierno
 Teselia	Torre Duodraco (Exterior)	Stantler	Hierba agitada	40	Señuelo	Señuelo	Señuelo	Todo el año
 Teselia	Torre Duodraco (Exterior)	Vanillish	Horda · Hierba agitada ×5	35	5%	5%	5%	Invierno
-Teselia	Torre Duodraco (Exterior)	Vibrava	Sombra	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Torre Duodraco (Exterior)	Altaria	Sombra	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Solar de los Sueños	Patrat	Hierba	8-11	35%	35%	15%	Todo el año
 Teselia	Solar de los Sueños	Purrloin	Hierba	8-11	10%	10%	30%	Otoño
 Teselia	Solar de los Sueños	Rattata	Hierba	8-10	15%	15%	25%	Primavera, Invierno
@@ -11924,9 +11703,6 @@ Teselia	Solar de los Sueños	Purrloin	Hierba	8-11	10%	10%	15%	Verano
 Teselia	Solar de los Sueños	Zubat	Hierba	8-10	-	-	10%	Primavera, Otoño
 Teselia	Solar de los Sueños	Zubat	Hierba	8-10	-	-	5%	Verano, Invierno
 Teselia	Solar de los Sueños	Musharna	Hierba	14	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Solar de los Sueños	Jigglypuff	Hierba	10-12	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Solar de los Sueños	Musharna	Hierba	10-12	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Solar de los Sueños	Audino	Hierba	10-12	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Solar de los Sueños	Watchog	Hierba agitada	50-52	30%	40%	15%	Primavera
 Teselia	Solar de los Sueños	Watchog	Hierba agitada	50-52	25%	40%	10%	Verano
 Teselia	Solar de los Sueños	Watchog	Hierba agitada	50-52	30%	40%	10%	Otoño
@@ -11957,10 +11733,6 @@ Teselia	Solar de los Sueños	Watchog	Horda · Hierba agitada ×5	48-49	5%	5%	2.5
 Teselia	Solar de los Sueños	Munna	Horda · Hierba agitada ×5	48-49	5%	5%	2.5%	Verano
 Teselia	Solar de los Sueños	Vulpix	Horda · Hierba agitada ×5	48-49	-	-	2.5%	Verano
 Teselia	Solar de los Sueños	Liepard	Horda · Hierba agitada ×5	48-49	-	-	2.5%	Primavera, Otoño, Invierno
-Teselia	Solar de los Sueños	Hoothoot	Sombra	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Solar de los Sueños	Swablu	Sombra	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Solar de los Sueños	Rufflet	Sombra	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Solar de los Sueños	Vullaby	Sombra	6-7	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Solar de los Sueños	Roggenrola	Golpe Roca	12-14	100%	100%	100%	Todo el año
 Teselia	Solar de los Sueños	Munna	Horda · Dulce Aroma ×3	6-7	100%	100%	100%	Primavera, Otoño
 Teselia	Solar de los Sueños	Rattata	Horda · Dulce Aroma ×3	6-7	50%	50%	50%	Verano
@@ -11998,8 +11770,6 @@ Teselia	Solar de los Sueños (B1F)	Watchog	Horda · Hierba agitada ×5	48-49	2.5
 Teselia	Solar de los Sueños (B1F)	Munna	Horda · Hierba agitada ×5	48-49	2.5%	2.5%	2.5%	Otoño, Invierno
 Teselia	Ciudad Fayenza	Frillish	Surf	31-33	95%	95%	95%	Todo el año
 Teselia	Ciudad Fayenza	Lanturn	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Ciudad Fayenza	Jellicent	Surf	40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Fayenza	Alomomola	Surf	20-30	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Ciudad Fayenza	Frillish	Horda · Surf ×5	29-30	5%	5%	5%	Todo el año
 Teselia	Ciudad Fayenza	Luvdisc	Supercaña	30-40	70%	70%	70%	Verano
 Teselia	Ciudad Fayenza	Luvdisc	Supercaña	30-40	50%	50%	50%	Primavera, Otoño
@@ -12010,12 +11780,6 @@ Teselia	Ciudad Fayenza	Luvdisc	Supercaña	30-40	30%	30%	30%	Invierno
 Teselia	Ciudad Fayenza	Krabby	Supercaña	30-40	20%	20%	20%	Verano
 Teselia	Ciudad Fayenza	Chinchou	Supercaña	30-40	20%	20%	20%	Primavera, Otoño
 Teselia	Ciudad Fayenza	Chinchou	Supercaña	30-40	10%	10%	10%	Verano
-Teselia	Ciudad Fayenza	Kingler	Pesca	35-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Fayenza	Chinchou	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Fayenza	Lanturn	Pesca	45-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Fayenza	Luvdisc	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente de Fayenza	Wingull	Sombra	27-28	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente de Fayenza	Ducklett	Sombra	27-28	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Boquete Gigante (Cueva)	Piloswine	Cueva	54-56	25%	25%	20%	Invierno
 Teselia	Boquete Gigante (Cueva)	Golbat	Cueva	54-56	20%	20%	20%	Verano
 Teselia	Boquete Gigante (Cueva)	Sneasel	Cueva	55-56	-	-	20%	Otoño
@@ -12054,10 +11818,6 @@ Teselia	Boquete Gigante (Cueva)	Piloswine	Horda · Cueva ×5	52-53	2.5%	2.5%	2.5
 Teselia	Boquete Gigante (Cueva)	Boldore	Horda · Cueva ×5	52-53	2.5%	2.5%	2.5%	Primavera
 Teselia	Boquete Gigante (Cueva)	Vanillish	Horda · Cueva ×5	52-53	2.5%	2.5%	2.5%	Primavera
 Teselia	Boquete Gigante (Cueva)	Sneasel	Horda · Cueva ×5	52-53	-	-	1%	Otoño
-Teselia	Boquete Gigante (Cueva)	Weavile	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Cueva)	Mamoswine	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Cueva)	Excadrill	Nube de polvo	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Cueva)	Excadrill	Nube de polvo	57-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Boquete Gigante (Cueva)	Basculin	Surf	54-56	80%	80%	80%	Verano
 Teselia	Boquete Gigante (Cueva)	Basculin	Surf	54-56	65%	65%	65%	Primavera, Otoño
 Teselia	Boquete Gigante (Cueva)	Seel	Surf	54-56	60%	60%	60%	Invierno
@@ -12065,9 +11825,6 @@ Teselia	Boquete Gigante (Cueva)	Basculin	Surf	54-56	35%	35%	35%	Invierno
 Teselia	Boquete Gigante (Cueva)	Seel	Surf	54-56	30%	30%	30%	Primavera, Otoño
 Teselia	Boquete Gigante (Cueva)	Seel	Surf	54-56	15%	15%	15%	Verano
 Teselia	Boquete Gigante (Cueva)	Walrein	Surf	59	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Boquete Gigante (Cueva)	Seel	Surf	45-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Cueva)	Dewgong	Surf	35-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Cueva)	Basculin	Surf	45-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Boquete Gigante (Cueva)	Seel	Horda · Surf ×5	52-53	5%	5%	5%	Invierno
 Teselia	Boquete Gigante (Cueva)	Basculin	Horda · Surf ×5	52-53	5%	5%	5%	Verano
 Teselia	Boquete Gigante (Cueva)	Seel	Horda · Surf ×5	52-53	2.5%	2.5%	2.5%	Primavera, Otoño
@@ -12078,9 +11835,6 @@ Teselia	Boquete Gigante (Cueva)	Poliwag	Supercaña	30-40	30%	30%	50%	Primavera, 
 Teselia	Boquete Gigante (Cueva)	Poliwag	Supercaña	30-40	15%	15%	25%	Otoño, Invierno
 Teselia	Boquete Gigante (Cueva)	Poliwhirl	Supercaña	30-40	10%	10%	20%	Primavera, Verano
 Teselia	Boquete Gigante (Cueva)	Poliwhirl	Supercaña	30-40	5%	5%	10%	Otoño, Invierno
-Teselia	Boquete Gigante (Cueva)	Poliwhirl	Pesca	35-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Cueva)	Poliwrath	Pesca	45-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Cueva)	Basculin	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Boquete Gigante (Cueva)	Boldore	Golpe Roca	57-59	80%	80%	80%	Todo el año
 Teselia	Boquete Gigante (Cueva)	Gigalith	Golpe Roca	57-59	20%	20%	20%	Todo el año
 Teselia	Boquete Gigante (Entrada)	Tangela	Hierba	53-54	35%	35%	35%	Primavera
@@ -12114,9 +11868,6 @@ Teselia	Boquete Gigante (Entrada)	Pelipper	Hierba	53-54	5%	5%	-	Invierno
 Teselia	Boquete Gigante (Entrada)	Absol	Hierba	54-55	5%	5%	5%	Primavera, Verano, Invierno
 Teselia	Boquete Gigante (Entrada)	Vanillish	Hierba	53-55	5%	5%	5%	Verano
 Teselia	Boquete Gigante (Entrada)	Mamoswine	Hierba	58	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Boquete Gigante (Entrada)	Aggron	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Entrada)	Tangrowth	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Entrada)	Emolga	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Boquete Gigante (Entrada)	Golbat	Horda · Hierba ×5	51-52	-	-	5%	Verano
 Teselia	Boquete Gigante (Entrada)	Pelipper	Horda · Hierba ×5	51-52	5%	5%	-	Verano
 Teselia	Boquete Gigante (Entrada)	Lunatone	Horda · Hierba ×5	51-52	-	-	5%	Primavera
@@ -12163,8 +11914,6 @@ Teselia	Boquete Gigante (Entrada)	Vanillish	Horda · Hierba agitada ×5	54-55	2.
 Teselia	Boquete Gigante (Entrada)	Tangela	Horda · Hierba agitada ×5	54-55	2%	2%	2%	Invierno
 Teselia	Boquete Gigante (Entrada)	Vanillish	Horda · Hierba agitada ×5	54-55	2%	2%	2%	Invierno
 Teselia	Boquete Gigante (Entrada)	Delibird	Horda · Hierba agitada ×5	54-55	1%	1%	1%	Invierno
-Teselia	Boquete Gigante (Entrada)	Crobat	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Entrada)	Delibird	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Boquete Gigante (Entrada)	Boldore	Golpe Roca	56-58	80%	80%	80%	Todo el año
 Teselia	Boquete Gigante (Entrada)	Gigalith	Golpe Roca	56-58	20%	20%	20%	Todo el año
 Teselia	Boquete Gigante (Bosque)	Piloswine	Hierba	54-56	42.5%	42.5%	42.5%	Invierno
@@ -12185,8 +11934,6 @@ Teselia	Boquete Gigante (Bosque)	Delibird	Hierba	54-56	10%	10%	5%	Primavera, Oto
 Teselia	Boquete Gigante (Bosque)	Delibird	Hierba	54-56	5%	5%	5%	Verano
 Teselia	Boquete Gigante (Bosque)	Metang	Hierba	54-56	2.5%	2.5%	2.5%	Todo el año
 Teselia	Boquete Gigante (Bosque)	Mamoswine	Hierba	59	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Boquete Gigante (Bosque)	Clefable	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Boquete Gigante (Bosque)	Mamoswine	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Boquete Gigante (Bosque)	Piloswine	Horda · Hierba ×5	54-56	5%	5%	5%	Verano
 Teselia	Boquete Gigante (Bosque)	Lunatone	Horda · Hierba ×5	54-56	-	-	5%	Otoño
 Teselia	Boquete Gigante (Bosque)	Solrock	Horda · Hierba ×5	54-56	5%	5%	-	Otoño
@@ -12240,10 +11987,6 @@ Teselia	Estancia Orientación	Woobat	Horda · Cueva ×5	30-31	3%	3%	3%	Primavera
 Teselia	Estancia Orientación	Woobat	Horda · Cueva ×5	30-31	2.5%	2.5%	3%	Invierno
 Teselia	Estancia Orientación	Boldore	Horda · Cueva ×5	30-31	2.5%	2.5%	2%	Invierno
 Teselia	Estancia Orientación	Axew	Horda · Cueva ×5	30-31	2%	2%	2%	Primavera, Verano, Otoño
-Teselia	Estancia Orientación	Riolu	Nube de polvo	36-41	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Estancia Orientación	Lucario	Nube de polvo	36-41	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Estancia Orientación	Drilbur	Nube de polvo	36-41	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Estancia Orientación	Excadrill	Nube de polvo	36-41	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Estancia Orientación	Boldore	Golpe Roca	35-37	100%	100%	100%	Todo el año
 Teselia	Ciudad Teja	Palpitoad	Hierba	32-34	25%	25%	40%	Primavera
 Teselia	Ciudad Teja	Palpitoad	Hierba	32-34	20%	20%	30%	Verano
@@ -12267,16 +12010,10 @@ Teselia	Ciudad Teja	Stunfisk	Surf	32-34	95%	95%	95%	Primavera, Verano, Otoño
 Teselia	Ciudad Teja	Stunfisk	Surf	32-34	65%	65%	65%	Invierno
 Teselia	Ciudad Teja	Seel	Surf	32-34	30%	30%	30%	Invierno
 Teselia	Ciudad Teja	Whiscash	Surf	37	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Ciudad Teja	Seel	Surf	36-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Teja	Dewgong	Surf	36-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Teja	Seismitoad	Surf	36-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Ciudad Teja	Seel	Horda · Surf ×5	30-31	5%	5%	5%	Invierno
 Teselia	Ciudad Teja	Stunfisk	Horda · Surf ×5	30-31	5%	5%	5%	Primavera, Verano, Otoño
 Teselia	Ciudad Teja	Barboach	Supercaña	30-40	70%	70%	70%	Todo el año
 Teselia	Ciudad Teja	Stunfisk	Supercaña	30-40	30%	30%	30%	Todo el año
-Teselia	Ciudad Teja	Barboach	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Teja	Whiscash	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Teja	Stunfisk	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Perdidos	Venipede	Hierba	22-24	10%	10%	45%	Verano
 Teselia	Bosque Perdidos	Venipede	Hierba	22-24	20%	20%	40%	Otoño
 Teselia	Bosque Perdidos	Venipede	Hierba	22-24	10%	10%	40%	Invierno
@@ -12304,13 +12041,6 @@ Teselia	Bosque Perdidos	Heracross	Hierba	20-22	5%	5%	5%	Primavera, Otoño, Invie
 Teselia	Bosque Perdidos	Roselia	Hierba	22-24	5%	5%	-	Otoño
 Teselia	Bosque Perdidos	Tranquill	Hierba	22-24	5%	5%	-	Primavera, Verano
 Teselia	Bosque Perdidos	Servine	Hierba	27	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Bosque Perdidos	Simisage	Hierba	24-26	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Simisear	Hierba	24-26	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Simipour	Hierba	24-26	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Leavanny	Hierba	24-26	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Whimsicott	Hierba	24-26	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Lilligant	Hierba	24-26	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Emolga	Hierba	24-26	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Perdidos	Venipede	Horda · Hierba ×3	20-21	2.5%	2.5%	5%	Otoño, Invierno
 Teselia	Bosque Perdidos	Petilil	Horda · Hierba ×3	20-21	5%	5%	5%	Primavera
 Teselia	Bosque Perdidos	Tranquill	Horda · Hierba ×3	21	2.5%	2.5%	-	Otoño, Invierno
@@ -12354,13 +12084,9 @@ Teselia	Bosque Perdidos	Cottonee	Horda · Hierba agitada ×5	32-33	2.5%	2.5%	2.5
 Teselia	Bosque Perdidos	Swadloon	Horda · Hierba agitada ×5	32-33	2%	2%	1.5%	Verano
 Teselia	Bosque Perdidos	Murkrow	Horda · Hierba agitada ×5	32-33	-	-	1%	Otoño
 Teselia	Bosque Perdidos	Heracross	Horda · Hierba agitada ×5	32-33	1%	1%	1%	Verano
-Teselia	Bosque Perdidos	Noctowl	Sombra	32-42	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Swellow	Sombra	32-42	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Unfezant	Sombra	32-42	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Perdidos	Basculin	Surf	31-33	65%	65%	65%	Todo el año
 Teselia	Bosque Perdidos	Buizel	Surf	31-33	30%	30%	30%	Todo el año
 Teselia	Bosque Perdidos	Carvanha	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Bosque Perdidos	Basculin	Surf	10-20	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Perdidos	Buizel	Horda · Surf ×5	29-30	5%	5%	5%	Primavera
 Teselia	Bosque Perdidos	Basculin	Horda · Surf ×5	29-30	5%	5%	5%	Otoño
 Teselia	Bosque Perdidos	Buizel	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Verano, Invierno
@@ -12373,11 +12099,6 @@ Teselia	Bosque Perdidos	Basculin	Supercaña	30-40	30%	30%	30%	Primavera, Verano,
 Teselia	Bosque Perdidos	Poliwag	Supercaña	30-40	10%	10%	20%	Otoño
 Teselia	Bosque Perdidos	Basculin	Supercaña	30-40	20%	20%	20%	Otoño
 Teselia	Bosque Perdidos	Poliwag	Supercaña	30-40	10%	10%	15%	Invierno
-Teselia	Bosque Perdidos	Goldeen	Pesca	35-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Perdidos	Basculin	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Progreso	Swanna	Hierba	47-50	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Progreso	Pelipper	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Progreso	Swanna	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Loza (1F)	Boldore	Cueva	32-33	45%	45%	35%	Invierno
 Teselia	Cueva Loza (1F)	Woobat	Cueva	32-33	30%	30%	40%	Primavera, Otoño
 Teselia	Cueva Loza (1F)	Boldore	Cueva	32-33	30%	30%	20%	Primavera, Otoño
@@ -12395,9 +12116,6 @@ Teselia	Cueva Loza (1F)	Aron	Horda · Cueva ×5	30-31	2.5%	2.5%	2.5%	Verano
 Teselia	Cueva Loza (1F)	Aron	Horda · Cueva ×5	30-31	2.5%	2.5%	2%	Invierno
 Teselia	Cueva Loza (1F)	Boldore	Horda · Cueva ×5	30-31	2.5%	2.5%	2%	Primavera, Otoño
 Teselia	Cueva Loza (1F)	Boldore	Horda · Cueva ×5	30-31	2.5%	2.5%	2.5%	Verano
-Teselia	Cueva Loza (1F)	Drilbur	Nube de polvo	35-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Loza (1F)	Excadrill	Nube de polvo	35-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Loza (1F)	Fraxure	Nube de polvo	38-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Loza (1F)	Boldore	Golpe Roca	35-37	100%	100%	100%	Todo el año
 Teselia	Cueva Loza (2F)	Boldore	Cueva	32-33	45%	45%	35%	Invierno
 Teselia	Cueva Loza (2F)	Woobat	Cueva	32-33	30%	30%	40%	Primavera, Otoño
@@ -12416,9 +12134,6 @@ Teselia	Cueva Loza (2F)	Woobat	Horda · Cueva ×5	30-31	2.5%	2.5%	3%	Verano
 Teselia	Cueva Loza (2F)	Aron	Horda · Cueva ×5	30-31	2.5%	2.5%	2.5%	Primavera, Invierno
 Teselia	Cueva Loza (2F)	Boldore	Horda · Cueva ×5	30-31	2.5%	2.5%	2.5%	Primavera, Invierno
 Teselia	Cueva Loza (2F)	Boldore	Horda · Cueva ×5	30-31	2.5%	2.5%	2%	Verano
-Teselia	Cueva Loza (2F)	Drilbur	Nube de polvo	35-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Loza (2F)	Excadrill	Nube de polvo	35-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Loza (2F)	Fraxure	Nube de polvo	38-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Loza (2F)	Boldore	Golpe Roca	35-37	100%	100%	100%	Todo el año
 Teselia	Pantano Teja	Palpitoad	Hierba	33-35	25%	25%	40%	Primavera
 Teselia	Pantano Teja	Palpitoad	Hierba	33-35	20%	20%	30%	Verano
@@ -12439,8 +12154,6 @@ Teselia	Pantano Teja	Stunfisk	Horda · Hierba ×5	31-32	2.5%	2.5%	2%	Otoño
 Teselia	Pantano Teja	Croagunk	Horda · Hierba ×5	31-32	2%	2%	2%	Primavera
 Teselia	Pantano Teja	Karrablast	Horda · Hierba ×5	31-32	1.5%	1.5%	1.5%	Primavera
 Teselia	Pantano Teja	Shelmet	Horda · Hierba ×5	31-32	1.5%	1.5%	1.5%	Primavera
-Teselia	Pantano Teja	Delibird	Sombra	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pantano Teja	Swanna	Sombra	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Pantano Teja	Stunfisk	Surf	33-35	85%	85%	75%	Otoño
 Teselia	Pantano Teja	Stunfisk	Surf	33-35	80%	80%	65%	Primavera, Verano
 Teselia	Pantano Teja	Stunfisk	Surf	33-35	55%	55%	50%	Invierno
@@ -12449,18 +12162,11 @@ Teselia	Pantano Teja	Palpitoad	Surf	33-35	15%	15%	30%	Primavera, Verano
 Teselia	Pantano Teja	Palpitoad	Surf	33-35	10%	10%	20%	Otoño
 Teselia	Pantano Teja	Palpitoad	Surf	33-35	10%	10%	15%	Invierno
 Teselia	Pantano Teja	Sealeo	Surf	38	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Pantano Teja	Dewgong	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pantano Teja	Sealeo	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pantano Teja	Floatzel	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pantano Teja	Seismitoad	Surf	39-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Pantano Teja	Dewgong	Horda · Surf ×5	34	5%	5%	5%	Invierno
 Teselia	Pantano Teja	Palpitoad	Horda · Surf ×5	31-32	5%	5%	5%	Primavera, Verano
 Teselia	Pantano Teja	Stunfisk	Horda · Surf ×5	31-32	5%	5%	5%	Otoño
 Teselia	Pantano Teja	Barboach	Supercaña	30-40	70%	70%	70%	Todo el año
 Teselia	Pantano Teja	Stunfisk	Supercaña	30-40	30%	30%	30%	Todo el año
-Teselia	Pantano Teja	Barboach	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pantano Teja	Whiscash	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pantano Teja	Stunfisk	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Laboratorio P+P	Scraggy	Hierba	32-33	20%	20%	45%	Otoño
 Teselia	Laboratorio P+P	Scraggy	Hierba	32-33	25%	25%	40%	Verano
 Teselia	Laboratorio P+P	Scraggy	Hierba	32-33	15%	15%	25%	Primavera
@@ -12479,8 +12185,6 @@ Teselia	Laboratorio P+P	Koffing	Hierba	32-33	10%	10%	10%	Verano
 Teselia	Laboratorio P+P	Spheal	Hierba	32-33	10%	10%	10%	Invierno
 Teselia	Laboratorio P+P	Watchog	Hierba	32-34	10%	10%	10%	Invierno
 Teselia	Laboratorio P+P	Ditto	Hierba	37	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Laboratorio P+P	Ditto	Hierba	36-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Laboratorio P+P	Audino	Hierba	36-38	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Laboratorio P+P	Magnemite	Horda · Hierba ×5	30-31	2.5%	2.5%	2.5%	Primavera, Invierno
 Teselia	Laboratorio P+P	Koffing	Horda · Hierba ×5	30-31	2.5%	2.5%	2.5%	Primavera, Otoño
 Teselia	Laboratorio P+P	Watchog	Horda · Hierba ×5	30-31	2.5%	2.5%	2.5%	Invierno
@@ -12490,15 +12194,9 @@ Teselia	Laboratorio P+P	Frillish	Surf	32-34	95%	95%	95%	Primavera, Verano, Otoñ
 Teselia	Laboratorio P+P	Frillish	Surf	32-34	75%	75%	75%	Invierno
 Teselia	Laboratorio P+P	Spheal	Surf	32-34	20%	20%	20%	Invierno
 Teselia	Laboratorio P+P	Lumineon	Surf	37	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Laboratorio P+P	Jellicent	Surf	40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Laboratorio P+P	Alomomola	Surf	10-20	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Laboratorio P+P	Frillish	Horda · Surf ×5	30-31	5%	5%	5%	Todo el año
 Teselia	Laboratorio P+P	Finneon	Supercaña	30-40	65%	65%	65%	Todo el año
 Teselia	Laboratorio P+P	Horsea	Supercaña	30-40	35%	35%	35%	Todo el año
-Teselia	Laboratorio P+P	Seadra	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Laboratorio P+P	Qwilfish	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Laboratorio P+P	Kingdra	Pesca	45-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Laboratorio P+P	Lumineon	Pesca	35-70	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Azulejo (Interior)	Venipede	Hierba	16-17	20%	20%	50%	Otoño
 Teselia	Bosque Azulejo (Interior)	Venipede	Hierba	16-17	15%	15%	45%	Verano
 Teselia	Bosque Azulejo (Interior)	Venipede	Hierba	16-17	10%	10%	40%	Invierno
@@ -12529,13 +12227,6 @@ Teselia	Bosque Azulejo (Interior)	Pansage	Hierba	15-17	2.5%	2.5%	2.5%	Otoño
 Teselia	Bosque Azulejo (Interior)	Pansear	Hierba	15-17	2.5%	2.5%	2.5%	Invierno
 Teselia	Bosque Azulejo (Interior)	Panpour	Hierba	15-17	2.5%	2.5%	2.5%	Verano
 Teselia	Bosque Azulejo (Interior)	Snivy	Hierba	20	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Bosque Azulejo (Interior)	Butterfree	Hierba	17-19	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Beedrill	Hierba	17-19	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Simisage	Hierba	17-19	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Simisear	Hierba	17-19	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Simipour	Hierba	17-19	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Whimsicott	Hierba	17-19	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Lilligant	Hierba	17-19	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Azulejo (Interior)	Venipede	Horda · Hierba ×3	13-14	5%	5%	5%	Otoño
 Teselia	Bosque Azulejo (Interior)	Sewaddle	Horda · Hierba ×3	13-14	3%	3%	2%	Verano, Invierno
 Teselia	Bosque Azulejo (Interior)	Venipede	Horda · Hierba ×3	13-14	2%	2%	3%	Verano, Invierno
@@ -12581,8 +12272,6 @@ Teselia	Bosque Azulejo (Interior)	Cottonee	Horda · Hierba agitada ×3	21-22	2.5
 Teselia	Bosque Azulejo (Interior)	Basculin	Surf	31-33	65%	65%	65%	Todo el año
 Teselia	Bosque Azulejo (Interior)	Marill	Surf	31-33	30%	30%	30%	Todo el año
 Teselia	Bosque Azulejo (Interior)	Golduck	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Bosque Azulejo (Interior)	Golduck	Surf	33-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Basculin	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Azulejo (Interior)	Marill	Horda · Surf ×5	29-30	5%	5%	5%	Primavera
 Teselia	Bosque Azulejo (Interior)	Basculin	Horda · Surf ×5	29-30	5%	5%	5%	Otoño
 Teselia	Bosque Azulejo (Interior)	Marill	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Verano, Invierno
@@ -12591,9 +12280,6 @@ Teselia	Bosque Azulejo (Interior)	Goldeen	Supercaña	30-40	80%	80%	80%	Otoño
 Teselia	Bosque Azulejo (Interior)	Goldeen	Supercaña	30-40	70%	70%	70%	Primavera, Verano, Invierno
 Teselia	Bosque Azulejo (Interior)	Basculin	Supercaña	30-40	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	Bosque Azulejo (Interior)	Basculin	Supercaña	30-40	20%	20%	20%	Otoño
-Teselia	Bosque Azulejo (Interior)	Poliwhirl	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Politoed	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Interior)	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Azulejo (Exterior)	Timburr	Hierba	13-14	30%	30%	50%	Otoño
 Teselia	Bosque Azulejo (Exterior)	Timburr	Hierba	13-14	40%	40%	40%	Invierno
 Teselia	Bosque Azulejo (Exterior)	Timburr	Hierba	13-14	25%	25%	35%	Primavera, Verano
@@ -12613,10 +12299,6 @@ Teselia	Bosque Azulejo (Exterior)	Yanma	Hierba	12-14	5%	5%	-	Invierno
 Teselia	Bosque Azulejo (Exterior)	Throh	Hierba	11-12	5%	5%	5%	Primavera, Verano, Otoño
 Teselia	Bosque Azulejo (Exterior)	Sawk	Hierba	11-12	5%	5%	5%	Primavera, Verano, Otoño
 Teselia	Bosque Azulejo (Exterior)	Riolu	Hierba	18	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Bosque Azulejo (Exterior)	Riolu	Hierba	13-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Exterior)	Audino	Hierba	13-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Exterior)	Throh	Hierba	13-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Exterior)	Sawk	Hierba	13-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Azulejo (Exterior)	Timburr	Horda · Hierba ×3	10-11	2.5%	2.5%	5%	Otoño
 Teselia	Bosque Azulejo (Exterior)	Tympole	Horda · Hierba ×3	10-11	5%	5%	5%	Primavera
 Teselia	Bosque Azulejo (Exterior)	Tympole	Horda · Hierba ×3	10-11	2.5%	2.5%	5%	Verano
@@ -12650,10 +12332,6 @@ Teselia	Bosque Azulejo (Exterior)	Yanma	Horda · Hierba agitada ×3	12-13	2.5%	2
 Teselia	Bosque Azulejo (Exterior)	Pidove	Horda · Hierba agitada ×3	12-13	2.5%	2.5%	-	Primavera
 Teselia	Bosque Azulejo (Exterior)	Timburr	Horda · Hierba agitada ×3	12-13	2.5%	2.5%	2.5%	Invierno
 Teselia	Bosque Azulejo (Exterior)	Sawk	Horda · Hierba agitada ×3	12-13	2.5%	2.5%	2.5%	Invierno
-Teselia	Bosque Azulejo (Exterior)	Spearow	Sombra	13-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Exterior)	Ducklett	Sombra	13-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Exterior)	Rufflet	Sombra	13-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bosque Azulejo (Exterior)	Vullaby	Sombra	13-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bosque Azulejo (Exterior)	Roggenrola	Golpe Roca	16-18	100%	100%	100%	Todo el año
 Teselia	Castillo Ancestral (1F)	Yamask	Cueva	23-24	50%	50%	80%	Invierno
 Teselia	Castillo Ancestral (1F)	Yamask	Cueva	23-24	35%	35%	70%	Otoño
@@ -12968,8 +12646,6 @@ Teselia	Ciudad Gres	Basculin	Surf	31-33	55%	55%	55%	Otoño
 Teselia	Ciudad Gres	Corphish	Surf	31-33	40%	40%	40%	Otoño
 Teselia	Ciudad Gres	Corphish	Surf	31-33	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	Ciudad Gres	Slowpoke	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Ciudad Gres	Psyduck	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Gres	Basculin	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Ciudad Gres	Basculin	Horda · Surf ×5	29-30	5%	5%	5%	Primavera, Otoño, Invierno
 Teselia	Ciudad Gres	Corphish	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Verano
 Teselia	Ciudad Gres	Basculin	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Verano
@@ -12977,8 +12653,6 @@ Teselia	Ciudad Gres	Goldeen	Supercaña	30-40	80%	80%	80%	Otoño
 Teselia	Ciudad Gres	Goldeen	Supercaña	30-40	70%	70%	70%	Primavera, Verano, Invierno
 Teselia	Ciudad Gres	Basculin	Supercaña	30-40	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	Ciudad Gres	Basculin	Supercaña	30-40	20%	20%	20%	Otoño
-Teselia	Ciudad Gres	Seaking	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Ciudad Gres	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Estancia Prueba	Onix	Cueva	44-46	20%	20%	20%	Invierno
 Teselia	Estancia Prueba	Boldore	Cueva	45-47	20%	20%	20%	Primavera
 Teselia	Estancia Prueba	Boldore	Cueva	44-46	20%	20%	20%	Invierno
@@ -13000,7 +12674,6 @@ Teselia	Estancia Prueba	Mienfoo	Horda · Cueva ×5	42-43	5%	5%	5%	Primavera
 Teselia	Estancia Prueba	Onix	Horda · Cueva ×5	42-43	2.5%	2.5%	2.5%	Verano, Invierno
 Teselia	Estancia Prueba	Boldore	Horda · Cueva ×5	42-43	2.5%	2.5%	2.5%	Invierno
 Teselia	Estancia Prueba	Mienfoo	Horda · Cueva ×5	42-43	2.5%	2.5%	2.5%	Verano
-Teselia	Estancia Prueba	Excadrill	Nube de polvo	39-42	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Monte Tuerca (Almacén frigorífico)	Cubchoo	Cueva	31-32	30%	30%	30%	Invierno
 Teselia	Monte Tuerca (Almacén frigorífico)	Boldore	Cueva	31-33	20%	20%	15%	Todo el año
 Teselia	Monte Tuerca (Almacén frigorífico)	Gurdurr	Cueva	31-33	20%	20%	20%	Verano
@@ -13028,12 +12701,7 @@ Teselia	Monte Tuerca (Almacén frigorífico)	Gurdurr	Horda · Cueva ×5	29-30	2.
 Teselia	Monte Tuerca (Almacén frigorífico)	Cubchoo	Horda · Cueva ×5	29-30	2.5%	2.5%	2.5%	Primavera, Otoño
 Teselia	Monte Tuerca (Almacén frigorífico)	Durant	Horda · Cueva ×5	29-30	2.5%	2.5%	2.5%	Primavera
 Teselia	Monte Tuerca (Almacén frigorífico)	Cryogonal	Horda · Cueva ×5	29-30	2%	2%	2%	Invierno
-Teselia	Monte Tuerca (Almacén frigorífico)	Larvitar	Nube de polvo	33-34	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Monte Tuerca (Almacén frigorífico)	Drilbur	Nube de polvo	33-34	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Monte Tuerca (Almacén frigorífico)	Excadrill	Nube de polvo	33-34	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Monte Tuerca (Almacén frigorífico)	Boldore	Golpe Roca	34-36	100%	100%	100%	Todo el año
-Teselia	Monte Tuerca (Exterior)	Delibird	Sombra	33-34	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Monte Tuerca (Exterior)	Ducklett	Sombra	33-34	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Monte Tuerca (Exterior)	Boldore	Golpe Roca	30-32	100%	100%	100%	Todo el año
 Teselia	Monte Tuerca (Túnel)	Boldore	Cueva	31-33	25%	25%	20%	Todo el año
 Teselia	Monte Tuerca (Túnel)	Gurdurr	Cueva	31-33	20%	20%	20%	Verano
@@ -13074,9 +12742,6 @@ Teselia	Monte Tuerca (Túnel)	Cubchoo	Horda · Cueva ×5	29-30	2.5%	2.5%	2.5%	In
 Teselia	Monte Tuerca (Túnel)	Heatmor	Horda · Cueva ×5	29-30	2.5%	2.5%	2.5%	Verano
 Teselia	Monte Tuerca (Túnel)	Durant	Horda · Cueva ×5	29-30	2.5%	2.5%	2.5%	Otoño
 Teselia	Monte Tuerca (Túnel)	Cryogonal	Horda · Cueva ×5	29-30	2%	2%	2%	Invierno
-Teselia	Monte Tuerca (Túnel)	Larvitar	Nube de polvo	33-34	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Monte Tuerca (Túnel)	Drilbur	Nube de polvo	33-34	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Monte Tuerca (Túnel)	Excadrill	Nube de polvo	33-34	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Monte Tuerca (Túnel)	Boldore	Golpe Roca	34-36	100%	100%	100%	Todo el año
 Teselia	Bahía Arenisca	Staryu	Surf	54-56	-	-	50%	Verano
 Teselia	Bahía Arenisca	Frillish	Surf	54-56	40%	40%	40%	Otoño
@@ -13098,9 +12763,6 @@ Teselia	Bahía Arenisca	Basculin	Surf	54-56	10%	10%	10%	Todo el año
 Teselia	Bahía Arenisca	Mantine	Surf	55-56	5%	5%	5%	Invierno
 Teselia	Bahía Arenisca	Wingull	Surf	54-56	5%	5%	5%	Invierno
 Teselia	Bahía Arenisca	Eelektross	Surf	59	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Bahía Arenisca	Lapras	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bahía Arenisca	Wailord	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bahía Arenisca	Alomomola	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bahía Arenisca	Sealeo	Horda · Surf ×5	52-53	5%	5%	5%	Invierno
 Teselia	Bahía Arenisca	Frillish	Horda · Surf ×5	52-53	5%	5%	5%	Primavera
 Teselia	Bahía Arenisca	Frillish	Horda · Surf ×5	52-53	2.5%	2.5%	5%	Otoño
@@ -13116,9 +12778,6 @@ Teselia	Bahía Arenisca	Luvdisc	Supercaña	30-40	30%	30%	30%	Invierno
 Teselia	Bahía Arenisca	Remoraid	Supercaña	30-40	20%	20%	20%	Verano
 Teselia	Bahía Arenisca	Shellder	Supercaña	30-40	15%	15%	15%	Primavera, Otoño
 Teselia	Bahía Arenisca	Shellder	Supercaña	30-40	10%	10%	10%	Verano
-Teselia	Bahía Arenisca	Cloyster	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bahía Arenisca	Octillery	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Bahía Arenisca	Luvdisc	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Bahía Arenisca	Crustle	Golpe Roca	57-59	100%	100%	100%	Todo el año
 Teselia	Pueblo Arenisca	Staryu	Surf	53-55	-	-	50%	Verano
 Teselia	Pueblo Arenisca	Frillish	Surf	53-55	40%	40%	40%	Otoño
@@ -13140,10 +12799,6 @@ Teselia	Pueblo Arenisca	Basculin	Surf	53-55	10%	10%	10%	Todo el año
 Teselia	Pueblo Arenisca	Mantine	Surf	54-55	5%	5%	5%	Invierno
 Teselia	Pueblo Arenisca	Wingull	Surf	53-55	5%	5%	5%	Invierno
 Teselia	Pueblo Arenisca	Eelektrik	Surf	58	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Pueblo Arenisca	Corsola	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pueblo Arenisca	Wailmer	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pueblo Arenisca	Wailord	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pueblo Arenisca	Alomomola	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Pueblo Arenisca	Frillish	Horda · Surf ×5	51-52	2.5%	2.5%	5%	Primavera
 Teselia	Pueblo Arenisca	Frillish	Horda · Surf ×5	51-52	5%	5%	5%	Otoño
 Teselia	Pueblo Arenisca	Mantine	Horda · Surf ×5	51-52	2.5%	2.5%	2.5%	Verano
@@ -13158,9 +12813,6 @@ Teselia	Pueblo Arenisca	Luvdisc	Supercaña	30-40	30%	30%	30%	Invierno
 Teselia	Pueblo Arenisca	Remoraid	Supercaña	30-40	20%	20%	20%	Verano
 Teselia	Pueblo Arenisca	Remoraid	Supercaña	30-40	15%	15%	15%	Primavera, Otoño, Invierno
 Teselia	Pueblo Arenisca	Shellder	Supercaña	30-40	10%	10%	10%	Verano
-Teselia	Pueblo Arenisca	Cloyster	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pueblo Arenisca	Octillery	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Pueblo Arenisca	Luvdisc	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (1F)	Boldore	Cueva	43-45	25%	25%	20%	Invierno
 Teselia	Calle Victoria (1F)	Druddigon	Cueva	43-45	25%	25%	25%	Verano
 Teselia	Calle Victoria (1F)	Deino	Cueva	43-45	25%	25%	25%	Verano, Otoño
@@ -13204,12 +12856,8 @@ Teselia	Calle Victoria (1F)	Druddigon	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Ve
 Teselia	Calle Victoria (1F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Primavera
 Teselia	Calle Victoria (1F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Invierno
 Teselia	Calle Victoria (1F)	Deino	Horda · Cueva ×5	41-42	1.5%	1.5%	1.5%	Verano, Otoño
-Teselia	Calle Victoria (1F)	Gigalith	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (1F)	Excadrill	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (1F)	Basculin	Surf	43-45	95%	95%	95%	Todo el año
 Teselia	Calle Victoria (1F)	Dragonair	Surf	48	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Calle Victoria (1F)	Golduck	Surf	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (1F)	Basculin	Surf	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (1F)	Basculin	Horda · Surf ×5	41-42	5%	5%	5%	Todo el año
 Teselia	Calle Victoria (1F)	Basculin	Supercaña	30-40	80%	80%	65%	Otoño, Invierno
 Teselia	Calle Victoria (1F)	Basculin	Supercaña	30-40	60%	60%	30%	Primavera, Verano
@@ -13217,9 +12865,6 @@ Teselia	Calle Victoria (1F)	Poliwag	Supercaña	30-40	30%	30%	50%	Primavera, Vera
 Teselia	Calle Victoria (1F)	Poliwag	Supercaña	30-40	15%	15%	25%	Otoño, Invierno
 Teselia	Calle Victoria (1F)	Poliwhirl	Supercaña	30-40	10%	10%	20%	Primavera, Verano
 Teselia	Calle Victoria (1F)	Poliwhirl	Supercaña	30-40	5%	5%	10%	Otoño, Invierno
-Teselia	Calle Victoria (1F)	Poliwhirl	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (1F)	Poliwrath	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (1F)	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (1F)	Boldore	Golpe Roca	46-48	85%	85%	85%	Todo el año
 Teselia	Calle Victoria (1F)	Gigalith	Golpe Roca	46-48	15%	15%	15%	Todo el año
 Teselia	Calle Victoria (2F)	Boldore	Cueva	43-45	25%	25%	20%	Invierno
@@ -13248,8 +12893,6 @@ Teselia	Calle Victoria (2F)	Druddigon	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Pr
 Teselia	Calle Victoria (2F)	Druddigon	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Verano, Otoño, Invierno
 Teselia	Calle Victoria (2F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2%	Otoño
 Teselia	Calle Victoria (2F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Invierno
-Teselia	Calle Victoria (2F)	Gigalith	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (2F)	Excadrill	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (2F)	Boldore	Golpe Roca	46-48	85%	85%	85%	Todo el año
 Teselia	Calle Victoria (2F)	Gigalith	Golpe Roca	46-48	15%	15%	15%	Todo el año
 Teselia	Calle Victoria (3F)	Boldore	Cueva	43-45	25%	25%	20%	Invierno
@@ -13283,8 +12926,6 @@ Teselia	Calle Victoria (3F)	Druddigon	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Ot
 Teselia	Calle Victoria (3F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2%	Verano
 Teselia	Calle Victoria (3F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Verano
 Teselia	Calle Victoria (3F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Otoño
-Teselia	Calle Victoria (3F)	Gigalith	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (3F)	Excadrill	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (3F)	Boldore	Golpe Roca	46-48	85%	85%	85%	Todo el año
 Teselia	Calle Victoria (3F)	Gigalith	Golpe Roca	46-48	15%	15%	15%	Todo el año
 Teselia	Calle Victoria (4F)	Boldore	Cueva	43-45	25%	25%	20%	Invierno
@@ -13314,8 +12955,6 @@ Teselia	Calle Victoria (4F)	Druddigon	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Ot
 Teselia	Calle Victoria (4F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Primavera
 Teselia	Calle Victoria (4F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2%	Primavera
 Teselia	Calle Victoria (4F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Otoño
-Teselia	Calle Victoria (4F)	Gigalith	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (4F)	Excadrill	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (4F)	Boldore	Golpe Roca	46-48	85%	85%	85%	Todo el año
 Teselia	Calle Victoria (4F)	Gigalith	Golpe Roca	46-48	15%	15%	15%	Todo el año
 Teselia	Calle Victoria (5F)	Boldore	Cueva	43-45	25%	25%	20%	Invierno
@@ -13338,8 +12977,6 @@ Teselia	Calle Victoria (5F)	Druddigon	Horda · Cueva ×5	41-42	5%	5%	5%	Otoño
 Teselia	Calle Victoria (5F)	Onix	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Verano
 Teselia	Calle Victoria (5F)	Boldore	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Invierno
 Teselia	Calle Victoria (5F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Verano, Invierno
-Teselia	Calle Victoria (5F)	Gigalith	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (5F)	Excadrill	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (5F)	Boldore	Golpe Roca	46-48	85%	85%	85%	Todo el año
 Teselia	Calle Victoria (5F)	Gigalith	Golpe Roca	46-48	15%	15%	15%	Todo el año
 Teselia	Calle Victoria (6F)	Boldore	Cueva	43-45	25%	25%	20%	Invierno
@@ -13368,8 +13005,6 @@ Teselia	Calle Victoria (6F)	Druddigon	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Ve
 Teselia	Calle Victoria (6F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Primavera, Invierno
 Teselia	Calle Victoria (6F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Verano, Otoño
 Teselia	Calle Victoria (6F)	Durant	Horda · Cueva ×5	41-42	2.5%	2.5%	2%	Invierno
-Teselia	Calle Victoria (6F)	Gigalith	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (6F)	Excadrill	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (6F)	Boldore	Golpe Roca	46-48	85%	85%	85%	Todo el año
 Teselia	Calle Victoria (6F)	Gigalith	Golpe Roca	46-48	15%	15%	15%	Todo el año
 Teselia	Calle Victoria (7F)	Boldore	Cueva	43-45	25%	25%	20%	Invierno
@@ -13393,8 +13028,6 @@ Teselia	Calle Victoria (7F)	Woobat	Horda · Cueva ×5	41-42	2.5%	2.5%	3%	Otoño
 Teselia	Calle Victoria (7F)	Boldore	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Primavera
 Teselia	Calle Victoria (7F)	Boldore	Horda · Cueva ×5	41-42	2.5%	2.5%	2%	Otoño
 Teselia	Calle Victoria (7F)	Mienfoo	Horda · Cueva ×5	41-42	2.5%	2.5%	2.5%	Primavera
-Teselia	Calle Victoria (7F)	Gigalith	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (7F)	Excadrill	Nube de polvo	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (7F)	Boldore	Golpe Roca	46-48	85%	85%	85%	Todo el año
 Teselia	Calle Victoria (7F)	Gigalith	Golpe Roca	46-48	15%	15%	15%	Todo el año
 Teselia	Calle Victoria (Exterior)	Heatmor	Hierba	42-44	40%	40%	50%	Verano
@@ -13420,10 +13053,6 @@ Teselia	Calle Victoria (Exterior)	Mienfoo	Horda · Hierba ×5	40-41	3%	3%	3%	Pri
 Teselia	Calle Victoria (Exterior)	Vullaby	Horda · Hierba ×5	40-41	3%	3%	3%	Otoño
 Teselia	Calle Victoria (Exterior)	Heatmor	Horda · Hierba ×5	40-41	3%	3%	3%	Verano
 Teselia	Calle Victoria (Exterior)	Fraxure	Horda · Hierba ×5	40-41	2%	2%	2%	Primavera, Verano, Otoño
-Teselia	Calle Victoria (Exterior)	Fearow	Sombra	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (Exterior)	Gligar	Sombra	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (Exterior)	Altaria	Sombra	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Calle Victoria (Exterior)	Gliscor	Sombra	45-48	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Calle Victoria (Exterior)	Boldore	Golpe Roca	45-47	85%	85%	85%	Todo el año
 Teselia	Calle Victoria (Exterior)	Gigalith	Golpe Roca	45-47	15%	15%	15%	Todo el año
 Teselia	Puente Villa	Golduck	Hierba	52-53	15%	15%	25%	Primavera, Verano
@@ -13445,9 +13074,6 @@ Teselia	Puente Villa	Seviper	Hierba	52-53	5%	5%	10%	Invierno
 Teselia	Puente Villa	Rufflet	Hierba	51-53	10%	10%	-	Invierno
 Teselia	Puente Villa	Vullaby	Hierba	51-53	10%	10%	5%	Invierno
 Teselia	Puente Villa	Samurott	Hierba	56	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Puente Villa	Clefairy	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Villa	Clefable	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Villa	Emolga	Hierba	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Puente Villa	Seel	Horda · Hierba ×5	49-50	5%	5%	2.5%	Invierno
 Teselia	Puente Villa	Marill	Horda · Hierba ×5	49-50	2.5%	2.5%	5%	Primavera
 Teselia	Puente Villa	Bibarel	Horda · Hierba ×5	49-50	5%	5%	2.5%	Verano
@@ -13480,16 +13106,11 @@ Teselia	Puente Villa	Mandibuzz	Horda · Hierba agitada ×5	54	2.5%	2.5%	5%	Prima
 Teselia	Puente Villa	Golduck	Horda · Hierba agitada ×5	52-53	2.5%	2.5%	3%	Invierno
 Teselia	Puente Villa	Bibarel	Horda · Hierba agitada ×5	52-53	2.5%	2.5%	2%	Invierno
 Teselia	Puente Villa	Braviary	Horda · Hierba agitada ×5	54	2.5%	2.5%	-	Primavera
-Teselia	Puente Villa	Altaria	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Villa	Swanna	Sombra	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Puente Villa	Basculin	Surf	51-53	65%	65%	65%	Primavera, Verano, Otoño
 Teselia	Puente Villa	Basculin	Surf	51-53	35%	35%	35%	Invierno
 Teselia	Puente Villa	Dewgong	Surf	51-53	30%	30%	30%	Invierno
 Teselia	Puente Villa	Marill	Surf	51-53	30%	30%	30%	Todo el año
 Teselia	Puente Villa	Lapras	Surf	56	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Puente Villa	Golduck	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Villa	Lapras	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Villa	Basculin	Surf	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Puente Villa	Dewgong	Horda · Surf ×5	49-50	5%	5%	5%	Invierno
 Teselia	Puente Villa	Marill	Horda · Surf ×5	49-50	5%	5%	5%	Primavera
 Teselia	Puente Villa	Basculin	Horda · Surf ×5	49-50	5%	5%	5%	Otoño
@@ -13499,9 +13120,6 @@ Teselia	Puente Villa	Carvanha	Supercaña	30-40	80%	80%	80%	Otoño
 Teselia	Puente Villa	Carvanha	Supercaña	30-40	70%	70%	70%	Primavera, Verano, Invierno
 Teselia	Puente Villa	Basculin	Supercaña	30-40	30%	30%	30%	Primavera, Verano, Invierno
 Teselia	Puente Villa	Basculin	Supercaña	30-40	20%	20%	20%	Otoño
-Teselia	Puente Villa	Carvanha	Pesca	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Villa	Sharpedo	Pesca	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Puente Villa	Basculin	Pesca	60-65	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Manantial (1F)	Woobat	Cueva	10-13	45%	45%	65%	Primavera, Verano, Otoño
 Teselia	Cueva Manantial (1F)	Roggenrola	Cueva	10-13	50%	50%	30%	Primavera, Verano, Otoño
 Teselia	Cueva Manantial (1F)	Roggenrola	Cueva	10-13	50%	50%	40%	Invierno
@@ -13513,14 +13131,10 @@ Teselia	Cueva Manantial (1F)	Roggenrola	Horda · Cueva ×3	8-9	5%	5%	5%	Verano
 Teselia	Cueva Manantial (1F)	Woobat	Horda · Cueva ×3	8-9	5%	5%	5%	Otoño
 Teselia	Cueva Manantial (1F)	Woobat	Horda · Cueva ×3	8-9	2.5%	2.5%	3%	Primavera
 Teselia	Cueva Manantial (1F)	Roggenrola	Horda · Cueva ×3	8-9	2.5%	2.5%	2%	Primavera
-Teselia	Cueva Manantial (1F)	Swoobat	Nube de polvo	12-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Manantial (1F)	Drilbur	Nube de polvo	12-15	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Manantial (1F)	Basculin	Surf	31-33	95%	95%	95%	Primavera, Verano, Otoño
 Teselia	Cueva Manantial (1F)	Basculin	Surf	31-33	65%	65%	65%	Invierno
 Teselia	Cueva Manantial (1F)	Seel	Surf	31-33	30%	30%	30%	Invierno
 Teselia	Cueva Manantial (1F)	Poliwrath	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Cueva Manantial (1F)	Golduck	Surf	33-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Manantial (1F)	Basculin	Surf	30-40	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Manantial (1F)	Basculin	Horda · Surf ×5	29-30	5%	5%	5%	Todo el año
 Teselia	Cueva Manantial (1F)	Basculin	Supercaña	30-40	80%	80%	65%	Otoño, Invierno
 Teselia	Cueva Manantial (1F)	Basculin	Supercaña	30-40	60%	60%	30%	Primavera, Verano
@@ -13528,9 +13142,6 @@ Teselia	Cueva Manantial (1F)	Poliwag	Supercaña	30-40	30%	30%	50%	Primavera, Ver
 Teselia	Cueva Manantial (1F)	Poliwag	Supercaña	30-40	15%	15%	25%	Otoño, Invierno
 Teselia	Cueva Manantial (1F)	Poliwhirl	Supercaña	30-40	10%	10%	20%	Primavera, Verano
 Teselia	Cueva Manantial (1F)	Poliwhirl	Supercaña	30-40	5%	5%	10%	Otoño, Invierno
-Teselia	Cueva Manantial (1F)	Poliwhirl	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Manantial (1F)	Poliwrath	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Manantial (1F)	Basculin	Pesca	55-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Manantial (1F)	Roggenrola	Golpe Roca	14-16	100%	100%	100%	Todo el año
 Teselia	Cueva Manantial (B1F)	Woobat	Cueva	31-33	50%	50%	65%	Primavera, Verano, Otoño
 Teselia	Cueva Manantial (B1F)	Boldore	Cueva	31-33	50%	50%	40%	Invierno
@@ -13542,12 +13153,10 @@ Teselia	Cueva Manantial (B1F)	Boldore	Horda · Cueva ×5	29-30	5%	5%	5%	Otoño
 Teselia	Cueva Manantial (B1F)	Woobat	Horda · Cueva ×5	29-30	5%	5%	5%	Primavera
 Teselia	Cueva Manantial (B1F)	Woobat	Horda · Cueva ×5	29-30	2.5%	2.5%	3%	Verano, Invierno
 Teselia	Cueva Manantial (B1F)	Boldore	Horda · Cueva ×5	29-30	2.5%	2.5%	2%	Verano, Invierno
-Teselia	Cueva Manantial (B1F)	Drilbur	Nube de polvo	10-13	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Manantial (B1F)	Basculin	Surf	31-33	95%	95%	95%	Primavera, Verano, Otoño
 Teselia	Cueva Manantial (B1F)	Basculin	Surf	31-33	65%	65%	65%	Invierno
 Teselia	Cueva Manantial (B1F)	Seel	Surf	31-33	30%	30%	30%	Invierno
 Teselia	Cueva Manantial (B1F)	Poliwrath	Surf	36	Señuelo	Señuelo	Señuelo	Todo el año
-Teselia	Cueva Manantial (B1F)	Basculin	Surf	10-20	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Manantial (B1F)	Basculin	Horda · Surf ×5	29-30	5%	5%	5%	Primavera, Verano, Otoño
 Teselia	Cueva Manantial (B1F)	Seel	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Invierno
 Teselia	Cueva Manantial (B1F)	Basculin	Horda · Surf ×5	29-30	2.5%	2.5%	2.5%	Invierno
@@ -13557,9 +13166,6 @@ Teselia	Cueva Manantial (B1F)	Poliwag	Supercaña	30-40	30%	30%	50%	Primavera, Ve
 Teselia	Cueva Manantial (B1F)	Poliwag	Supercaña	30-40	15%	15%	25%	Otoño, Invierno
 Teselia	Cueva Manantial (B1F)	Poliwhirl	Supercaña	30-40	10%	10%	20%	Primavera, Verano
 Teselia	Cueva Manantial (B1F)	Poliwhirl	Supercaña	30-40	5%	5%	10%	Otoño, Invierno
-Teselia	Cueva Manantial (B1F)	Poliwhirl	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Manantial (B1F)	Poliwrath	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
-Teselia	Cueva Manantial (B1F)	Basculin	Pesca	35-60	Fenómeno	Fenómeno	Fenómeno	Todo el año
 Teselia	Cueva Manantial (B1F)	Boldore	Golpe Roca	34-36	100%	100%	100%	Todo el año
 Hoenn	Bajo el agua (Ruta 124)	Clamperl	Buceo	36-37	45%	45%	45%	Todo el año
 Hoenn	Bajo el agua (Ruta 124)	Chinchou	Buceo	36-37	25%	25%	25%	Todo el año

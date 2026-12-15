@@ -43,10 +43,8 @@ internal sealed partial class Dex : Form {
     }
     Func<Rectangle> ObtenerAreaJuego=Lectura.AreaJuego;
     Func<bool> ClienteEnTransicion=()=>Lectura.ClienteEnTransicion;
-    DateTime ventanaInciertaDesde,capturaInciertaDesde;
+    DateTime ventanaInciertaDesde,capturaInciertaDesde,lecturaInciertaDesde;
     Func<Rectangle,Bitmap> CapturarArea=Lectura.Captura;
-    readonly CapturaRotulo capturaRotulo=new CapturaRotulo();
-    DateTime reintentarCapturaRotulo;
     readonly Timer reloj=new Timer {Interval=225};
     bool valido, ocupado;
     int revision;
@@ -86,6 +84,7 @@ internal sealed partial class Dex : Form {
         }
         registros=LeerTabla(dir,"rutas.tsv",9);
         catalogoPorZona=registros.GroupBy(f=>f[0]+"|"+f[1]).ToDictionary(g=>g.Key,g=>g.ToArray());
+        foreach(var sub in Subzonas){var clave=sub[0]+"|"+sub[3];if(!catalogoPorZona.ContainsKey(clave))catalogoPorZona.Add(clave,new string[0][]);}
         foreach(var campos in LeerTabla(dir,"tipos.tsv",2)){
             tiposMalla[campos[0]]=campos[1]=="1";
         }
@@ -139,6 +138,7 @@ internal sealed partial class Dex : Form {
             ocupado=true;
             try{
                 await Leer();
+                if(DateTime.UtcNow>=reintentarLectura)lecturaInciertaDesde=DateTime.MinValue;
                 if(DateTime.UtcNow>=reintentarLectura)capturaInciertaDesde=DateTime.MinValue;
                 if(!IsDisposed&&avisosVisibles.Checked&&DateTime.UtcNow>=proximaLecturaAvisos)
                     await LeerAvisosVisibles(ObtenerAreaJuego());
@@ -152,7 +152,7 @@ internal sealed partial class Dex : Form {
             sonidoAviso.Stop();
             panel.Hide();bandeja.Visible=false;
         };
-        FormClosed+=(s,e)=>{reloj.Dispose();capturaRotulo.Dispose();bandeja.Dispose();panel.Dispose();};
+        FormClosed+=(s,e)=>{reloj.Dispose();bandeja.Dispose();panel.Dispose();};
     }
     void RecuperarLectura(Exception error){
         if(IsDisposed||panel.IsDisposed)return;
@@ -171,13 +171,16 @@ internal sealed partial class Dex : Form {
             // una portada de error para volver a dibujarlo un instante después.
             if(panel.Visible&&ahora-capturaInciertaDesde<TimeSpan.FromMilliseconds(950))return;
         }else{
-            mensaje="La lectura se reanudará en un momento.";
-            reintentarLectura=DateTime.UtcNow.AddSeconds(2);
+            mensaje="Volviendo a leer la ubicación.";
+            var ahora=DateTime.UtcNow;
+            if(lecturaInciertaDesde==DateTime.MinValue)lecturaInciertaDesde=ahora;
+            reintentarLectura=ahora.AddMilliseconds(400);
+            if(panel.Visible&&ahora-lecturaInciertaDesde<TimeSpan.FromMilliseconds(2500))return;
         }
         LimpiarCombate();
         valido=false;
         panel.Datos("Lectura en pausa","PokéMMO",new string[0][],mensaje);
-        aviso.Text=mensaje+" ("+error.GetType().Name+")";
+        aviso.Text=mensaje;
         Actualizar();
     }
         void Marcar(){
@@ -245,9 +248,8 @@ internal sealed partial class Dex : Form {
         FormClosed+=(s,e)=>{menuTemas.Dispose();menu.Dispose();};
 
 
-        Fila(opciones,Boton("Seleccionar ROM local para los iconos",ElegirRomBalls));
-        string rom=Convert.ToString(LeerPreferencia("RomBalls12",""));
-        if(rom.Length==0||panel.CargarRomBalls(rom)==0)panel.BuscarRomBalls();
+        if(!Environment.GetCommandLineArgs().Any(arg=>arg.StartsWith("--",StringComparison.Ordinal)))
+            panel.CargarSpritesOriginales(Convert.ToString(LeerPreferencia("RomBalls12","")));
         string carpetaSprites=Convert.ToString(LeerPreferencia("SpritesBalls",""));
         if(carpetaSprites.Length>0)panel.CargarSpritesBalls(carpetaSprites);
         else panel.CargarSpritesBalls(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"PokeMMO","dump"));
@@ -272,24 +274,18 @@ internal sealed partial class Dex : Form {
         lecturaZona.Reiniciar();
         ultimaRutaLegible=null;
         ultimaExploracion=ultimaPesca=DateTime.MinValue;
-        reintentarLectura=reintentarCapturaRotulo=proximaUbicacionEnCombate=DateTime.MinValue;
+        reintentarLectura=proximaUbicacionEnCombate=DateTime.MinValue;
         proximaLecturaAvisos=ventanaInciertaDesde=capturaInciertaDesde=DateTime.MinValue;
         proximoAviso=volverALeerPvP=hastaEspectador=DateTime.MinValue;
         valido=false;
         Actualizar();
+        lecturaInciertaDesde=DateTime.MinValue;
+        panel.ReiniciarPresentacionZona();
         panel.Reiniciando();
         var juego=ObtenerAreaJuego();
         if(!juego.IsEmpty)panel.Anclar(juego,new Rectangle(juego.Left,juego.Top,Math.Min(440,juego.Width),Math.Min(76,juego.Height)));
     }
     void AbrirAjustes(){panel.Hide();Show();WindowState=FormWindowState.Normal;Activate();}
-    void ElegirRomBalls(){
-        using(var dialogo=new OpenFileDialog{Title="Selecciona tu ROM de Pokémon Negro o Blanco",Filter="Nintendo DS (*.nds)|*.nds"}){
-            if(dialogo.ShowDialog()!=DialogResult.OK)return;
-            int cantidad=panel.CargarRomBalls(dialogo.FileName);
-            if(cantidad>0)GuardarPreferencia("RomBalls12",dialogo.FileName);
-            MessageBox.Show(cantidad>0?"Iconos originales cargados: "+cantidad:"El archivo no contiene los gráficos compatibles.","Cafecito Dex");
-        }
-    }
     static string Ciudad(string texto){
         return Regex.IsMatch(texto,@"\b(?:ciudad\s+porcelana|castelia\s+city)\b",RegexOptions.IgnoreCase)?"Ciudad Porcelana":null;
     }
@@ -365,8 +361,7 @@ internal sealed partial class Dex : Form {
     async System.Threading.Tasks.Task LeerUbicacion(Rectangle juego,int version,bool soloContexto){
         var hud=new Rectangle(juego.Left,juego.Top,Math.Min(440,juego.Width),Math.Min(76,juego.Height));
         bool tapado=gps.Checked&&Lectura.RotuloTapado(hud);
-        string texto=tapado?await LeerRotuloDeVentana(hud,juego):"";
-        if(texto.Length==0&&!tapado)texto=await LeerArea(hud,juego);
+        string texto=tapado?"":await LeerArea(hud,juego);
         if(version!=revision||IsDisposed||ObtenerAreaJuego()!=juego)return;
         string ciudad=gps.Checked?NombreZona(texto):null;
         string lectura=gps.Checked?NumeroRuta(texto):null;
@@ -436,15 +431,6 @@ internal sealed partial class Dex : Form {
                 }
             }
         }
-        if(gps.Checked&&!tapado&&lectura==null&&alternativa==null&&ciudad==null&&pistaRegion==null){
-            string detras=await LeerRotuloDeVentana(hud,juego);
-            pistaRegion=RegionDelHud(detras);
-            if(NombreZona(detras)!=null||NumeroRuta(detras)!=null||pistaRegion!=null){
-                texto=detras;
-                ciudad=NombreZona(texto);
-                lectura=NumeroRuta(texto);
-            }
-        }
         if(version!=revision||IsDisposed||ObtenerAreaJuego()!=juego)return;
         bool numeroCoincidente=lectura!=null&&lectura==alternativa;
         var ahora=DateTime.UtcNow;
@@ -475,7 +461,7 @@ internal sealed partial class Dex : Form {
         lecturaZona.Actualizar(region.Text,ciudad,numero,ColumnaHora(texto),Estacion(texto),ahora,!gps.Checked||coincide);
         if(soloContexto)return;
         if(pistaRegion!=null&&!lecturaZona.TieneZona){
-            panel.Datos("Buscando ubicación",pistaRegion,new string[0][],"Esperando el nombre de la zona.");
+            panel.DatosZona(null,"Encuentros",pistaRegion,new string[0][],"Actualizando ubicación.",ahora);
             panel.Anclar(juego,hud);
             return;
         }
@@ -497,21 +483,6 @@ internal sealed partial class Dex : Form {
             PintarZona(lecturaZona.Ciudad,lecturaZona.Numero,lecturaZona.Hora,lecturaZona.Estacion,pesca,lecturaZona.Pendiente(DateTime.UtcNow));
             panel.Anclar(juego,obstaculos);
         }
-    }
-    async System.Threading.Tasks.Task<string> LeerRotuloDeVentana(Rectangle hud,Rectangle juego){
-        if(DateTime.UtcNow<reintentarCapturaRotulo)return "";
-        var ventana=Lectura.VentanaJuego;
-        if(ventana==IntPtr.Zero)return "";
-        try{
-            using(var cliente=await capturaRotulo.LeerCliente(ventana,hud,juego)){
-                if(cliente!=null){
-                    string texto=await Lectura.Texto(cliente,3);
-                    if(NombreZona(texto)!=null||NumeroRuta(texto)!=null||RegionDelHud(texto)!=null)return texto;
-                }
-            }
-        }catch(System.Runtime.InteropServices.ExternalException){}
-        reintentarCapturaRotulo=DateTime.UtcNow.AddMilliseconds(350);
-        return "";
     }
     async System.Threading.Tasks.Task<string> LeerArea(Rectangle area,Rectangle juego,int escala=2,bool chat=false){
         if(!juego.Contains(area)||panel.Visible&&panel.Bounds.IntersectsWith(area))return "";
@@ -561,10 +532,8 @@ internal sealed partial class Dex : Form {
                 Application.Run(form);
                 return cerrado?0:77;
             }
-            if(args.Length==2&&args[0]=="--rom-test"){
-                using(var iconos=new IconosBalls()){
-                    return iconos.CargarRom(args[1])==23&&iconos.Buscar("Ultra Ball")!=null&&iconos.Buscar("Veloz Ball")!=null?0:27;
-                }
+            if(args.Contains("--sprites-local-test")){
+                using(var iconos=new IconosBalls())return iconos.BuscarRomLocal("")==23&&iconos.ProbarSpritesOriginales()==23?0:79;
             }
             if(args.Contains("--test")){
                 double nidoDespierto=Chance(2.7,45,3.6,1);
@@ -723,6 +692,9 @@ internal sealed partial class Dex : Form {
                 var pesca=Filtrar(form.registros.Where(f=>f[0]=="Kanto"&&f[1]=="Ciudad Carmín").ToArray(),"Caña vieja",6,"Invierno");
                 if(pesca.Length!=2||!pesca.Any(f=>f[0]=="Magikarp"&&f[1]=="85%")||DetectarCana("Pescando con la Caña vieja")!="Caña vieja")return 14;
                 if(!Lectura.EsCliente(@"C:\Games\PokeMMO.exe","PokeMMO","GLFW30")||
+                    Lectura.EsCliente(@"C:\Apps\javaw.exe","Otro MMO","GLFW30")||
+                    Lectura.EsCliente(@"C:\Apps\javaw.exe","PokeMMO Guia","SunAwtFrame")||
+                    Lectura.EsCliente(@"C:\Tools\PokeMMO-debug.exe","Otra ventana","WinForm")||
                     Lectura.EsCliente(@"C:\Chrome\chrome.exe","PokeMMO guía","Chrome_WidgetWin_1")||
                     !Lectura.EsCliente(@"C:\Games\PokeMMO\jre\bin\javaw.exe","PokeMMO","LWJGL")||
                     Ciudad("Ciudad Porcelana CIUDAD · CH 5")!="Ciudad Porcelana")return 11;
@@ -737,6 +709,8 @@ internal sealed partial class Dex : Form {
                 int cantidad=form.registros.Where(r=>r[0]=="Sinnoh"&&r[1]=="213").Select(r=>r[2]).Distinct().Count();
                 if(cantidad!=19)return 7;
                 using(var panelPrueba=new PanelJuego()){
+                    if(!panelPrueba.ProbarEncuentrosEstables())return 77;
+                    if(!panelPrueba.ProbarCombateSinDestello())return 78;
                     var juego=new Rectangle(0,0,1000,720);
                     panelPrueba.Datos("Ruta 213","Sinnoh",new[]{new[]{"Tentacool","Surf"}},"");
                     for(int i=0;i<PanelJuego.Temas.Length;i++)panelPrueba.Tema(i);

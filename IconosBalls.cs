@@ -18,7 +18,13 @@ internal sealed class IconosBalls : IDisposable {
     readonly Dictionary<string,Bitmap> sprites=new Dictionary<string,Bitmap>();
     bool cerrado;
     readonly HashSet<WebClient> descargasActivas=new HashSet<WebClient>();
+    int revisionDescargas;
+    internal void CancelarDescargas(){
+        revisionDescargas++;
+        foreach(var cliente in new List<WebClient>(descargasActivas))cliente.CancelAsync();
+    }
     internal async Task CargarObjetos(bool web){
+        int revision=revisionDescargas;
         string programas=Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
         string carpeta=Path.Combine(programas,"PokeMMO","data","mods");
         string mod=Path.Combine(carpeta,"WhiteOutline 1.6.0.mod");
@@ -41,13 +47,13 @@ internal sealed class IconosBalls : IDisposable {
             if(sprites.ContainsKey(objeto.Key))continue;
             try{
                 using(var cliente=new WebClient()){
-                    if(cerrado)return;
+                    if(cerrado||revision!=revisionDescargas)return;
                     descargasActivas.Add(cliente);
                     try{
                     var descarga=cliente.DownloadDataTaskAsync(new Uri("https://mmobreeder.com/icons/items/gtl-"+objeto.Value+".png"));
                     if(await Task.WhenAny(descarga,Task.Delay(5000))!=descarga){cliente.CancelAsync();continue;}
                     var bytes=await descarga;
-                    if(cerrado)return;
+                    if(cerrado||revision!=revisionDescargas)return;
                     if(bytes.Length<=65536)
                         using(var flujo=new MemoryStream(bytes))GuardarImagen(objeto.Key,flujo);
                     }finally{descargasActivas.Remove(cliente);}
@@ -77,18 +83,32 @@ internal sealed class IconosBalls : IDisposable {
         foreach(var sobrante in originales.Values)sobrante.Dispose();
         return cantidad;
     }
-    internal void BuscarRomLocal(){
+    internal int BuscarRomLocal(string preferida){
+        if(!string.IsNullOrWhiteSpace(preferida)&&Path.GetExtension(preferida).Equals(".nds",StringComparison.OrdinalIgnoreCase)&&File.Exists(preferida)){
+            int recuperados=CargarRom(preferida);
+            if(recuperados==Ids.Count)return recuperados;
+        }
         string programas=Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
         string usuario=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         foreach(string carpeta in new[]{Path.Combine(programas,"PokeMMO","roms"),Path.Combine(usuario,"Downloads","ROMS POKEMMO")}){
             if(!Directory.Exists(carpeta))continue;
             try{
                 foreach(var archivo in Directory.EnumerateFiles(carpeta,"*.nds"))
-                    if(CargarRom(archivo)>0)return;
+                    {
+                    int recuperados=CargarRom(archivo);
+                    if(recuperados==Ids.Count)return recuperados;
+                }
             }catch(IOException){}catch(UnauthorizedAccessException){}
         }
+        return ProbarSpritesOriginales();
     }
 
+    internal int ProbarSpritesOriginales(){
+        return Ids.Values.Count==23?System.Linq.Enumerable.Count(Ids.Keys,nombre=>{
+            var imagen=Buscar(nombre) as Bitmap;
+            return imagen!=null&&imagen.Width==32&&imagen.Height==32;
+        }):0;
+    }
     internal int Cargar(string raiz){
         var encontrados=new Dictionary<string,Bitmap>();
         foreach(var entrada in System.Linq.Enumerable.Concat(Ids,Objetos)){

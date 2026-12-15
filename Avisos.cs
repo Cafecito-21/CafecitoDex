@@ -11,23 +11,19 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Web.Script.Serialization;
 
-internal enum ClaseAviso { Swarm, Alfa, Fenomeno }
+internal enum ClaseAviso { Swarm, Alfa }
 
 internal sealed class AvisoAparicion {
     internal readonly string Especie, Lugar, Region, Evento;
     internal readonly ClaseAviso Clase;
     internal bool Alfa { get {return Clase==ClaseAviso.Alfa;} }
-    internal bool Fenomeno { get {return Clase==ClaseAviso.Fenomeno;} }
     internal readonly string[] Ataques;
-    internal string Tipo { get { return (Fenomeno?"Fenómeno":Alfa?"Alfa":"Swarm")+(Evento.Length>0?" · "+Evento:""); } }
-    internal string Clave { get { return string.Join("|",Fenomeno?"fenomeno":Alfa?"alfa":"enjambre",Region,Lugar,Especie); } }
+    internal string Tipo { get { return (Alfa?"Alfa":"Swarm")+(Evento.Length>0?" · "+Evento:""); } }
+    internal string Clave { get { return string.Join("|",Alfa?"alfa":"enjambre",Region,Lugar,Especie); } }
     internal AvisoAparicion(string especie,string lugar,string region,string evento,bool alfa)
         :this(especie,lugar,region,evento,alfa,new string[0]){}
     internal AvisoAparicion(string especie,string lugar,string region,string evento,bool alfa,string[] ataques){
         Especie=especie;Lugar=lugar;Region=region;Evento=evento;Clase=alfa?ClaseAviso.Alfa:ClaseAviso.Swarm;Ataques=ataques;
-    }
-    internal AvisoAparicion(string lugar,string canal){
-        Especie="";Lugar=lugar;Region="Teselia";Evento=canal;Clase=ClaseAviso.Fenomeno;Ataques=new string[0];
     }
 }
 
@@ -35,10 +31,11 @@ internal sealed class AparicionActiva {
     internal readonly AvisoAparicion Aviso;
     internal readonly DateTime Fin, Recibido, Inicio;
     internal readonly bool HoraPublicada;
+    internal readonly int PrioridadFin;
     internal AparicionActiva(AvisoAparicion aviso,DateTime fin,DateTime recibido,DateTime? inicio=null)
         :this(aviso,fin,recibido,inicio,null){}
-    internal AparicionActiva(AvisoAparicion aviso,DateTime fin,DateTime recibido,DateTime? inicio,DateTime? visto){
-        Aviso=aviso;Fin=fin;Recibido=recibido;
+    internal AparicionActiva(AvisoAparicion aviso,DateTime fin,DateTime recibido,DateTime? inicio,DateTime? visto,int prioridadFin=0){
+        Aviso=aviso;Fin=fin;Recibido=recibido;PrioridadFin=prioridadFin;
         HoraPublicada=inicio.HasValue;Inicio=inicio??visto??recibido;
     }
 }
@@ -52,10 +49,18 @@ internal sealed partial class Dex {
     bool consultandoAvisos,reportesInicializados;
     readonly object estadoRed=new object();
     HttpWebRequest solicitudActiva;
-    bool redCerrada;
+    bool redCerrada,redPermitida;
+    void PermitirConsultaWeb(bool permitir){
+        HttpWebRequest activa=null;
+        lock(estadoRed){
+            redPermitida=permitir;
+            if(!permitir){activa=solicitudActiva;solicitudActiva=null;}
+        }
+        if(activa!=null)activa.Abort();
+    }
     void RegistrarSolicitud(HttpWebRequest solicitud){
         lock(estadoRed){
-            if(redCerrada)throw new WebException("Dex cerrado.");
+            if(redCerrada||!redPermitida)throw new WebException("Consulta desactivada.");
             solicitudActiva=solicitud;
         }
     }
@@ -66,11 +71,9 @@ internal sealed partial class Dex {
     }
     readonly CheckBox consultaWeb=new CheckBox{Text="Consultar avisos e iconos públicos por Internet",AutoSize=true};
     readonly CheckBox campanita=new CheckBox{Text="Campanita para nuevos avisos",AutoSize=true};
-    readonly CheckBox fenomenosVisibles=new CheckBox{Text="Leer reportes visibles de fenómenos",AutoSize=true};
-    readonly HashSet<string> fenomenosSesion=new HashSet<string>();
-    bool fenomenosInicializados;
-    readonly System.Media.SoundPlayer sonidoAviso=PrepararCampanita();
-    static System.Media.SoundPlayer PrepararCampanita(){
+    int volumenCampanita=50,volumenCargado=50;
+    System.Media.SoundPlayer sonidoAviso=PrepararCampanita(50);
+    static System.Media.SoundPlayer PrepararCampanita(int volumen){
         const int hz=16000,muestras=6400;
         var memoria=new MemoryStream();
         var w=new BinaryWriter(memoria);
@@ -81,14 +84,28 @@ internal sealed partial class Dex {
         for(int i=0;i<muestras;i++){
             double t=i/(double)hz, local=t<.19?t:t-.19;
             double muestra=local>.15?0:Math.Sin(2*Math.PI*(t<.19?880:1174.7)*local)*Math.Min(1,local/.007)*Math.Exp(-local*30);
-            w.Write((short)(muestra*4510));
+            w.Write((short)Math.Round(muestra*4510*(Math.Max(0,Math.Min(100,volumen))/50.0)));
         }
         memoria.Position=0;
         return new System.Media.SoundPlayer(memoria);
     }
-    void SonarAviso(){
-        if(cerrandoDex||!campanita.Checked||!panel.Visible)return;
+    static bool AvisoReciente(AparicionActiva reporte,DateTime ahora,bool inicializado){
+        return reporte.Inicio<=ahora&&reporte.Fin>ahora&&ahora-reporte.Inicio<=TimeSpan.FromSeconds(inicializado?180:75);
+    }
+    void SonarAviso(){if(campanita.Checked)ProbarCampanita();}
+    void ProbarCampanita(){
+        if(cerrandoDex||volumenCampanita==0)return;
+        if(volumenCargado!=volumenCampanita){
+            CerrarCampanita();
+            sonidoAviso=PrepararCampanita(volumenCampanita);
+            volumenCargado=volumenCampanita;
+        }
         try{sonidoAviso.Play();}catch(InvalidOperationException){}catch(System.TimeoutException){}
+    }
+    void CerrarCampanita(){
+        var archivo=sonidoAviso.Stream;
+        sonidoAviso.Stop();sonidoAviso.Dispose();
+        if(archivo!=null)archivo.Dispose();
     }
     readonly Dictionary<string,DateTime> vistosEnPantalla=new Dictionary<string,DateTime>();
     DateTime proximaLecturaAvisos;
@@ -113,17 +130,28 @@ internal sealed partial class Dex {
         Fila(opciones,avisosVisibles);
         campanita.Checked=Convert.ToString(LeerPreferencia("Campanita35",1))=="1";
         campanita.CheckedChanged+=(s,e)=>GuardarPreferencia("Campanita35",campanita.Checked?1:0);
-        Fila(opciones,campanita);
-        fenomenosVisibles.Checked=Convert.ToString(LeerPreferencia("FenomenosVisibles36",1))=="1";
-        fenomenosVisibles.CheckedChanged+=(s,e)=>{
-            GuardarPreferencia("FenomenosVisibles36",fenomenosVisibles.Checked?1:0);
-                fenomenosInicializados=false;
+        Fila(opciones,campanita,Boton("Probar campanita",ProbarCampanita));
+        int guardado;
+        if(int.TryParse(Convert.ToString(LeerPreferencia("VolumenCampanita",50)),out guardado))
+            volumenCampanita=Math.Max(0,Math.Min(100,guardado));
+        var regulador=new TrackBar{Minimum=0,Maximum=100,Value=volumenCampanita,TickFrequency=10,
+            SmallChange=1,LargeChange=10,Width=172,Height=26,AutoSize=false,AccessibleName="Volumen de la campanita"};
+        var porcentaje=Nota(volumenCampanita+" %");
+        regulador.ValueChanged+=(s,e)=>{
+            volumenCampanita=regulador.Value;porcentaje.Text=volumenCampanita+" %";
+            if(volumenCampanita==0)sonidoAviso.Stop();
+            GuardarPreferencia("VolumenCampanita",volumenCampanita);
         };
-        Fila(opciones,fenomenosVisibles);
+        Fila(opciones,Nota("Volumen de la campanita"),regulador,porcentaje);
         consultaWeb.Checked=Convert.ToString(LeerPreferencia("AvisosInternet35",1))=="1";
+        PermitirConsultaWeb(consultaWeb.Checked);
         consultaWeb.CheckedChanged+=(s,e)=>{
+            PermitirConsultaWeb(consultaWeb.Checked);
             GuardarPreferencia("AvisosInternet35",consultaWeb.Checked?1:0);
-            if(consultaWeb.Checked)panel.CargarIconosEncuentros(true);
+            if(consultaWeb.Checked){
+                proximaConsultaAvisos=DateTime.MinValue;
+                panel.CargarIconosEncuentros(true);
+            }else panel.CancelarIconosWeb();
         };
         Fila(opciones,consultaWeb);
         if(Environment.GetCommandLineArgs().Any(arg=>arg.StartsWith("--",StringComparison.Ordinal)))return;
@@ -139,8 +167,8 @@ internal sealed partial class Dex {
                 ahora=DateTime.UtcNow;
                 bool nuevo=false;
                 foreach(var reporte in reportes){
-                    bool reciente=reportesInicializados&&reporte.Fin>ahora&&ahora-reporte.Inicio<TimeSpan.FromMinutes(3);
-                    if(RegistrarAviso(reporte.Aviso,reciente?ahora:ahora.AddSeconds(-13),reporte.Fin,reporte.HoraPublicada?(DateTime?)reporte.Inicio:null)&&reciente)nuevo=true;
+                    bool reciente=AvisoReciente(reporte,ahora,reportesInicializados);
+                    if(RegistrarAviso(reporte.Aviso,reciente?ahora:ahora.AddSeconds(-13),reporte.Fin,reporte.HoraPublicada?(DateTime?)reporte.Inicio:null,reporte.PrioridadFin)&&reciente)nuevo=true;
                 }
                 reportesInicializados=true;
                 if(nuevo)SonarAviso();
@@ -149,12 +177,13 @@ internal sealed partial class Dex {
             finally{consultandoAvisos=false;}
         };
         Shown+=(s,e)=>relojAvisos.Start();
-        FormClosed+=(s,e)=>{relojAvisos.Dispose();sonidoAviso.Dispose();};
+        FormClosed+=(s,e)=>{relojAvisos.Dispose();CerrarCampanita();};
     }
     AparicionActiva[] DescargarReportes(){
         try{
             var principal=(HttpWebRequest)WebRequest.Create("https://mmobreeder.com/");
             principal.Timeout=6500;
+            principal.CachePolicy=new RequestCachePolicy(RequestCacheLevel.BypassCache);
             principal.ReadWriteTimeout=6500;
             principal.AutomaticDecompression=DecompressionMethods.GZip|DecompressionMethods.Deflate;
             RegistrarSolicitud(principal);
@@ -218,8 +247,9 @@ internal sealed partial class Dex {
         if(!DateTime.TryParse(campo("seenAt"),CultureInfo.InvariantCulture,
             DateTimeStyles.AdjustToUniversal,out inicio)||inicio>ahora.AddMinutes(2)||inicio<ahora.AddDays(-7))return null;
         DateTime fin;
-        if(!DateTime.TryParse(campo("despawnAt"),CultureInfo.InvariantCulture,DateTimeStyles.AdjustToUniversal,out fin)||fin<=inicio||fin>inicio.AddHours(2))
-            fin=inicio.AddMinutes(alfa?75:15);
+        bool finPublicado=DateTime.TryParse(campo("despawnAt"),CultureInfo.InvariantCulture,DateTimeStyles.AdjustToUniversal,out fin)
+            &&fin>inicio&&fin<=inicio.AddHours(2);
+        if(!finPublicado)fin=inicio.AddMinutes(alfa?75:15);
         string numero=NumeroRuta(lugar);
         lugar=numero!=null?"Ruta "+numero:NombreZona(lugar)??lugar;
         if(lugar.Length==0)lugar="Ubicación sin confirmar";
@@ -229,7 +259,7 @@ internal sealed partial class Dex {
             ?publicados.Cast<object>().OfType<string>().Select(m=>m.Trim()).Where(m=>m.Length>0&&m.Length<=48).ToArray()
             :new string[0];
         if(publicados!=null&&ataques.Length!=publicados.Count)ataques=new string[0];
-        return new AparicionActiva(new AvisoAparicion(especie,lugar,region,"",alfa,ataques),fin,ahora,inicio);
+        return new AparicionActiva(new AvisoAparicion(especie,lugar,region,"",alfa,ataques),fin,ahora,inicio,null,finPublicado?2:1);
     }
     AparicionActiva[] DescargarReportesPika(){
         var solicitud=(HttpWebRequest)WebRequest.Create(ReportesSwarms);
@@ -286,7 +316,7 @@ internal sealed partial class Dex {
             string evento=tipo.Contains("halloween")?"Halloween":tipo.Contains("christmas")||tipo.Contains("holiday")?"Navidad":"";
             var fin=publicada.AddMinutes((alfa?75:15)-minutos);
             if(fin<=ahora.AddDays(-7))continue;
-            yield return new AparicionActiva(new AvisoAparicion(especie,lugar,region,evento,alfa),fin,ahora,publicada.AddMinutes(-minutos));
+            yield return new AparicionActiva(new AvisoAparicion(especie,lugar,region,evento,alfa),fin,ahora,publicada.AddMinutes(-minutos),null,1);
         }
     }
     IEnumerable<AvisoAparicion> InterpretarAvisos(string texto){
@@ -404,15 +434,13 @@ internal sealed partial class Dex {
             rivalActivo!=null||combateMultiple||pvpConfirmado||ahora<proximaLecturaAvisos||ahora<reintentarLectura)return;
         proximaLecturaAvisos=ahora.AddMilliseconds(550);
         Rectangle area;
-        bool leerChatFenomenos=false;
         {
             // El código de color y el icono al inicio pueden confundir al OCR.
             // Se alterna el recorte del rótulo del mapa con franjas para otros tamaños o anuncios.
-            switch(bandaAvisos++%(fenomenosVisibles.Checked?7:6)){
+            switch(bandaAvisos++%6){
                 case 1: area=AreaRelativa(juego,.10,.04,.80,.19);break;
                 case 3: area=FranjaMapaCompacto(juego);break;
                 case 5: area=AreaRelativa(juego,.14,.49,.72,.21);break;
-                case 6: area=AreaChat(juego);leerChatFenomenos=true;break;
                 default: area=FranjaMapa(juego);break;
             }
         }
@@ -425,7 +453,7 @@ internal sealed partial class Dex {
                 if(!solape.IsEmpty)
                     using(var dibujo=Graphics.FromImage(imagen))
                         dibujo.FillRectangle(Brushes.Black,solape.X-area.X,solape.Y-area.Y,solape.Width,solape.Height);
-                texto=await Lectura.Texto(imagen,2,leerChatFenomenos);
+                texto=await Lectura.Texto(imagen,2,false);
             }
             if(area==FranjaMapa(juego)){
                 var bandaAlfa=AreaRelativa(juego,.275,.811,.49,.039);
@@ -438,47 +466,20 @@ internal sealed partial class Dex {
         if(!SigueEnJuego(juego,version)||!avisosVisibles.Checked)return;
         foreach(var anterior in vistosEnPantalla.Where(x=>x.Value.AddSeconds(25)<=ahora).Select(x=>x.Key).ToArray())
             vistosEnPantalla.Remove(anterior);
-        foreach(var aviso in leerChatFenomenos?Enumerable.Empty<AvisoAparicion>():InterpretarFilasMapa(texto).Concat(InterpretarAvisos(texto))){
+        foreach(var aviso in InterpretarFilasMapa(texto).Concat(InterpretarAvisos(texto))){
             bool repetido=vistosEnPantalla.ContainsKey(aviso.Clave);
             vistosEnPantalla[aviso.Clave]=ahora;
             if(!repetido&&RegistrarAviso(aviso,ahora,ahora.AddMinutes(aviso.Alfa?75:15)))SonarAviso();
         }
-        if(fenomenosVisibles.Checked&&leerChatFenomenos){
-            foreach(var reporte in InterpretarFenomenosVisibles(texto))
-                if(RegistrarFenomenoVisible(reporte,ahora,fenomenosInicializados)&&fenomenosInicializados)SonarAviso();
-            fenomenosInicializados=true;
-        }
         ActualizarApariciones(DateTime.UtcNow);
-    }
-    bool RegistrarFenomenoVisible(AvisoAparicion reporte,DateTime ahora,bool nuevo){
-        if(!fenomenosSesion.Add(reporte.Clave))return false;
-        var entrada=new AparicionActiva(reporte,DateTime.MinValue,nuevo?ahora:ahora.AddSeconds(-13),null,ahora);
-        aparicionesActivas[ClaveReporte(entrada)]=entrada;
-        return true;
-    }
-    static readonly Regex ReporteFenomenoVisible=new Regex(
-        @"^(?:(?:\[[^\]\r\n]{1,16}\]\s*)?[\p{L}\d_. -]{1,24}:\s*)?(?:fenomeno|pheno(?:menon)?)\s+(?:(?:visto|reportado|spotted)\s+)?(?:(?:en|at|in)\s+)(?<sitio>[^!?¿\r\n]{2,54}?)(?:\s+(?:ch|canal|channel)\s*[:#]?\s*(?<canal>[1-9]|1[0-9]|20))?[.!]?$");
-    internal static IEnumerable<AvisoAparicion> InterpretarFenomenosVisibles(string texto){
-        foreach(string linea in texto.Split('\n')){
-            string limpia=Normalizar(linea.Trim().TrimStart('¡'));
-            if(limpia.Length>112)continue;
-            var match=ReporteFenomenoVisible.Match(limpia);
-            if(!match.Success)continue;
-            string sitio=match.Groups["sitio"].Value.Trim();
-            var ruta=Regex.Match(sitio,@"^(?:(?:teselia|unova)\s+)?(?:ruta|route)\s+(1[0-8]|[1-9])(?:\s+(?:teselia|unova))?$");
-            string lugar=ruta.Success?"Ruta "+ruta.Groups[1].Value:
-                Ubicaciones.Where(u=>u[0]=="Teselia"&&u[2]==NormalizarZona(sitio)).Select(u=>u[1]).FirstOrDefault();
-            if(lugar!=null)yield return new AvisoAparicion(lugar,match.Groups["canal"].Value);
-        }
     }
     void ActualizarApariciones(DateTime ahora){
         foreach(var clave in aparicionesActivas.Where(x=>x.Value.Inicio.AddDays(7)<=ahora).Select(x=>x.Key).ToArray())
             aparicionesActivas.Remove(clave);
         var orden=aparicionesActivas.Values.OrderByDescending(x=>x.Inicio).ToArray();
-        panel.MostrarApariciones(orden.Where(x=>!x.Aviso.Fenomeno).Take(80)
-            .Concat(orden.Where(x=>x.Aviso.Fenomeno).Take(24)).OrderByDescending(x=>x.Inicio).ToArray(),ahora);
+        panel.MostrarApariciones(orden.Take(80).ToArray(),ahora);
     }
-    bool RegistrarAviso(AvisoAparicion aviso,DateTime ahora,DateTime fin,DateTime? inicio=null){
+    bool RegistrarAviso(AvisoAparicion aviso,DateTime ahora,DateTime fin,DateTime? inicio=null,int prioridadFin=0){
         if(fin<=ahora.AddDays(-7))return false;
         var anterior=aparicionesActivas.Values.FirstOrDefault(x=>(inicio.HasValue
             ? Math.Abs((x.Inicio-inicio.Value).TotalMinutes)<5
@@ -488,7 +489,9 @@ internal sealed partial class Dex {
             &&(x.Aviso.Region.Length==0||aviso.Region.Length==0||x.Aviso.Region==aviso.Region)
             &&(x.Aviso.Especie.Length==0||aviso.Especie.Length==0||x.Aviso.Especie==aviso.Especie));
         if(anterior!=null){
-            if((inicio.HasValue&&!anterior.HoraPublicada)||(aviso.Especie.Length>anterior.Aviso.Especie.Length
+            bool actualizarFin=inicio.HasValue&&(prioridadFin>anterior.PrioridadFin||!anterior.HoraPublicada
+                ||(prioridadFin==2&&anterior.PrioridadFin==2&&inicio.Value==anterior.Inicio&&fin!=anterior.Fin));
+            if(actualizarFin||(aviso.Especie.Length>anterior.Aviso.Especie.Length
                 ||aviso.Region.Length>anterior.Aviso.Region.Length||aviso.Evento.Length>anterior.Aviso.Evento.Length
                 ||aviso.Ataques.Length>anterior.Aviso.Ataques.Length)){
                 var completo=new AvisoAparicion(anterior.Aviso.Especie.Length==0?aviso.Especie:anterior.Aviso.Especie,
@@ -496,22 +499,32 @@ internal sealed partial class Dex {
                     anterior.Aviso.Evento.Length==0?aviso.Evento:anterior.Aviso.Evento,aviso.Alfa,
                     aviso.Ataques.Length>anterior.Aviso.Ataques.Length?aviso.Ataques:anterior.Aviso.Ataques);
                 aparicionesActivas.Remove(ClaveReporte(anterior));
-                var actualizado=new AparicionActiva(completo,inicio.HasValue?fin:anterior.Fin,anterior.Recibido,inicio??(anterior.HoraPublicada?(DateTime?)anterior.Inicio:null));
+                var actualizado=new AparicionActiva(completo,actualizarFin?fin:anterior.Fin,anterior.Recibido,
+                    actualizarFin?inicio:(anterior.HoraPublicada?(DateTime?)anterior.Inicio:null),anterior.Inicio,
+                    actualizarFin?prioridadFin:anterior.PrioridadFin);
                 aparicionesActivas[ClaveReporte(actualizado)]=actualizado;
             }
             return false;
         }
-        var entrante=new AparicionActiva(aviso,fin,ahora,inicio);
+        var entrante=new AparicionActiva(aviso,fin,ahora,inicio,null,prioridadFin);
         aparicionesActivas[ClaveReporte(entrante)]=entrante;
         return true;
     }
     static string ClaveReporte(AparicionActiva reporte){
         return reporte.Aviso.Clave+"|"+reporte.Inicio.Ticks.ToString(CultureInfo.InvariantCulture);
     }
+    static int PicoCampanita(int nivel){
+        using(var reproductor=PrepararCampanita(nivel))
+        using(var contenido=reproductor.Stream)
+        using(var lector=new BinaryReader(contenido)){
+            contenido.Position=44;
+            int pico=0;
+            while(contenido.Position<contenido.Length)pico=Math.Max(pico,Math.Abs((int)lector.ReadInt16()));
+            return pico;
+        }
+    }
     int ProbarAvisos(string capturaMapa=null){
         reloj.Stop();
-        var fen=InterpretarFenomenosVisibles("[Global] Cafecito: Fenómeno visto en Puente de Fayenza CH 3!\nPheno at Unova Route 5 channel 1\n¿Fenómeno en Ruta 5?\nFenómeno en Ruta 218\nFenómeno en Ruta 5 terminó").ToArray();
-        if(fen.Length!=2||fen[0].Lugar!="Puente de Fayenza"||fen[0].Evento!="3"||fen[1].Lugar!="Ruta 5"||fen[1].Evento!="1")return 47;
         const string muestra="¡Una manada de Snorlax ha sido vista cerca de Cueva Celeste!\n"
             +"¡Una manada Alfa ha sido descubierta cerca de Ruta 218!\n"
             +"A Holiday Swarm of Delibird has been spotted near\nJohto Route 45!\n"
@@ -572,11 +585,33 @@ internal sealed partial class Dex {
         if(reportes.Length!=4||reportes[0].Aviso.Region!="Teselia"||reportes[0].Aviso.Lugar!="Ruta 14"
             ||reportes[0].Fin!=ahora.AddMinutes(12)||reportes[1].Fin!=ahora.AddMinutes(14)
             ||reportes[2].Aviso.Evento!="Halloween"||InterpretarReportes(html,ahora.AddDays(-8),ahora).Any())return 45;
+        var inicioMonferno=new DateTime(2026,12,15,6,12,2,DateTimeKind.Utc);
+        var finMonferno=inicioMonferno.AddMinutes(15);
+        var captura=inicioMonferno.AddMinutes(22);
+        var monferno=LeerReporteResumen(new Dictionary<string,object>{
+            {"name","Monferno"},{"region","Sinnoh"},{"location","Route 211"},
+            {"seenAt",inicioMonferno.ToString("o")},{"despawnAt",finMonferno.ToString("o")}
+        },false,captura);
+        if(monferno==null||monferno.Fin!=finMonferno||monferno.PrioridadFin!=2)return 52;
+        if(!AvisoReciente(monferno,inicioMonferno.AddSeconds(30),false)||
+            AvisoReciente(monferno,inicioMonferno.AddMinutes(2),false)||
+            !AvisoReciente(monferno,inicioMonferno.AddMinutes(2),true)||
+            AvisoReciente(monferno,finMonferno,true)||AvisoReciente(monferno,inicioMonferno.AddSeconds(-1),true))return 56;
+        sonidoAviso.Load();
+        if(sonidoAviso.Stream==null||sonidoAviso.Stream.Length<=44||
+            PicoCampanita(0)!=0||PicoCampanita(25)<=0||PicoCampanita(100)<3*PicoCampanita(25))return 57;
+        aparicionesActivas.Clear();
+        RegistrarAviso(monferno.Aviso,finMonferno.AddMinutes(-1),finMonferno,monferno.Inicio,2);
+        var otro=new AvisoAparicion("Plusle","Ruta 5","Teselia","",false);
+        RegistrarAviso(otro,finMonferno.AddMinutes(-1),finMonferno.AddMinutes(9),inicioMonferno.AddMinutes(9),2);
+        RegistrarAviso(monferno.Aviso,finMonferno,finMonferno.AddMinutes(1),monferno.Inicio.AddMinutes(1),1);
+        if(aparicionesActivas.Values.Single(a=>a.Aviso.Especie=="Monferno").Fin!=finMonferno)return 53;
+        if(!panel.ProbarCaducidad(aparicionesActivas.Values.ToArray(),finMonferno))return 54;
+        RegistrarAviso(monferno.Aviso,finMonferno,finMonferno.AddMinutes(2),monferno.Inicio,2);
+        if(aparicionesActivas.Values.Single(a=>a.Aviso.Especie=="Monferno").Fin!=finMonferno.AddMinutes(2))return 55;
+        aparicionesActivas.Clear();
         panel.MomentoPvP();
         panel.MostrarApariciones(reportes,ahora);
-        if(!RegistrarFenomenoVisible(fen[0],ahora,false)||RegistrarFenomenoVisible(fen[0],ahora.AddMinutes(1),true)
-            ||!RegistrarFenomenoVisible(fen[1],ahora,true))return 46;
-        panel.MostrarApariciones(reportes.Concat(aparicionesActivas.Values.Where(x=>x.Aviso.Fenomeno)).ToArray(),ahora);
         if(!panel.ProbarApariciones())return 46;
         panel.MostrarApariciones(new AparicionActiva[0],ahora.AddMinutes(80));
         if(!panel.ProbarSinApariciones())return 47;

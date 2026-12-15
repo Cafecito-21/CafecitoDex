@@ -94,23 +94,21 @@ internal static class Lectura {
         try{var s=new System.Text.StringBuilder(1024);int n=s.Capacity;return QueryFullProcessImageName(handle,0,s,ref n)?s.ToString():"";}finally{CloseHandle(handle);}
     }
     internal static bool EsCliente(string path,string titulo,string clase){
-        string nombre=Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
+        string nombre=(Path.GetFileNameWithoutExtension(path)??"").ToLowerInvariant();
         bool render=clase.StartsWith("GLFW",StringComparison.OrdinalIgnoreCase)||clase.StartsWith("LWJGL",StringComparison.OrdinalIgnoreCase);
-        bool java=nombre=="java"||nombre=="javaw";
-        return nombre=="pokemmo"||nombre=="pokemmo-debug"||
-            (java&&(path.IndexOf(@"\PokeMMO\",StringComparison.OrdinalIgnoreCase)>=0||titulo.StartsWith("PokeMMO",StringComparison.OrdinalIgnoreCase)))||
-            (render&&titulo.StartsWith("PokeMMO",StringComparison.OrdinalIgnoreCase));
+        bool marca=string.Equals(titulo,"PokeMMO",StringComparison.OrdinalIgnoreCase)||
+            titulo.StartsWith("PokeMMO ",StringComparison.OrdinalIgnoreCase);
+        return marca&&(render||nombre=="pokemmo"||nombre=="pokemmo-debug");
     }
-    static bool Identidad(IntPtr h,uint pid,bool manual){
+    static bool Identidad(IntPtr h,uint pid){
         var t=new System.Text.StringBuilder(256);GetWindowText(h,t,t.Capacity);
         var c=new System.Text.StringBuilder(128);GetClassName(h,c,c.Capacity);
         string path=Imagen(pid);
-        if(EsCliente(path,t.ToString(),c.ToString()))return true;
-        return manual&&(c.ToString().StartsWith("GLFW")||c.ToString().StartsWith("LWJGL"))&&t.ToString().IndexOf("MMO",StringComparison.OrdinalIgnoreCase)>=0;
+        return EsCliente(path,t.ToString(),c.ToString());
     }
     internal static bool Vincular(){
         IntPtr h=GetForegroundWindow();uint pid;GetWindowThreadProcessId(h,out pid);
-        if(!Identidad(h,pid,true))return false;RegistrarCliente(h,pid);return true;
+        if(!Identidad(h,pid))return false;RegistrarCliente(h,pid);return true;
     }
     internal static Rectangle AreaJuego(){
         ClienteEnTransicion=false;
@@ -121,7 +119,7 @@ internal static class Lectura {
         }
         uint pid;GetWindowThreadProcessId(h,out pid);
         if(pid==0)return Rectangle.Empty;
-        if(h!=vinculo||pid!=propietario){if(!Identidad(h,pid,false))return Rectangle.Empty;RegistrarCliente(h,pid);}
+        if(h!=vinculo||pid!=propietario){if(!Identidad(h,pid))return Rectangle.Empty;RegistrarCliente(h,pid);}
         if(IsIconic(h))return Rectangle.Empty;
         Rect r;var p=Point.Empty;
         if(!GetClientRect(h,out r)||!ClientToScreen(h,ref p)||r.Right<64||r.Bottom<64){

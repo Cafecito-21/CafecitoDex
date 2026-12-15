@@ -10,7 +10,7 @@ internal sealed partial class Dex {
     string rivalActivo;
     DateTime proximaLecturaChat;
     DateTime proximoAviso;
-    DateTime vigenciaCombate,proximaConsultaHud;
+    DateTime vigenciaCombate;
     int nivelRival;
     bool salvajeConfirmado,pvpConfirmado,combateEntrenador;
     DateTime posibleBarraSinNombreDesde;
@@ -142,7 +142,7 @@ internal sealed partial class Dex {
     void LimpiarCombate(){
         ReiniciarSafari();
         espectadorConfirmado=false;rivalActivo=null;nivelRival=0;turnoDetectado=0;
-        proximaLecturaChat=DateTime.MinValue;vigenciaCombate=proximaConsultaHud=DateTime.MinValue;
+        proximaLecturaChat=DateTime.MinValue;vigenciaCombate=DateTime.MinValue;
         salvajeConfirmado=pvpConfirmado=combateEntrenador=false;chatVerificado="";
         posibleBarraSinNombreDesde=DateTime.MinValue;
         marcoIndividualAnterior=Rectangle.Empty;vistaIndividual=DateTime.MinValue;
@@ -172,8 +172,8 @@ internal sealed partial class Dex {
         int margen=Math.Min(area.Left-juego.Left,area.Height);
         var amplia=new Rectangle(area.Left-margen,area.Top,area.Width+margen,area.Height);
         if(!juego.Contains(amplia)||panel.Visible&&panel.Bounds.IntersectsWith(amplia))return "";
-        using(var imagen=Lectura.RotuloTapado(area)
-            ?await capturaRotulo.LeerCliente(Lectura.VentanaJuego,amplia,juego):CapturarArea(amplia)){
+        if(Lectura.RotuloTapado(amplia))return "";
+        using(var imagen=CapturarArea(amplia)){
             if(imagen==null)return "";
             using(var recorte=imagen.Clone(new Rectangle(margen,0,area.Width,area.Height),imagen.PixelFormat)){
             return await Lectura.Texto(recorte,3,false,(lectura,sx,sy)=>{
@@ -201,8 +201,8 @@ internal sealed partial class Dex {
         int margen=(area.Left-juego.Left)<juego.Width*.17?area.Width/9:area.Width/6;
         if(!marcoOscuro)area.Inflate(-margen,0);
         if(!juego.Contains(area)||panel.Visible&&panel.Bounds.IntersectsWith(area))return "";
-        using(var imagen=Lectura.RotuloTapado(area)
-            ?await capturaRotulo.LeerCliente(Lectura.VentanaJuego,area,juego):CapturarArea(area)){
+        if(Lectura.RotuloTapado(area))return "";
+        using(var imagen=CapturarArea(area)){
             if(imagen==null)return "";
             return await Lectura.TextoClaro(imagen,175);
         }
@@ -264,20 +264,15 @@ internal sealed partial class Dex {
         else{
             string tipo=maximoRivales>=4?"Horda ×5":maximoRivales==3?"Horda ×3":maximoRivales==2?"Combate múltiple":"Combate";
             string detalle=confirmado&&vivos>1?"Rivales en pie · "+vivos:"Recontando rivales";
-            panel.Datos(tipo,detalle,new string[0][],
-                combateMultiple?"Captura disponible cuando quede uno.":"Verificando el rival y sus PS…",true);
+            if(!panel.CombateProvisional(tipo,detalle,combateMultiple?"Captura disponible cuando quede uno.":"Verificando el rival y sus PS…",DateTime.UtcNow))return;
         }
         panel.Anclar(juego,banda,menu,chat);
     }
     async Task<string> LeerDialogoDeBatalla(Rectangle juego){
         var dialogo=AreaRelativa(juego,.148,.611,.65,.130);
         if(!juego.Contains(dialogo))return "";
-        Bitmap imagen=null;
-        if(panel.Visible&&panel.Bounds.IntersectsWith(dialogo)){
-            imagen=await capturaRotulo.LeerCliente(Lectura.VentanaJuego,dialogo,juego);
-        }
-        if(imagen==null)imagen=CapturarArea(dialogo);
-        using(imagen){
+        if(Lectura.RotuloTapado(dialogo)||panel.Visible&&panel.Bounds.IntersectsWith(dialogo))return "";
+        using(var imagen=CapturarArea(dialogo)){
             var normal=await Lectura.Texto(imagen,2,false);
             if(EsCombateNoSalvaje(normal)||RivalDelAviso(normal)!=null||FinCombate.IsMatch(Normalizar(normal)))return normal;
             var alterno=await Lectura.TextoClaro(imagen,166);
@@ -338,11 +333,8 @@ internal sealed partial class Dex {
         // The centered trade window's rows can resemble several HP bars.
         var cabecera=AreaRelativa(juego,.06,.08,.62,.14);
         if(cabecera.IsEmpty)return false;
-        Bitmap imagen=null;
-        if(panel.Visible&&panel.Bounds.IntersectsWith(cabecera))
-            imagen=await capturaRotulo.LeerCliente(Lectura.VentanaJuego,cabecera,juego);
-        if(imagen==null)imagen=CapturarArea(cabecera);
-        using(imagen)return EsTituloComercio(await Lectura.Texto(imagen,2,false));
+        if(Lectura.RotuloTapado(cabecera)||panel.Visible&&panel.Bounds.IntersectsWith(cabecera))return false;
+        using(var imagen=CapturarArea(cabecera))return EsTituloComercio(await Lectura.Texto(imagen,2,false));
     }
     Rectangle marcoIndividualAnterior;
     DateTime vistaIndividual;
@@ -384,24 +376,12 @@ internal sealed partial class Dex {
         var menu=AreaRelativa(juego,.168,.622,.252,.114);
         // Los rivales de una horda pueden ocupar dos alturas distintas en el HUD.
         var banda=AreaRelativa(juego,.12,.092,.76,.184);
-        if(panel.Visible&&panel.Bounds.IntersectsWith(banda))panel.Anclar(juego,banda,menu,chat);
+        // No redimensionar antes del OCR: el anclaje final usa el HUD confirmado.
         BarraRival[] marcos;
         using(var imagen=CapturarArea(banda))marcos=BarrasRivales.Leer(imagen,juego.Width,juego.Height);
         bool tapado=Lectura.ZonaDeRivalesTapada(juego)||(panel.Visible&&panel.Bounds.IntersectsWith(banda));
         if(tapado)
-            marcos=marcos.Where(b=>!Lectura.MarcoDeRivalTapado(MarcoEnPantalla(b,banda))).ToArray();
-        if(tapado&&(marcos.Length>0||DateTime.UtcNow<vigenciaCombate)&&DateTime.UtcNow>=proximaConsultaHud){
-            proximaConsultaHud=DateTime.UtcNow.AddMilliseconds(350);
-            using(var limpia=await capturaRotulo.LeerCliente(Lectura.VentanaJuego,banda,juego)){
-                if(limpia!=null){
-                    var verificadas=BarrasRivales.Leer(limpia,juego.Width,juego.Height);
-                    if(verificadas.Any(b=>b.PS>0)){
-                        marcos=verificadas;
-                        tapado=false;
-                    }
-                }
-            }
-        }
+            marcos=marcos.Where(b=>!Lectura.MarcoDeRivalTapado(MarcoEnPantalla(b,banda))&&(!panel.Visible||!panel.Bounds.IntersectsWith(MarcoEnPantalla(b,banda)))).ToArray();
         if(!SigueEnJuego(juego,version))return true;
         var vivos=marcos.Where(b=>b.PS>0).ToArray();
         if(vivos.Length>0||maximoRivales>1||rivalActivo!=null||pvpConfirmado){
@@ -504,8 +484,6 @@ internal sealed partial class Dex {
         Rectangle rotuloMarcado;
         bool hayNombreMarcado=zonas.TryGetValue("nombre",out rotuloMarcado)&&juego.Contains(rotuloMarcado);
 
-        if(panel.Visible&&(panel.Bounds.IntersectsWith(barra)||panel.Bounds.IntersectsWith(rotulo)))
-            panel.Anclar(juego,banda,barra,rotulo,chat);
 
         double? salud;
         bool marcoPS,marcoOscuro=false;
@@ -692,7 +670,7 @@ internal sealed partial class Dex {
         bool confirmado=encuentro!=null&&encuentro==rival||salvajeConfirmado&&rivalActivo==rival;
         if(rival==null||!confirmado||!salud.HasValue&&!introduccion&&rivalActivo!=rival){
             if(safariCombate)MostrarSafari();
-            else panel.Datos(rival??"Combate","",new string[0][],"Leyendo rival y PS…",true);
+            else if(!panel.CombateProvisional(rival??"Combate","","Leyendo rival y PS.",DateTime.UtcNow))return true;
             panel.Anclar(juego,barra,rotulo,menu,chat);
             return true;
         }
@@ -738,7 +716,7 @@ internal sealed partial class Dex {
     void RenderizarCaptura(){
         if(pvpConfirmado){MostrarCombateNoSalvaje();return;}
         if(!salvajeConfirmado){
-            panel.Datos("Combate","",new string[0][],"Esperando confirmación del encuentro…",true);
+            panel.CombateProvisional("Combate","","Verificando el encuentro.",DateTime.UtcNow);
             return;
         }
         if(safariCombate){MostrarSafari();return;}
