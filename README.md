@@ -15,4 +15,4 @@ Extrae todo el ZIP, abre PokéMMO y luego **CafecitoDex.exe**. Pulsa **Vincular 
 - Iconos y nombres: [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/?view=icons), [PokéAPI](https://github.com/PokeAPI/pokeapi), MMOBreeder y PokéMMO Hub. Mods locales compatibles: Pokémon Icon Expansion de DarkXCrow y Shuffle Style de NoGoodLife.
 - Diseño: Cafecito Chill, inspirado en [ShakeChecker](https://github.com/ghostpixxel/ShakeChecker) de ghostpixxel.
 
-[Código fuente](codigo/) · [Privacidad](PRIVACIDAD.md) · [Licencia](LICENSE.txt)
+[Privacidad](PRIVACIDAD.md) · [Licencia](LICENSE.txt)
