@@ -220,7 +220,7 @@ internal sealed partial class Dex : Form {
         Fila(opciones,Nota("Tema de color"),colores);
         opciones.Controls.Add(Nota("Arrastra el encabezado para mover la tarjeta. Usa la flecha para contraerla y la rueda para recorrer la lista."));
         opciones.Controls.Add(Nota("Cafecito Chill · Diseño de Cafecito Dex"));
-        opciones.Controls.Add(Nota("Fuentes: MMOBreeder (rutas y avisos), PokéMMO Tools / PokéMMO Hub (tasas base) y PikaMMO (avisos de respaldo). Créditos y enlaces en README.md."));
+        opciones.Controls.Add(Nota("Fuentes: MMOBreeder (rutas y avisos), PokéMMO Tools / PokéMMO Hub (tasas base) y PikaMMO (avisos). Créditos y enlaces en README.md."));
         var menu=new ContextMenuStrip();
         Action colorearMenu=()=>menu.Renderer=new ToolStripProfessionalRenderer(new ColoresMenu(colores.SelectedIndex)){RoundedEdges=false};
         colorearMenu();
@@ -482,6 +482,7 @@ internal sealed partial class Dex : Form {
     }
     void Actualizar(){
         tasa.Enabled=!auto.Checked&&especie.SelectedIndex==0;
+        if(alfaEnCombate){resultado.Text="Captura Alfa: tasas sin verificar.";return;}
         if((auto.Checked&&!valido)||hp.Value<=0){resultado.Text="Sin estimación de captura.";return;}
         resultado.Text=string.Join(Environment.NewLine,Probabilidades((int)turno.Value).Select(f=>f[0]+"   "+f[1]));
     }
@@ -514,6 +515,14 @@ internal sealed partial class Dex : Form {
     [STAThread] public static int Main(string[] args){
         Lectura.ConfigurarMonitores();Application.EnableVisualStyles();
         try{using(var form=new Dex()){
+            if(args.Length>0&&args[0]=="--alfa-test"){
+                if(form.RivalVisible("Alpha Lucario Lv. 64")!="Lucario"||form.RivalDelAviso("¡Un Lucario Alfa salvaje!")!="Lucario"
+                    ||!AlfaEnTexto("Lucario (Alfa) Nv. 64","Lucario")||AlfaEnTexto("Ruinas Alfa","Lucario"))return 81;
+                form.ActivarRival("Lucario",50);form.alfaEnCombate=true;form.salvajeConfirmado=true;
+                if(form.Probabilidades(2,true).Length!=0)return 82;
+                form.LimpiarCombate();
+                return form.alfaEnCombate||form.Probabilidades(2,true).Length!=23?83:0;
+            }
             if(args.Length>0&&args[0]=="--avisos-test")return form.ProbarAvisos(args.Skip(1).FirstOrDefault());
             if(args.Contains("--ocr-test")){return PruebaOCR();}
             if(args.Contains("--lifecycle-test")){

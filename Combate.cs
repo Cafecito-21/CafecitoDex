@@ -12,7 +12,14 @@ internal sealed partial class Dex {
     DateTime proximoAviso;
     DateTime vigenciaCombate;
     int nivelRival;
-    bool salvajeConfirmado,pvpConfirmado,combateEntrenador;
+    bool salvajeConfirmado,pvpConfirmado,combateEntrenador,alfaEnCombate;
+    static bool MarcaAlfa(string nombre){return Regex.IsMatch(Normalizar(nombre),@"\b(?:alfa|alpha)\b");}
+    static string SinMarcaAlfa(string nombre){return Regex.Replace(Normalizar(nombre),@"\b(?:alfa|alpha)\b", " ").Trim(' ', '[', ']', '(', ')', ':', '-', '!', '¡');}
+    static bool AlfaEnTexto(string texto,string rival){
+        if(string.IsNullOrEmpty(rival))return false;
+        string nombre=Regex.Escape(Normalizar(rival));
+        return Regex.IsMatch(Normalizar(texto),@"\b(?:(?:alfa|alpha)\s+"+nombre+"|"+nombre+@"\s*\(?\s*(?:alfa|alpha))\b");
+    }
     DateTime posibleBarraSinNombreDesde;
     int maximoRivales;
     bool recontarAlVolver;
@@ -66,6 +73,7 @@ internal sealed partial class Dex {
         string nombre=m.Groups[1].Value.Trim();
         string rival;
         if(nombresCombate.TryGetValue(Normalizar(nombre),out rival))return rival;
+        if(MarcaAlfa(nombre)&&nombresCombate.TryGetValue(SinMarcaAlfa(nombre),out rival))return rival;
         string sinIcono=Regex.Replace(Normalizar(nombre),@"^\W*[\p{L}\d]{1,2}\W+","");
         if(nombresCombate.TryGetValue(sinIcono,out rival))return rival;
         if(sinIcono.Length>=6&&nombresCombate.TryGetValue(sinIcono.Substring(1),out rival))return rival;
@@ -94,7 +102,8 @@ internal sealed partial class Dex {
         var aviso=Regex.Match(Normalizar(texto),@"^\s*[¡!]?(?:(?:[il]{0,2}(?:una|un|n)|iljn)\s+)?([\p{L} .’'♂♀-]+?)\s+salva[jil]e\s*[!¡]?",RegexOptions.Multiline);
         if(!aviso.Success)
             aviso=Regex.Match(Normalizar(texto),@"\ba wild ([\p{L} .’'♂♀-]+?) appeared\b");
-        return aviso.Success&&nombresCombate.ContainsKey(aviso.Groups[1].Value.Trim())?nombresCombate[aviso.Groups[1].Value.Trim()]:null;
+        string especie;
+        return aviso.Success&&nombresCombate.TryGetValue(SinMarcaAlfa(aviso.Groups[1].Value),out especie)?especie:null;
     }
     static readonly Regex FinCombate=new Regex(@"\b(?:escapas sin problemas|got away safely|has atrapado a|you caught)\b|\bya esta\b.{0,55}\batrapad[oa]\b");
     static bool EsInicioSalvaje(string linea){
@@ -125,6 +134,7 @@ internal sealed partial class Dex {
                 pescaCombate=DateTime.UtcNow-ultimaPesca<=TimeSpan.FromSeconds(5);
                 ultimaPesca=DateTime.MinValue;
             }
+            alfaEnCombate=false;
             rivalActivo=rival;nivelRival=0;turnoDetectado=0;proximaLecturaChat=DateTime.MinValue;
             turno.Value=1;estado.SelectedIndex=0;
             salvajeConfirmado=false;pvpConfirmado=false;capturaVisual=false;
@@ -138,7 +148,7 @@ internal sealed partial class Dex {
     string chatVerificado="";
     bool psEnPausa;
     void LimpiarCombate(){
-        ReiniciarSafari();
+        ReiniciarSafari();alfaEnCombate=false;
         espectadorConfirmado=false;rivalActivo=null;nivelRival=0;turnoDetectado=0;
         proximaLecturaChat=DateTime.MinValue;vigenciaCombate=DateTime.MinValue;
         salvajeConfirmado=pvpConfirmado=combateEntrenador=false;chatVerificado="";
@@ -658,6 +668,8 @@ internal sealed partial class Dex {
         salvajeConfirmado=true;
         vigenciaCombate=DateTime.UtcNow.AddSeconds(3);
         if(encuentro==rival)capturaVisual=false;
+        alfaEnCombate=alfaEnCombate||AlfaEnTexto(cabecera,rival)||AlfaEnTexto(textoMenu,rival)||AlfaEnTexto(dialogoInicial,rival);
+        if(alfaEnCombate)Actualizar();
         pvpConfirmado=combateEntrenador=false;
         if(turnoLeido>0&&!introduccion){
             turnoDetectado=Math.Max(turnoLeido,turnoDetectado);
@@ -690,6 +702,10 @@ internal sealed partial class Dex {
             return;
         }
         if(safariCombate){MostrarSafari();return;}
+        if(alfaEnCombate){
+            panel.Datos(rivalActivo+" Alfa",hp.Value+"% PS",new string[0][],"Captura Alfa: tasas sin verificar.",true);
+            return;
+        }
         bool estimado=turnoDetectado==0&&DateTime.UtcNow<turnoVisualHasta;
         int numTurno=turnoDetectado>0?turnoDetectado:estimado?1:0;
         var filas=tasas.ContainsKey(rivalActivo)?Probabilidades(numTurno,true):new string[0][];
@@ -703,6 +719,7 @@ internal sealed partial class Dex {
         return tiposMalla.TryGetValue(especie,out aplica)?(bool?)aplica:null;
     }
     string[][] Probabilidades(int numTurno,bool vistaCombate=false){
+        if(alfaEnCombate)return new string[0][];
         double status=estado.SelectedIndex==1?2:estado.SelectedIndex==2?1.5:1;
         var nombres=new[]{"Poké Ball","Super Ball","Ultra Ball","Veloz Ball","Turno Ball","Ocaso Ball",
             "Honor Ball","Sana Ball","Lujo Ball","Nido Ball","Malla Ball","Buceo Ball",

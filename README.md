@@ -1,12 +1,12 @@
 # Cafecito Dex
 
-**Versión en pruebas**
-
 Panel no oficial para Windows con encuentros por zona, estimaciones de captura y avisos de Swarms y Alfas.
 
-**[Descargar para Windows](CafecitoDex-Windows-1.51.zip)**
+**[Descargar para Windows](https://github.com/Cafecito-21/CafecitoDex/archive/refs/heads/main.zip)** · Versión en pruebas 1.52
 
-Extrae todo el ZIP, abre PokéMMO y luego **CafecitoDex.exe**. Pulsa **Vincular PokéMMO**. Requiere Windows 10 u 11 de 64 bits y .NET Framework 4.8. El ejecutable no tiene firma digital.
+Extrae el ZIP una sola vez, abre PokéMMO y ejecuta **CafecitoDex.exe** desde la carpeta extraída. Pulsa **Vincular PokéMMO**. Requiere Windows 10 u 11 de 64 bits y .NET Framework 4.8. El ejecutable no tiene firma digital.
+
+Los avisos de manadas son temporales y se muestran cuando se leen en el mapa abierto o cuando una fuente pública los reporta. No se calculan porcentajes para un Alfa identificado.
 
 ## Fuentes y créditos
 

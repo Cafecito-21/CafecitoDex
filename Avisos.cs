@@ -41,7 +41,7 @@ internal sealed class AparicionActiva {
 }
 
 internal sealed partial class Dex {
-    const string ReportesSwarms="https://pikammo.fr/Pokemmo/en/guide/alphas";
+    const string ReportesSwarms="https://www.pikammo.fr/Pokemmo/en/guide/alphas";
     readonly CheckBox avisosVisibles=new CheckBox{Text="Leer avisos visibles en PokéMMO",AutoSize=true};
     readonly Dictionary<string,AparicionActiva> aparicionesActivas=new Dictionary<string,AparicionActiva>();
     readonly Timer relojAvisos=new Timer{Interval=1000};
@@ -167,10 +167,11 @@ internal sealed partial class Dex {
                 ahora=DateTime.UtcNow;
                 bool nuevo=false;
                 foreach(var reporte in reportes){
-                    bool reciente=AvisoReciente(reporte,ahora,reportesInicializados);
+                    bool reciente=AvisoReciente(reporte,ahora,reportesInicializados)
+                        ||reportesInicializados&&reporte.Inicio<=ahora&&reporte.Fin>ahora;
                     if(RegistrarAviso(reporte.Aviso,reciente?ahora:ahora.AddSeconds(-13),reporte.Fin,reporte.HoraPublicada?(DateTime?)reporte.Inicio:null,reporte.PrioridadFin)&&reciente)nuevo=true;
                 }
-                reportesInicializados=true;
+                if(reportes.Length>0)reportesInicializados=true;
                 if(nuevo)SonarAviso();
                 ActualizarApariciones(ahora);
             }catch(WebException){}catch(IOException){}
@@ -180,6 +181,7 @@ internal sealed partial class Dex {
         FormClosed+=(s,e)=>{relojAvisos.Dispose();CerrarCampanita();};
     }
     AparicionActiva[] DescargarReportes(){
+        var reportes=new List<AparicionActiva>();
         try{
             var principal=(HttpWebRequest)WebRequest.Create("https://mmobreeder.com/");
             principal.Timeout=6500;
@@ -192,10 +194,12 @@ internal sealed partial class Dex {
                 var caracteres=new char[750*1024];
                 int n=lector.ReadBlock(caracteres,0,caracteres.Length);
                 var ventana=InterpretarResumen(new string(caracteres,0,n),DateTime.UtcNow);
-                if(ventana!=null)return ventana;
+                if(ventana!=null)reportes.AddRange(ventana);
             }
         }catch(WebException){}catch(IOException){}catch(ArgumentException){}catch(InvalidOperationException){}
-        return DescargarReportesPika();
+        try{reportes.AddRange(DescargarReportesPika());}
+        catch(WebException){}catch(IOException){}catch(ArgumentException){}catch(InvalidOperationException){}
+        return reportes.OrderByDescending(r=>r.PrioridadFin).ToArray();
     }
     AparicionActiva[] InterpretarResumen(string html,DateTime ahora){
         var json=new JavaScriptSerializer();
@@ -242,7 +246,7 @@ internal sealed partial class Dex {
         };
         string especie,region=CapitalizarAviso(campo("region")),lugar=campo("location");
         if(region=="Unova")region="Teselia";
-        if(!LugaresRegion.ContainsKey(region)||!nombresCombate.TryGetValue(Normalizar(campo("name")),out especie))return null;
+        if(!LugaresRegion.ContainsKey(region)||!NombrePublicado(campo("name"),out especie))return null;
         DateTime inicio;
         if(!DateTime.TryParse(campo("seenAt"),CultureInfo.InvariantCulture,
             DateTimeStyles.AdjustToUniversal,out inicio)||inicio>ahora.AddMinutes(2)||inicio<ahora.AddDays(-7))return null;
@@ -283,6 +287,13 @@ internal sealed partial class Dex {
             return InterpretarReportes(new string(html,0,caracteres),publicada,ahora).ToArray();
         }
     }
+    bool NombrePublicado(string texto,out string especie){
+        texto=texto.Trim();
+        if(nombresCombate.TryGetValue(Normalizar(texto),out especie))return true;
+        if(!Regex.IsMatch(texto,@"^\p{L}[\p{L}\d .:'’♂♀()\-]{0,47}$"))return false;
+        especie=texto;
+        return true;
+    }
     static string CeldaReporte(string html){
         return Regex.Replace(WebUtility.HtmlDecode(Regex.Replace(html,"<[^>]+>"," ")),@"\s+"," ").Trim();
     }
@@ -297,7 +308,7 @@ internal sealed partial class Dex {
             bool alfa=Regex.IsMatch(tipo,@"\balpha\b");
             if(!alfa&&!Regex.IsMatch(tipo,@"\bswarm\b"))continue;
             string especie;
-            if(!nombresCombate.TryGetValue(Normalizar(celdas[1]),out especie))continue;
+            if(!NombrePublicado(celdas[1],out especie))continue;
             var ubicacion=Regex.Match(celdas[2],@"^(.+?)\s*\((Kanto|Johto|Hoenn|Sinnoh|Unova|Teselia)\)$",RegexOptions.IgnoreCase);
             if(!ubicacion.Success)continue;
             string region=CapitalizarAviso(ubicacion.Groups[2].Value.ToLowerInvariant());
@@ -357,7 +368,8 @@ internal sealed partial class Dex {
     }
     IEnumerable<AvisoAparicion> InterpretarFilasMapa(string texto){
         foreach(string linea in texto.Split('\n')){
-            string limpio=Regex.Replace(Normalizar(linea),@"[^\p{L}\d.'’♀♂ -]+"," ");
+            string sinColor=Regex.Replace(Normalizar(linea),@"\[#?[0-9a-f]{6}\]"," ");
+            string limpio=Regex.Replace(sinColor,@"[^\p{L}\d.'’♀♂ -]+"," ");
             limpio=Regex.Replace(limpio,@"\s+"," ").Trim();
             limpio=Regex.Replace(limpio,@"\b(?:man[an]da|enjambre)\s+de\s+alfa\s+va[cz][i1l][oa0][\d.]{0,2}\b","manada alfa");
             var fila=FilaMapa.Match(limpio);
@@ -379,7 +391,7 @@ internal sealed partial class Dex {
                 lugar="Ruta "+numero;
             }else{
                 string cierta=NombreZona(lugar);
-                if(cierta==null&&alfa)cierta=ZonaConErrata(NormalizarZona(lugar));
+                if(cierta==null)cierta=ZonaConErrata(NormalizarZona(lugar));
                 if(cierta==null)continue;
                 lugar=cierta;
                 regionMapa=RegionDelHud(lugar)??"";
@@ -389,8 +401,9 @@ internal sealed partial class Dex {
             yield return new AvisoAparicion(especie,lugar,regionMapa,evento,alfa);
         }
     }
+    static Rectangle FranjaMapaLimpia(Rectangle juego){return AreaRelativa(juego,.333,.826,.41,.035);}
     static Rectangle FranjaMapaCompacto(Rectangle juego){return AreaRelativa(juego,.400,.791,.247,.024);}
-    static Rectangle FranjaMapa(Rectangle juego){return AreaRelativa(juego,.30,.811,.46,.039);}
+    static Rectangle FranjaMapa(Rectangle juego){return AreaRelativa(juego,.24,.807,.52,.065);}
     static async Task<string> LeerAlfaMapa(Bitmap imagen){
         using(var resaltada=new Bitmap(imagen.Width,imagen.Height)){
             int rojos=0;
@@ -429,7 +442,7 @@ internal sealed partial class Dex {
     async Task LeerAvisosVisibles(Rectangle juego){
         var ahora=DateTime.UtcNow;
         if(!avisosVisibles.Checked||vinculando||juego.IsEmpty||
-            rivalActivo!=null||combateMultiple||pvpConfirmado||ahora<proximaLecturaAvisos||ahora<reintentarLectura)return;
+            ahora<proximaLecturaAvisos||ahora<reintentarLectura)return;
         proximaLecturaAvisos=ahora.AddMilliseconds(550);
         Rectangle area;
         {
@@ -448,9 +461,15 @@ internal sealed partial class Dex {
                 if(!solape.IsEmpty)
                     using(var dibujo=Graphics.FromImage(imagen))
                         dibujo.FillRectangle(Brushes.Black,solape.X-area.X,solape.Y-area.Y,solape.Width,solape.Height);
-                texto=await Lectura.Texto(imagen,2,false);
+                texto=area==FranjaMapa(juego)?await Lectura.TextoClaro(imagen,175):await Lectura.Texto(imagen,2,false);
             }
             if(area==FranjaMapa(juego)){
+                if(!InterpretarFilasMapa(texto).Any()){
+                    var limpia=FranjaMapaLimpia(juego);
+                    if(!panel.Visible||!panel.Bounds.IntersectsWith(limpia)){
+                        using(var imagen=CapturarArea(limpia))texto+="\n"+await Lectura.TextoClaro(imagen,145);
+                    }
+                }
                 var bandaAlfa=AreaRelativa(juego,.275,.811,.49,.039);
                 using(var imagen=CapturarArea(bandaAlfa))
                     texto+="\n"+await LeerAlfaMapa(imagen);
@@ -544,21 +563,31 @@ internal sealed partial class Dex {
         if(mapa.Length!=2||mapa[0].Especie!="Combusken"||mapa[0].Lugar!="Ruta 114"||mapa[0].Region!="Hoenn"
             ||!mapa[1].Alfa||mapa[1].Especie!="Tauros"||mapa[1].Region!="Johto"
             ||InterpretarFilasMapa("Horda de Combusken en Ruta 114").Any())return 48;
+        string[] islas={"Isla Hierro","One Island","Two Island","Three Island","Four Island","Five Island","Six Island","Seven Island","Whirl Islands","Seafoam Islands"};
+        for(int i=0;i<islas.Length;i++){
+            var textoMapa="[#E6B422]▶Manada de Lucario ◀ EN ▶ "+islas[i]+" ◀";
+            var leida=InterpretarFilasMapa(textoMapa).SingleOrDefault();
+            if(leida==null||leida.Especie!="Lucario"||leida.Alfa||leida.Region!=(i==0?"Sinnoh":i==8?"Johto":"Kanto"))return 58;
+        }
+        var regionesMapa=InterpretarFilasMapa("Manada de Lucario EN Ruta 114\nManada de Lucario EN Johto Route 39\nManada de Lucario EN Unova Route 16").Select(a=>a.Region);
+        if(!regionesMapa.SequenceEqual(new[]{"Hoenn","Johto","Teselia"}))return 59;
         if(capturaMapa!=null){
             using(var pantalla=new Bitmap(capturaMapa)){
                 var juego=new Rectangle(0,29,pantalla.Width,pantalla.Height-89);
                 bool encontrado=false;
-                foreach(var banda in new[]{FranjaMapa(juego),FranjaMapaCompacto(juego)}){
+                foreach(var banda in new[]{FranjaMapa(juego),FranjaMapaLimpia(juego),FranjaMapaCompacto(juego)}){
                     using(var recorte=pantalla.Clone(banda,System.Drawing.Imaging.PixelFormat.Format32bppArgb)){
-                        var lectura=Lectura.Texto(recorte,2);
+                        var lectura=banda==FranjaMapa(juego)?Lectura.TextoClaro(recorte,175):banda==FranjaMapaLimpia(juego)?Lectura.TextoClaro(recorte,145):Lectura.Texto(recorte,2);
                         var limite=DateTime.UtcNow.AddSeconds(10);
                         while(!lectura.IsCompleted&&DateTime.UtcNow<limite){
                             Application.DoEvents();System.Threading.Thread.Sleep(10);
                         }
                         if(!lectura.IsCompleted)return 49;
-                        encontrado=InterpretarFilasMapa(lectura.GetAwaiter().GetResult()).Any(a=>
+                        string leido=lectura.GetAwaiter().GetResult();
+                        encontrado=InterpretarFilasMapa(leido).Any(a=>
                             a.Especie=="Combusken"&&a.Lugar=="Ruta 114"&&a.Region=="Hoenn"
-                            ||a.Especie=="Venusaur"&&a.Lugar=="Bosque Baya"&&a.Region=="Kanto");
+                            ||a.Especie=="Venusaur"&&a.Lugar=="Bosque Baya"&&a.Region=="Kanto"
+                            ||!a.Alfa&&a.Especie=="Lucario"&&a.Lugar=="Isla Hierro"&&a.Region=="Sinnoh");
                     }
                     if(encontrado)break;
                 }
@@ -575,9 +604,10 @@ internal sealed partial class Dex {
             +"<tr><td>Alpha</td><td>Tauros</td><td>Route 39 (Johto)</td><td>1 h ago</td></tr>"
             +"<tr><td>Halloween Swarm</td><td>Murkrow</td><td>Route 16 (Kanto)</td><td>just now</td></tr>"
             +"<tr><td>Swarm</td><td>Snorlax</td><td>Route 16 (Kanto)</td><td>25 min ago</td></tr>"
+            +"<tr><td>Swarm</td><td>Lucario</td><td>Iron Island (Sinnoh)</td><td>2 min ago</td></tr>"
             +"</tbody></table>";
         var reportes=InterpretarReportes(html,ahora.AddMinutes(-1),ahora).ToArray();
-        if(reportes.Length!=4||reportes[0].Aviso.Region!="Teselia"||reportes[0].Aviso.Lugar!="Ruta 14"
+        if(reportes.Length!=5||reportes[4].Aviso.Alfa||reportes[4].Aviso.Especie!="Lucario"||reportes[4].Aviso.Lugar!="Isla Hierro"||reportes[4].Aviso.Region!="Sinnoh"||reportes[0].Aviso.Region!="Teselia"||reportes[0].Aviso.Lugar!="Ruta 14"
             ||reportes[0].Fin!=ahora.AddMinutes(12)||reportes[1].Fin!=ahora.AddMinutes(14)
             ||reportes[2].Aviso.Evento!="Halloween"||InterpretarReportes(html,ahora.AddDays(-8),ahora).Any())return 45;
         var inicioMonferno=new DateTime(2026,12,15,6,12,2,DateTimeKind.Utc);
