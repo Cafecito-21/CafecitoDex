@@ -9,6 +9,7 @@ internal sealed class IconosPokemon : IDisposable {
     readonly Dictionary<string,int> numeros=new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string,Bitmap> iconos=new Dictionary<string,Bitmap>(StringComparer.OrdinalIgnoreCase);
     readonly Bitmap atlas;
+    readonly Dictionary<string,Bitmap[]> animacion=new Dictionary<string,Bitmap[]>(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string,Bitmap> iconosEvento=new Dictionary<string,Bitmap>(StringComparer.OrdinalIgnoreCase);
     const int Ancho=40, Alto=30, Columnas=12;
 
@@ -44,21 +45,61 @@ internal sealed class IconosPokemon : IDisposable {
     void Cargar(string ruta){
         using(var archivo=ZipFile.OpenRead(ruta)){
             foreach(var pokemon in numeros){
-                if(iconos.ContainsKey(pokemon.Key))continue;
-                const string prefijo="sprites/monstericons/";
-                var entrada=archivo.GetEntry(prefijo+pokemon.Value.ToString("000")+"-0.png")
-                    ??archivo.GetEntry(prefijo+pokemon.Value+"-0.png");
-                if(entrada==null||entrada.Length>65536)continue;
-                try{
-                    using(var flujo=entrada.Open())
-                    using(var imagen=Image.FromStream(flujo,true,true)){
-                        if(imagen.Width>128||imagen.Height>128)continue;
-                        iconos.Add(pokemon.Key,new Bitmap(imagen));
+                if(animacion.ContainsKey(pokemon.Key))continue;
+                var cuadros=new List<Bitmap>();
+                foreach(string carpeta in new[]{"sprites/monstericons/"})
+                foreach(string id in new[]{pokemon.Value.ToString("000"),pokemon.Value.ToString()})
+                foreach(string sufijo in new[]{"","-m","-f"}){
+                    if(cuadros.Count>0)continue;
+                    for(int frame=0;frame<4;frame++){
+                        var imagen=LeerCuadro(archivo.GetEntry(carpeta+id+"-"+frame+sufijo+".png"));
+                        if(imagen==null)break;
+                        cuadros.Add(imagen);
                     }
-                }catch(ArgumentException){}catch(InvalidDataException){}
+                }
+                if(cuadros.Count==0)continue;
+                if(!iconos.ContainsKey(pokemon.Key))iconos.Add(pokemon.Key,new Bitmap(cuadros[0]));
+                if(cuadros.Count>1&&cuadros.TrueForAll(x=>x.Size==cuadros[0].Size)){
+                    var rect=Rectangle.Empty;
+                    foreach(var cuadro in cuadros){
+                        var limite=LimiteAlpha(cuadro);
+                        if(!limite.IsEmpty)rect=rect.IsEmpty?limite:Rectangle.Union(rect,limite);
+                    }
+                    if(!rect.IsEmpty){
+                        var recortados=new Bitmap[cuadros.Count];
+                        for(int i=0;i<cuadros.Count;i++)recortados[i]=cuadros[i].Clone(rect,PixelFormat.Format32bppArgb);
+                        animacion[pokemon.Key]=recortados;
+                    }
+                }
+                foreach(var cuadro in cuadros)cuadro.Dispose();
             }
         }
     }
+    static Bitmap LeerCuadro(ZipArchiveEntry entrada){
+        if(entrada==null||entrada.Length<=0||entrada.Length>65536)return null;
+        try{
+            using(var flujo=entrada.Open())
+            using(var imagen=Image.FromStream(flujo,true,true)){
+                if(imagen.Width>128||imagen.Height>128)return null;
+                return new Bitmap(imagen);
+            }
+        }catch(ArgumentException){return null;}catch(InvalidDataException){return null;}
+    }
+    static Rectangle LimiteAlpha(Bitmap fuente){
+        int x0=fuente.Width,y0=fuente.Height,x1=-1,y1=-1;
+        for(int y=0;y<fuente.Height;y++)for(int x=0;x<fuente.Width;x++)
+            if(fuente.GetPixel(x,y).A>=32){x0=Math.Min(x,x0);y0=Math.Min(y,y0);x1=Math.Max(x,x1);y1=Math.Max(y,y1);}
+        return x0>x1||y0>y1?Rectangle.Empty:Rectangle.FromLTRB(x0,y0,x1+1,y1+1);
+    }
+    internal Image CuadroRuta(string nombre,int cuadro,out bool tieneCuadros){
+        Bitmap[] lista;
+        tieneCuadros=animacion.TryGetValue(Clave(nombre),out lista);
+        if(!tieneCuadros)return BuscarEvento(nombre);
+        int total=(lista.Length-1)*2;
+        int paso=cuadro%total;
+        return lista[paso<lista.Length?paso:total-paso];
+    }
+    internal int CantidadAnimados {get{return animacion.Count;}}
     internal Image Buscar(string nombre){
         string clave=Clave(nombre);
         Bitmap icono;
@@ -85,6 +126,8 @@ internal sealed class IconosPokemon : IDisposable {
         return limpio;
     }
     public void Dispose(){
+        foreach(var lista in animacion.Values)foreach(var cuadro in lista)cuadro.Dispose();
+        animacion.Clear();
         foreach(var imagen in iconosEvento.Values)imagen.Dispose();
         iconosEvento.Clear();
         foreach(var imagen in iconos.Values)imagen.Dispose();

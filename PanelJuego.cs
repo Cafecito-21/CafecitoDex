@@ -6,7 +6,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
-internal sealed class PanelJuego : Form {
+internal sealed partial class PanelJuego : Form {
     internal static readonly string[] Temas={"Rastreador","Bosque","Medianoche","Ciruela","Café tostado"};
     internal static readonly Color[] Fondos={Color.FromArgb(24,24,34),Color.FromArgb(23,38,31),Color.FromArgb(22,31,48),Color.FromArgb(40,28,42),Color.FromArgb(37,30,26)};
     internal static Color Tinta(int indice){return new[]{Color.FromArgb(202,198,225),Color.PaleGreen,Color.LightSteelBlue,Color.Plum,Color.Wheat}[indice];}
@@ -15,6 +15,34 @@ internal sealed class PanelJuego : Form {
     readonly Font engranaje=new Font("Segoe UI Symbol",12);
     readonly Font titulo=new Font("Segoe UI",15,FontStyle.Bold), letra=new Font("Segoe UI",9), marca=new Font("Segoe UI",8,FontStyle.Bold);
     readonly IconosPokemon iconos=new IconosPokemon();
+    readonly Timer relojSprites=new Timer {Interval=200};
+    int faseSprites;
+    void AnimarRutas(){
+        if(!Visible||captura||compacto||tipoAbierto.HasValue||EstadoCompacto)return;
+        if(modoEvs?listaEvs.Length==0:filas.Length==0)return;
+        faseSprites=(faseSprites+1)%120;
+        Invalidate(new Rectangle(10,modoEvs?InicioEvs:81,44,Math.Max(1,Height-(modoEvs?InicioEvs:81)-22)));
+    }
+    void DibujarPokemonRuta(Graphics g,string nombre,Rectangle cuadro){
+        bool animado;
+        var sprite=iconos.CuadroRuta(nombre,faseSprites+nombre.Length,out animado);
+        if(sprite==null)return;
+        if(!animado){
+            int[] subida={0,0,1,2,2,1};
+            cuadro.Offset(0,-subida[(faseSprites+nombre.Length)%subida.Length]);
+        }
+        DibujarSprite(g,sprite,cuadro);
+    }
+    internal bool PruebaSpritesRuta(){
+        bool modDisponible=System.IO.File.Exists(System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"PokeMMO","data","mods","Pokemon Icon Expansion.mod"));
+        foreach(string nombre in new[]{"Marill","Basculin","Stunfisk","Delibird"}){
+            bool animado;
+            var primero=iconos.CuadroRuta(nombre,0,out animado);
+            var segundo=iconos.CuadroRuta(nombre,1,out animado);
+            if(primero==null||segundo==null||(modDisponible&&!animado)||(animado&&ReferenceEquals(primero,segundo)))return false;
+        }
+        return true;
+    }
     readonly IconosBalls iconosBalls=new IconosBalls();
     internal int CargarSpritesBalls(string raiz){int n=iconosBalls.Cargar(raiz);Invalidate();return n;}
     internal int CargarSpritesOriginales(string preferida){int cuantos=iconosBalls.BuscarRomLocal(preferida);Invalidate();return cuantos;}
@@ -91,7 +119,7 @@ internal sealed class PanelJuego : Form {
         return riesgo+(motivo==null?"":" · "+motivo);
     }
     int altoDisponible;
-    int CupoMovimientos {get{return Math.Max(1,Math.Min(10,(altoDisponible-45-AltoDetalle)/AltoMovimiento));}}
+    int CupoMovimientos {get{return Math.Max(1,Math.Min(10,(altoDisponible-67-AltoDetalle)/AltoMovimiento));}}
     int MaxMovimientos {get{return Math.Max(0,Repertorio(detalleEvento).Length-CupoMovimientos);}}
     int MaxDesplazamiento {get{return detalleEvento==null?MaxHistorial:MaxMovimientos;}}
     int IndiceDesplazamiento {get{return detalleEvento==null?indiceAparicion:indiceMovimiento;}}
@@ -112,11 +140,11 @@ internal sealed class PanelJuego : Form {
         if(tipoAbierto==ClaseAviso.Alfa)return lista.OrderByDescending(x=>x.Fin>horaAvisos).ThenByDescending(x=>x.Inicio).Take(1).ToArray();
         return lista.Where(x=>x.Inicio<=horaAvisos).OrderByDescending(EstaVigente).ThenByDescending(x=>x.Inicio).ToArray();
     }}
-    int CupoEventos {get{return Math.Max(1,Math.Min(3,(altoDisponible-45-AltoAgenda)/AltoEvento));}}
+    int CupoEventos {get{return Math.Max(1,Math.Min(3,(altoDisponible-67-AltoAgenda)/AltoEvento));}}
     int MaxHistorial {get{return Math.Max(0,EventosVisibles.Length-CupoEventos);}}
     int AltoAgenda {get{return tipoAbierto==ClaseAviso.Alfa?67:0;}}
     int InicioHistorial {get{return detalleEvento!=null?37+AltoDetalle:37+AltoAgenda;}}
-    Rectangle PistaHistorial {get{return new Rectangle(Width-15,InicioHistorial,8,Math.Max(1,Height-InicioHistorial-4));}}
+    Rectangle PistaHistorial {get{return new Rectangle(Width-15,InicioHistorial,8,Math.Max(1,Height-InicioHistorial-24));}}
     void MoverHistorial(int delta){
         int nuevo=Math.Max(0,Math.Min(MaxDesplazamiento,IndiceDesplazamiento+delta));
         if(detalleEvento==null)indiceAparicion=nuevo;else indiceMovimiento=nuevo;
@@ -128,14 +156,15 @@ internal sealed class PanelJuego : Form {
     int EspacioReiniciar{get{return Width>=300?27:0;}}
     internal Action Reiniciar;
     internal void Reiniciando(){
-        tipoAbierto=null;detalleEvento=null;compacto=false;indice=0;
-        Datos("Buscando ubicación","PokéMMO",new string[0][],"Volviendo a leer el juego…");
+        if(!VistaElegida)compacto=false;
+        indice=0;
+        Datos(captura?"Combate":"Buscando ubicación","PokéMMO",new string[0][],"Volviendo a leer el juego…",captura);
     }
     int AltoContenido { get { return Height; } }
     Rectangle BotonAviso(bool alfa){
-        if(Width<250)return alfa?new Rectangle(Width-105,5,44,24):new Rectangle(Width-161,5,53,24);
-        if(alfa)return new Rectangle(Width-121-EspacioReiniciar,5,59,24);
-        return new Rectangle(Width-193-EspacioReiniciar,5,68,24);
+        int ancho=alfa?(Width<250?41:53):(Width<250?49:66);
+        int derecha=alfa?BotonEvs.Left-4:BotonAviso(true).Left-4;
+        return new Rectangle(derecha-ancho,5,ancho,24);
     }
     Rectangle BotonRutas {get{return new Rectangle(8,5,Math.Max(0,BotonAviso(false).Left-10),25);}}
     Rectangle CajaTitulo(){
@@ -155,9 +184,12 @@ internal sealed class PanelJuego : Form {
         FormBorderStyle=FormBorderStyle.None; ShowInTaskbar=false;TopMost=true;
         StartPosition=FormStartPosition.Manual;AutoScaleMode=AutoScaleMode.None;
         DoubleBuffered=true;Opacity=.94;BackColor=Fondos[0];
+        relojSprites.Tick+=(s,e)=>AnimarRutas();
+        VisibleChanged+=(s,e)=>{if(Visible)relojSprites.Start();else relojSprites.Stop();};
         MouseWheel+=(s,e)=>{
             int salto=e.Delta<0?1:-1;
-            if(tipoAbierto.HasValue&&e.Y>=InicioHistorial)MoverHistorial(salto);
+            if(!captura&&modoEvs)MoverEvs(salto);
+            else if(!captura&&tipoAbierto.HasValue&&e.Y>=InicioHistorial)MoverHistorial(salto);
             else Desplazar(indice+salto);
         };AccessibleName="Rastreador de Cafecito Chill";
     }
@@ -178,9 +210,6 @@ internal sealed class PanelJuego : Form {
     }
     void AplicarDatos(string t,string d,string[][] f,string msg,bool esCaptura){
         if(esCaptura==captura&&t==encabezado&&d==detalle&&msg==vacio&&f.Length==filas.Length&&f.Select((fila,i)=>fila.SequenceEqual(filas[i])).All(v=>v))return;
-        if(esCaptura&&(!captura||filas.Length==0&&f.Length>0)&&tipoAbierto.HasValue){
-            tipoAbierto=null;detalleEvento=null;
-        }
         if(esCaptura!=captura||t!=encabezado||filas.Length!=f.Length)indice=0;
         if(!esCaptura||f.Length==0||t!=encabezado)riesgosCaptura=new string[0];
         captura=esCaptura;encabezado=t;detalle=d;filas=f;vacio=msg;Invalidate();
@@ -200,10 +229,28 @@ internal sealed class PanelJuego : Form {
         AplicarDatos(t,d,new string[0][],msg,true);
         return true;
     }
+    const string AvisoRotuloTapado="Destapa la esquina superior izquierda.";
+    const string UltimaZonaTapada="Última ubicación · Rótulo cubierto";
+    string tituloZonaGuardado, detalleZonaGuardado, mensajeZonaGuardado;
+    string[][] filasZonaGuardadas;
+    bool rotuloCubierto;
+    internal bool EnCaptura{get{return captura;}}
+    internal void UbicacionCubierta(){
+        provisionalDesde=DateTime.MinValue;
+        zonaCandidata="";
+        encuentrosInciertosDesde=DateTime.MinValue;
+        if(!rotuloCubierto){rotuloCubierto=true;Invalidate();}
+        if(tituloZonaGuardado!=null)
+            AplicarDatos(tituloZonaGuardado,detalleZonaGuardado,filasZonaGuardadas,mensajeZonaGuardado,false);
+        else AplicarDatos("Encuentros","",new string[0][],AvisoRotuloTapado,false);
+    }
     string zonaMostrada="",zonaCandidata="";
     DateTime zonaCandidataDesde,encuentrosInciertosDesde;
     internal void ReiniciarPresentacionZona(){
         zonaMostrada=zonaCandidata="";
+        rotuloCubierto=false;
+        tituloZonaGuardado=detalleZonaGuardado=mensajeZonaGuardado=null;
+        filasZonaGuardadas=null;
         provisionalDesde=DateTime.MinValue;
         zonaCandidataDesde=encuentrosInciertosDesde=DateTime.MinValue;
     }
@@ -224,8 +271,29 @@ internal sealed class PanelJuego : Form {
             }
             zonaMostrada=zona;
             zonaCandidata="";
+            tituloZonaGuardado=t;detalleZonaGuardado=d;
+            filasZonaGuardadas=f;mensajeZonaGuardado=msg;
         }
+        if(rotuloCubierto){rotuloCubierto=false;Invalidate();}
         Datos(t,d,f,msg);
+    }
+    internal bool ProbarUbicacionCubierta(){
+        var ahora=new DateTime(2026,12,18,6,36,30,DateTimeKind.Utc);
+        var lista=new[]{new[]{"Poliwhirl","Surf · 95%"}};
+        ReiniciarPresentacionZona();
+        UbicacionCubierta();
+        if(captura||!rotuloCubierto||vacio!=AvisoRotuloTapado||filas.Length!=0)return false;
+        DatosZona("Johto|28","Ruta 28","Johto",lista,"",ahora);
+        if(rotuloCubierto||filas!=lista)return false;
+        Datos("Poliwhirl","100% PS",new[]{new[]{"Poké Ball","20%"}},"",true);
+        UbicacionCubierta();
+        if(captura||!rotuloCubierto||encabezado!="Ruta 28"||filas!=lista)return false;
+        UbicacionCubierta();
+        var nueva=new[]{new[]{"Magikarp","Surf · 100%"}};
+        DatosZona("Kanto|12","Ruta 12","Kanto",nueva,"",ahora.AddSeconds(12));
+        if(!rotuloCubierto||filas!=lista)return false;
+        DatosZona("Kanto|12","Ruta 12","Kanto",nueva,"",ahora.AddMilliseconds(12400));
+        return !rotuloCubierto&&encabezado=="Ruta 12"&&filas==nueva;
     }
     internal bool ProbarEncuentrosEstables(){
         var ahora=new DateTime(2026,12,15,6,39,0,DateTimeKind.Utc);
@@ -274,9 +342,17 @@ internal sealed class PanelJuego : Form {
     }
     const string MensajePvP="En combate. Buena suerte.";
     const string MensajeSafari="Combate en Zona Safari";
-    bool EstadoCompacto {get{return encabezado==MensajePvP||encabezado==MensajeSafari;}}
-    internal void MomentoSafari(){tipoAbierto=null;detalleEvento=null;Datos(MensajeSafari,"",new string[0][],"",true);}
-    internal void MomentoPvP(){tipoAbierto=null;detalleEvento=null;Datos(MensajePvP,"",new string[0][],"",true);}
+    bool VistaElegida {get{return modoEvs||tipoAbierto.HasValue;}}
+    bool VistaElegidaVisible {get{return VistaElegida&&!captura;}}
+    bool EstadoCompacto {get{return captura&&(encabezado==MensajePvP||encabezado==MensajeSafari);}}
+    internal void RestaurarVistaExploracion(){
+        if(!captura||!VistaElegida)return;
+        AplicarDatos("Encuentros","",new string[0][],"Actualizando ubicación.",false);
+        if(!marco.IsEmpty&&Visible)Anclar(marco,zonasProtegidas);
+        Invalidate();
+    }
+    internal void MomentoSafari(){Datos(MensajeSafari,"",new string[0][],"",true);}
+    internal void MomentoPvP(){Datos(MensajePvP,"",new string[0][],"",true);}
     internal void Anclar(Rectangle juego,params Rectangle[] evitar){
         marco=juego;zonasProtegidas=evitar;
         if(juego.Width<180||juego.Height<90){Hide();return;}
@@ -288,19 +364,20 @@ internal sealed class PanelJuego : Form {
             if(zona.Right>x&&zona.Left<x+w&&zona.Top>=y+90)fondo=Math.Min(fondo,zona.Top);
         }
         altoDisponible=fondo-y;
-        int visiblesRiesgo=captura&&!compacto&&!tipoAbierto.HasValue&&filas.Length>0&&riesgosCaptura.Length>0
+        int visiblesRiesgo=captura&&!compacto&&filas.Length>0&&riesgosCaptura.Length>0
             ?Math.Max(0,Math.Min(riesgosCaptura.Length,(altoDisponible-102-AltoFila-46)/17)):0;
         altoRiesgos=visiblesRiesgo>0?46+visiblesRiesgo*17:0;
         filasPagina=Math.Max(1,Math.Min(9,(altoDisponible-102-altoRiesgos)/AltoFila));
         indice=Math.Min(indice,Limite);
         indiceAparicion=Math.Min(indiceAparicion,MaxHistorial);
         indiceMovimiento=Math.Min(indiceMovimiento,MaxMovimientos);
-        int h=(EstadoCompacto?45:compacto?34:102+altoRiesgos+Math.Max(1,Math.Min(filasPagina,filas.Length))*AltoFila);
-        if(tipoAbierto.HasValue){
+        int h=(EstadoCompacto?55:compacto?52:102+altoRiesgos+Math.Max(1,Math.Min(filasPagina,filas.Length))*AltoFila);
+        if(!captura&&tipoAbierto.HasValue){
             int contenido=detalleEvento==null?AltoAgenda+Math.Max(1,Math.Min(CupoEventos,EventosVisibles.Length))*AltoEvento:
                 AltoDetalle+Math.Max(1,Math.Min(CupoMovimientos,Repertorio(detalleEvento).Length))*AltoMovimiento;
-            h=37+contenido+8;
+            h=37+contenido+26;
         }
+        if(!captura&&modoEvs)h=AltoPanelEv();
         var caja=new Rectangle(x,y,w,Math.Min(altoDisponible,h));
         if(!arrastrando&&Bounds!=caja)Bounds=caja;
         if(!Visible)Show();
@@ -311,7 +388,7 @@ internal sealed class PanelJuego : Form {
     }
     protected override void OnSizeChanged(EventArgs e){base.OnSizeChanged(e);if(Width<12||Height<12)return;using(var path=Bordes(Width,Height,12)){var old=Region;Region=new Region(path);if(old!=null)old.Dispose();}}
     internal static void Texto(Graphics g,string texto,Font f,Color c,Rectangle r,bool right=false){
-        TextRenderer.DrawText(g,texto,f,r,c,TextFormatFlags.NoPadding|TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter|(right?TextFormatFlags.Right:TextFormatFlags.Left));
+        TextRenderer.DrawText(g,Idioma.T(texto),f,r,c,TextFormatFlags.NoPadding|TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter|(right?TextFormatFlags.Right:TextFormatFlags.Left));
     }
     internal static void Bola(Graphics g,int x,int y,int size,Color color){
         var r=new Rectangle(x,y,size,size);
@@ -340,6 +417,7 @@ internal sealed class PanelJuego : Form {
     bool SobreAviso(Point pos,bool alfa){return BotonAviso(alfa).Contains(pos);}
     void AbrirAviso(bool alfa){AbrirClase(alfa?ClaseAviso.Alfa:ClaseAviso.Swarm);}
     void AbrirClase(ClaseAviso clase){
+        modoEvs=false;compacto=false;
         tipoAbierto=tipoAbierto==clase?(ClaseAviso?)null:clase;
         detalleEvento=null;
         indiceAparicion=0;
@@ -426,13 +504,13 @@ internal sealed class PanelJuego : Form {
             var clase=alfa?ClaseAviso.Alfa:ClaseAviso.Swarm;
             int n=apariciones.Count(a=>a.Aviso.Clase==clase&&EstaVigente(a));
             var boton=BotonAviso(alfa);
-            using(var fondo=new SolidBrush(Color.FromArgb(tipoAbierto==clase?62:22,acento)))g.FillRectangle(fondo,boton);
+            using(var fondo=new SolidBrush(Color.FromArgb(!captura&&tipoAbierto==clase?62:22,acento)))g.FillRectangle(fondo,boton);
             string etiqueta=alfa?"Alfas":"Swarms";
             bool punto=n>0&&Width>=250;
             if(punto)Punto(g,Color.PaleGreen,boton.Right-9,boton.Top+9,5);
             Texto(g,etiqueta,marca,punto?Color.PaleGreen:acento,new Rectangle(boton.X+4,boton.Y,boton.Width-(punto?12:8),boton.Height));
         }
-        if(!tipoAbierto.HasValue)return;
+        if(captura||!tipoAbierto.HasValue)return;
         if(detalleEvento!=null){
             Texto(g,"‹  Volver",marca,acento,VolverMovimientos);
             DibujarEvento(g,detalleEvento,61,AltoEvento,acento,texto,"",true);
@@ -476,7 +554,7 @@ internal sealed class PanelJuego : Form {
         Anclar(new Rectangle(0,0,1000,720));
         bool ok=SobreAviso(BotonAviso(false).Location,false)&&SobreAviso(BotonAviso(true).Location,true)
             &&BotonRutas.Right<BotonAviso(false).Left
-            &&BotonAviso(false).Right<BotonAviso(true).Left&&BotonAviso(true).Right<ControlTemas.Left;
+            &&BotonAviso(false).Right<BotonAviso(true).Left&&BotonAviso(true).Right<BotonEvs.Left&&BotonEvs.Right<ControlTemas.Left;
         AbrirAviso(false);
         ok=ok&&EventosVisibles.Any(a=>a.Aviso.Region=="Teselia")&&EventosVisibles.Any(a=>a.Aviso.Region=="Kanto")
             &&EventosVisibles.Any(EstaVigente)&&EventosVisibles.Any(a=>!EstaVigente(a));
@@ -505,19 +583,81 @@ internal sealed class PanelJuego : Form {
         return ok;
     }
     internal bool ProbarSinApariciones(){return apariciones.Length==0;}
+    internal bool ProbarFilasPlateado(bool hordas){
+        if(encabezado!="Monte Plateado (Exterior)"||filas.Length==0||filas.Any(f=>f[1].EndsWith(" · -")||f[1].EndsWith(" · —")))return false;
+        if(hordas)return filas.Any(f=>f[0]=="Poliwhirl"&&f[1]=="Surf ×5 · 5%")&&filas.Any(f=>f[0]=="Rapidash"&&f[1]=="Hierba ×5 · 3%");
+        return filas.Any(f=>f[0]=="Sneasel"&&f[1]=="Hierba · 25%")&&
+            filas.Any(f=>f[0]=="Poliwhirl"&&f[1]=="Surf · 95%")&&
+            filas.Any(f=>f[0]=="Magikarp"&&f[1]=="Caña vieja · 85%")&&
+            filas.Any(f=>f[0]=="Poliwag"&&f[1]=="Caña buena · 35%");
+    }
+    internal bool ProbarPestanasFijas(){
+        var juego=new Rectangle(0,0,1000,920);
+        var ahora=DateTime.UtcNow;
+        var tabla=new[]{new[]{"Poké Ball","42%"}};
+        Anclar(juego);
+        ContextoEvs("Johto",7,"Invierno");
+        DatosZona("Johto|28","Ruta 28","Johto",new string[0][],"",ahora);
+        AbrirEvs();
+        if(!evPorProbabilidad)return false;
+        ElegirEspecieEv("Poliwhirl");
+        if(listaEvs.Length<2)return false;
+        indiceEvs=1;
+        var primera=listaEvs[indiceEvs];
+        for(int i=0;i<2;i++){
+            Datos("Horda ×5","Rivales en pie",new string[0][],"",true);
+            Datos("Poliwhirl","100% PS",tabla,"",true);
+            Anclar(juego);
+            if(!captura||!modoEvs||VistaElegidaVisible||filas.Length!=1||encabezado!="Poliwhirl"||especieEvs!="Poliwhirl"||!evPorProbabilidad||indiceEvs!=1||primera!=listaEvs[indiceEvs])return false;
+            RestaurarVistaExploracion();
+            if(captura||!VistaElegidaVisible||especieEvs!="Poliwhirl"||indiceEvs!=1)return false;
+            ContextoEvs("Johto",7,"Invierno");
+            DatosZona("Johto|28","Ruta 28","Johto",new string[0][],"",ahora.AddSeconds(i+1));
+            if(captura||!VistaElegida||especieEvs!="Poliwhirl"||indiceEvs!=1)return false;
+        }
+        Anclar(juego);MomentoSafari();
+        if(!modoEvs||!EstadoCompacto||VistaElegidaVisible||especieEvs!="Poliwhirl")return false;
+        ContextoEvs("",-1,null);
+        Reiniciando();
+        if(!captura||VistaElegidaVisible||!modoEvs||regionEvs!="Johto"||especieEvs!="Poliwhirl"||indiceEvs!=1)return false;
+        RestaurarVistaExploracion();
+        ContextoEvs("Teselia",7,"Invierno");
+        if(!modoEvs||especieEvs!="Poliwhirl"||opcionesEvs.Any(x=>x.Horda.Pokemon!="Poliwhirl"))return false;
+        var aviso=new AvisoAparicion("Venusaur","Ruta 28","Johto","",false,new[]{"Derribo"});
+        var manada=new AparicionActiva(aviso,ahora.AddMinutes(10),ahora);
+        MostrarApariciones(new[]{manada},ahora);
+        AbrirAviso(false);VerMovimientos(manada);
+        MomentoPvP();Anclar(juego);
+        if(tipoAbierto!=ClaseAviso.Swarm||detalleEvento!=manada||!EstadoCompacto||VistaElegidaVisible)return false;
+        DatosZona("Johto|28","Ruta 28","Johto",new string[0][],"",ahora.AddSeconds(3));
+        if(tipoAbierto!=ClaseAviso.Swarm||detalleEvento!=manada)return false;
+        AbrirAviso(true);
+        Datos("Poliwhirl","100% PS",tabla,"",true);Anclar(juego);
+        if(tipoAbierto!=ClaseAviso.Alfa||modoEvs||!captura||VistaElegidaVisible)return false;
+        RestaurarVistaExploracion();
+        if(tipoAbierto!=ClaseAviso.Alfa||!VistaElegidaVisible)return false;
+        DatosZona("Johto|28","Ruta 28","Johto",new string[0][],"",ahora.AddSeconds(4));
+        var volver=BotonRutas;
+        OnMouseUp(new MouseEventArgs(MouseButtons.Left,1,volver.Left+4,volver.Top+4,0));
+        bool ok=!VistaElegida&&!captura&&encabezado=="Ruta 28";
+        Hide();
+        return ok;
+    }
     protected override void OnPaint(PaintEventArgs e){
         var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;
         Color muted=Tinta(tema), fg=Color.WhiteSmoke;
-        if(EstadoCompacto&&!tipoAbierto.HasValue){
-            Texto(g,encabezado,letra,fg,new Rectangle(14,0,Width-50,AltoContenido));
+        if(EstadoCompacto){
+            Texto(g,encabezado,letra,fg,new Rectangle(14,0,Width-50,AltoContenido-19));
             Texto(g,"↻",engranaje,fg,ControlReiniciar);
-            return;
+            DibujarFirma(g,muted);return;
         }
         DibujarApariciones(g,muted,fg);
-        if(tipoAbierto.HasValue){
+        using(var tinta=new SolidBrush(Color.FromArgb(!captura&&modoEvs?72:24,muted)))g.FillRectangle(tinta,BotonEvs);
+        Texto(g,"EVs",marca,!captura&&modoEvs?fg:muted,new Rectangle(BotonEvs.X+5,5,28,24));
+        if(VistaElegidaVisible){
             var volver=BotonRutas;
             using(var tinta=new SolidBrush(Color.FromArgb(36,muted)))g.FillRectangle(tinta,volver);
-            Texto(g,captura?"‹ Captura":"‹ Rutas",marca,muted,new Rectangle(volver.X+3,volver.Y,Math.Max(1,volver.Width-5),volver.Height));
+            Texto(g,"‹ Rutas",marca,muted,new Rectangle(volver.X+3,volver.Y,Math.Max(1,volver.Width-5),volver.Height));
         }else{
             Bola(g,12,11,13,Color.IndianRed);
             Texto(g,captura?"CAPTURA":BotonAviso(false).Left<105?"ZONA":"ENCUENTROS",marca,muted,new Rectangle(28,5,Math.Max(0,BotonAviso(false).Left-30),25));
@@ -525,7 +665,8 @@ internal sealed class PanelJuego : Form {
         Texto(g,"↻",engranaje,fg,ControlReiniciar);
         Texto(g,"⚙",engranaje,fg,ControlTemas);
         Texto(g,compacto?"⌄":"^",letra,fg,new Rectangle(Width-27,4,23,25));
-        if(compacto||tipoAbierto.HasValue)return;
+        if(!captura&&modoEvs){DibujarEvs(g,muted,fg);DibujarFirma(g,muted);return;}
+        if(compacto||!captura&&tipoAbierto.HasValue){DibujarFirma(g,muted);return;}
         if(captura)DibujarSprite(g,iconos.Buscar(encabezado),new Rectangle(9,32,36,29));
         var cajaTitulo=CajaTitulo();
         var fuenteTitulo=TextRenderer.MeasureText(g,encabezado,titulo,Size.Empty,TextFormatFlags.NoPadding).Width<=cajaTitulo.Width
@@ -544,13 +685,15 @@ internal sealed class PanelJuego : Form {
                 using(var b=new SolidBrush(Color.FromArgb(146,197,101)))g.FillEllipse(b,control.X+11,control.Y+4,8,5);
             }
         }
-        Texto(g,detalle,marca,muted,new Rectangle(12,61,Width-24,18));
+        Texto(g,!captura&&rotuloCubierto&&tituloZonaGuardado!=null?UltimaZonaTapada:detalle,
+            marca,muted,new Rectangle(12,61,Width-24,18));
         int y=81;
         foreach(var row in filas.Skip(indice).Take(filasPagina)){
             using(var b=new SolidBrush(Color.FromArgb(21,Color.White)))g.FillRectangle(b,10,y,Width-31,36);
             var sprite=captura?iconosBalls.Buscar(row[0]):iconos.Buscar(row[0]);
             if(sprite==null&&!captura)Bola(g,16,y+10,18,row[1].Contains("Surf")?Color.SteelBlue:row[1].Contains("Hierba")?Color.MediumSeaGreen:Color.IndianRed);
-            DibujarSprite(g,sprite,new Rectangle(10,y+1,34,34));
+            if(captura)DibujarSprite(g,sprite,new Rectangle(10,y+1,34,34));
+            else DibujarPokemonRuta(g,row[0],new Rectangle(11,y+2,34,31));
             int inicio=sprite==null&&captura?18:47;
             Texto(g,row[0],letra,fg,new Rectangle(inicio,y,Width/2-inicio+12,36));
             var cajaMetodo=new Rectangle(Width/2+1,y,Width/2-26,36);
@@ -563,10 +706,9 @@ internal sealed class PanelJuego : Form {
             if(row[1]=="Señuelo")DibujarSprite(g,iconosBalls.Buscar("Señuelo Experto"),new Rectangle(Width-104,y+6,24,24));
             y+=AltoFila;
         }
-        if(filas.Length==0)Texto(g,vacio,letra,fg,new Rectangle(12,y,Width-24,26));
+        if(filas.Length==0)Texto(g,!captura&&rotuloCubierto?AvisoRotuloTapado:vacio,letra,fg,new Rectangle(12,y,Width-24,26));
         if(altoRiesgos>0)DibujarRiesgosCaptura(g);
-        Bola(g,12,AltoContenido-18,12,Color.IndianRed);
-        Texto(g,"Cafecito Chill",marca,muted,new Rectangle(30,AltoContenido-23,120,20));
+        DibujarFirma(g,muted);
         if(Limite>0){
             var pista=Pista;
             using(var b=new SolidBrush(Color.FromArgb(28,Color.White)))g.FillRectangle(b,pista);
@@ -574,6 +716,11 @@ internal sealed class PanelJuego : Form {
             int yScroll=pista.Top+(pista.Height-h)*indice/Limite;
             using(var b=new SolidBrush(muted))g.FillRectangle(b,pista.X,yScroll,pista.Width,h);
         }
+    }
+    void DibujarFirma(Graphics g,Color muted){
+        using(var tinta=new SolidBrush(BackColor))g.FillRectangle(tinta,5,Height-21,138,20);
+        Bola(g,12,AltoContenido-17,11,Color.IndianRed);
+        Texto(g,"Cafecito Chill",marca,muted,new Rectangle(29,AltoContenido-22,110,20));
     }
     void DibujarRiesgosCaptura(Graphics g){
         var caja=new Rectangle(10,AltoContenido-23-altoRiesgos,Width-31,altoRiesgos-3);
@@ -620,26 +767,28 @@ internal sealed class PanelJuego : Form {
     }
     protected override void OnMouseDown(MouseEventArgs e){
         base.OnMouseDown(e);
-        if(tipoAbierto.HasValue&&MaxDesplazamiento>0&&e.Button==MouseButtons.Left&&PistaHistorial.Contains(e.Location)){
+        if(!captura&&tipoAbierto.HasValue&&MaxDesplazamiento>0&&e.Button==MouseButtons.Left&&PistaHistorial.Contains(e.Location)){
             arrastraHistorial=true;Capture=true;
             MoverHistorial((e.Y-PistaHistorial.Top)*MaxDesplazamiento/PistaHistorial.Height-IndiceDesplazamiento);
             return;
         }
-        if(!tipoAbierto.HasValue&&!compacto&&Limite>0&&e.Button==MouseButtons.Left&&e.X>=Width-22&&e.Y>=Pista.Top&&e.Y<=Pista.Bottom){
+        if(!VistaElegidaVisible&&!compacto&&Limite>0&&e.Button==MouseButtons.Left&&e.X>=Width-22&&e.Y>=Pista.Top&&e.Y<=Pista.Bottom){
             arrastraBarra=true;Capture=true;MoverBarra(e.Y);return;
         }
-        if(e.Button==MouseButtons.Left&&e.Y<=32&&e.X<BotonAviso(false).Left&&!(tipoAbierto.HasValue&&BotonRutas.Contains(e.Location))){origen=Cursor.Position;inicio=Location;arrastrando=true;Capture=true;}
+        if(e.Button==MouseButtons.Left&&e.Y<=32&&e.X<BotonAviso(false).Left&&!(VistaElegidaVisible&&BotonRutas.Contains(e.Location))){origen=Cursor.Position;inicio=Location;arrastrando=true;Capture=true;}
     }
     protected override void OnMouseMove(MouseEventArgs e){
         if(arrastraHistorial){MoverHistorial((e.Y-PistaHistorial.Top)*MaxDesplazamiento/PistaHistorial.Height-IndiceDesplazamiento);return;}
         if(arrastraBarra){MoverBarra(e.Y);return;}
         if(!arrastrando){
-            bool enZona=!tipoAbierto.HasValue&&!captura&&!compacto;
+            bool enZona=!modoEvs&&!tipoAbierto.HasValue&&!captura&&!compacto;
             bool sobreHordas=enZona&&ControlHordas.Contains(e.Location);
             bool sobreSenuelo=enZona&&ControlSenuelo.Contains(e.Location);
             bool sobreTemas=!EstadoCompacto&&ControlTemas.Contains(e.Location);
+            bool sobreRegionEv=!captura&&modoEvs&&regionEvs.Length==0&&
+                Enumerable.Range(0,RegionesEv.Length).Any(i=>BotonRegionEv(i).Contains(e.Location));
             bool sobreReiniciar=ControlReiniciar.Contains(e.Location);
-            Cursor=sobreReiniciar||sobreTemas||sobreHordas||sobreSenuelo||tipoAbierto.HasValue&&BotonRutas.Contains(e.Location)||EventoEnBoton(e.Location)!=null||detalleEvento!=null&&VolverMovimientos.Contains(e.Location)||SobreAviso(e.Location,false)||SobreAviso(e.Location,true)?Cursors.Hand:Cursors.Default;
+            Cursor=sobreReiniciar||sobreTemas||sobreRegionEv||!captura&&(BotonEvs.Contains(e.Location)||modoEvs&&(BotonRutas.Contains(e.Location)||especieEvs==null&&(BotonOrdenEv(false).Contains(e.Location)||BotonOrdenEv(true).Contains(e.Location)||FilaEvEnPunto(e.Location)>=0)||especieEvs!=null&&BotonVolverEspecies.Contains(e.Location)||BotonPaginaEv(true).Contains(e.Location)||BotonPaginaEv(false).Contains(e.Location)||Enumerable.Range(0,6).Any(i=>CeldaEv(i).Contains(e.Location)))||sobreHordas||sobreSenuelo||tipoAbierto.HasValue&&BotonRutas.Contains(e.Location)||EventoEnBoton(e.Location)!=null||detalleEvento!=null&&VolverMovimientos.Contains(e.Location)||SobreAviso(e.Location,false)||SobreAviso(e.Location,true))?Cursors.Hand:Cursors.Default;
         }
         if(!arrastrando)return;Point pos=Cursor.Position;int dx=pos.X-origen.X,dy=pos.Y-origen.Y;
         if(Math.Abs(dx)+Math.Abs(dy)<4)return;
@@ -665,8 +814,27 @@ internal sealed class PanelJuego : Form {
             MenuTemas.Show(this,new Point(ControlTemas.Left,ControlTemas.Bottom));
             return;
         }
+        if(captura){if(e.Y<33&&e.X>=Width-30){compacto=!compacto;Anclar(marco,zonasProtegidas);Invalidate();}return;}
         if(SobreAviso(e.Location,false)){AbrirAviso(false);return;}
         if(SobreAviso(e.Location,true)){AbrirAviso(true);return;}
+        if(BotonEvs.Contains(e.Location)){AbrirEvs();return;}
+        if(modoEvs){
+            if(BotonRutas.Contains(e.Location)||(e.Y<33&&e.X>=Width-30)){AbrirEvs();return;}
+            if(regionEvs.Length==0)
+                for(int i=0;i<RegionesEv.Length;i++)
+                    if(BotonRegionEv(i).Contains(e.Location)){ElegirRegionEv(i);return;}
+            if(especieEvs!=null&&BotonVolverEspecies.Contains(e.Location)){ElegirEspecieEv(null);return;}
+            if(especieEvs==null&&regionEvs.Length>0){
+                if(BotonOrdenEv(false).Contains(e.Location)){OrdenEvs(false);return;}
+                if(BotonOrdenEv(true).Contains(e.Location)){OrdenEvs(true);return;}
+            }
+            if(BotonPaginaEv(false).Contains(e.Location)){MoverEvs(-CupoEvs);return;}
+            if(BotonPaginaEv(true).Contains(e.Location)){MoverEvs(CupoEvs);return;}
+            for(int i=0;i<6;i++)if(CeldaEv(i).Contains(e.Location)){estadisticaEv=i;especieEvs=null;ActualizarEvs();return;}
+            int fila=FilaEvEnPunto(e.Location);
+            if(especieEvs==null&&fila>=0)ElegirEspecieEv(opcionesEvs[fila].Horda.Pokemon);
+            return;
+        }
         if(tipoAbierto.HasValue){
             if(BotonRutas.Contains(e.Location)||e.Y<33&&e.X>=Width-30){AbrirClase(tipoAbierto.Value);return;}
             if(detalleEvento!=null&&VolverMovimientos.Contains(e.Location)){VerMovimientos(null);return;}
@@ -697,5 +865,5 @@ internal sealed class PanelJuego : Form {
             compacto=!compacto;Anclar(marco,zonasProtegidas);Invalidate();
         }
     }
-    protected override void Dispose(bool disposing){if(disposing){iconos.Dispose();iconosBalls.Dispose();titulo.Dispose();letra.Dispose();marca.Dispose();engranaje.Dispose();tituloCorto.Dispose();nombreEvento.Dispose();}base.Dispose(disposing);}
+    protected override void Dispose(bool disposing){if(disposing){relojSprites.Stop();relojSprites.Dispose();iconos.Dispose();iconosBalls.Dispose();titulo.Dispose();letra.Dispose();marca.Dispose();engranaje.Dispose();tituloCorto.Dispose();nombreEvento.Dispose();}base.Dispose(disposing);}
 }

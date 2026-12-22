@@ -20,6 +20,7 @@ internal sealed class LecturaZona {
     internal void Reiniciar(){
         Ciudad=null;Numero=null;Hora=-1;Estacion=null;region=null;candidata=null;
     }
+    internal void Pausar(){candidata=null;}
     internal bool TieneZona { get { return Ciudad!=null||Numero!=null; } }
     internal bool Pendiente(DateTime ahora){return TieneZona&&ahora-vista>=TimeSpan.FromSeconds(4);}
     internal void MantenerEnCombate(DateTime ahora){if(TieneZona&&!Pendiente(ahora))vista=ahora;}
@@ -117,6 +118,9 @@ internal sealed partial class Dex {
         }
         var tipo=TipoZona.Match(primera);
         string rotulo=tipo.Success?primera.Substring(0,tipo.Index):primera;
+        string exteriorPlateado=NormalizarZona(rotulo);
+        if(Regex.IsMatch(exteriorPlateado,@"^(?:monte platead[o0]|mt silver)\s+(?:(?:zona|area)\s+(?:extern[ao]|exterior)|outside|exterior|outer area)(?:\s+(?:ch|canal|channel)\s*\d+)?$"))
+            return "Monte Plateado (Exterior)";
         var sufijoExplicito=Regex.Match(rotulo,@"\s+((?:ss|[b8s])?\s*(?:[1-9][0-9]?|[il])\s*[fp](?:\s+(?:norte|sur|este|oeste|north|south|east|west))?)\s*$",RegexOptions.IgnoreCase);
         if(rotulo.IndexOf('(')<0&&sufijoExplicito.Success)
             rotulo=rotulo.Substring(0,sufijoExplicito.Index)+" ("+sufijoExplicito.Groups[1].Value+")";
@@ -271,10 +275,17 @@ internal sealed partial class Dex {
         if(metodo.Contains("×5"))return 5;
         return metodo.Contains("×3")?3:0;
     }
+    static bool PorcentajeDisponible(string valor){
+        if(string.IsNullOrWhiteSpace(valor))return false;
+        switch(valor.Trim()){
+            case "-":case "—":case "–":case "0%":case "0":return false;
+            default:return true;
+        }
+    }
     static string[][] Filtrar(string[][] filas,string metodo,int hora,string estacion){
         return filas.Where(f=>CoincideMetodo(f,metodo)
             && (estacion==null||f[8]=="Todo el año"||f[8].Split(',').Any(x=>x.Trim()==estacion))
-            && (hora<0||(metodo=="Señuelo"?f[hora]=="Señuelo":f[hora]!="—")))
+            && (hora<0||(metodo=="Señuelo"?f[hora]=="Señuelo":PorcentajeDisponible(f[hora]))))
             .OrderByDescending(f=>metodo=="Hordas"?TamanoHorda(f[3]):0)
             .Select(f=>new[]{f[2], f[3], metodo=="Señuelo"?"Señuelo":hora<0?"":f[hora]})
             .GroupBy(f=>new{Nombre=f[0],Metodo=f[1],Señuelo=f[2]=="Señuelo"})
@@ -328,6 +339,7 @@ internal sealed partial class Dex {
         return anterior;
     }
     void PintarZona(string nombre,string numero,int hora,string estacion,string mensajePesca,bool pendiente){
+        panel.ContextoEvs(region.Text,hora,estacion);
         string zona=numero??nombre;
         if(zona==null){
             panel.DatosZona(null,"Encuentros","",new string[0][],"Actualizando ubicación.",DateTime.UtcNow);

@@ -68,9 +68,9 @@ internal sealed partial class Dex {
         return ultimo;
     }
     string RivalVisible(string texto,bool tolerarRuido=false){
-        var m=Regex.Match(texto,@"^\s*(.+?)\s*(?:N\s*v|Niv|L\s*v|Nivel)[\s\p{P}\p{S}\p{C}]{0,9}\d{1,3}\b",RegexOptions.IgnoreCase);
+        var m=Regex.Match(UnirNivelOcr(texto),@"^\s*(.+?)\s*(?:N\s*v|Nivel|Niv|L\s*v)[\s\p{P}\p{S}\p{C}]{0,9}\d{1,3}\b",RegexOptions.IgnoreCase|RegexOptions.Multiline);
         if(!m.Success)return null;
-        string nombre=m.Groups[1].Value.Trim();
+        string nombre=QuitarMarcadoresRival(m.Groups[1].Value);
         string rival;
         if(nombresCombate.TryGetValue(Normalizar(nombre),out rival))return rival;
         if(MarcaAlfa(nombre)&&nombresCombate.TryGetValue(SinMarcaAlfa(nombre),out rival))return rival;
@@ -98,16 +98,39 @@ internal sealed partial class Dex {
         while(i<corta.Length&&larga[i]==corta[i])i++;
         return larga.Remove(i,1)==corta;
     }
+    static string QuitarMarcadoresRival(string texto){
+        return Regex.Replace(texto,@"[\u2640\u2642\u2605\u2606]+"," ").Trim(' ', '\t', '[', ']', '(', ')', ':', '-', '!', '¡');
+    }
+    const string NombreEnAviso=@"(?<especie>[\p{L}\u2640\u2642\u2605\u2606 .''-]{1,48}?)";
+    static readonly Regex InicioSalvajeEs=new Regex(
+        @"^\s*[¡!i|]?\s*(?<intro>(?:(?:ha\s+)?apareci(?:do|[oó])|aparece)\s+)?"
+        +@"(?<articulo>(?:[il]{0,2}(?:una|un|n)|iljn)\s+)?"+NombreEnAviso
+        +@"\s+salva[jil]e(?:\s+(?:ha\s+)?apareci(?:do|o))?[.!¡\s]*$");
+    static readonly Regex InicioSalvajeEn=new Regex(
+        @"^\s*(?<intro>a\s+wild\s+)"+NombreEnAviso+@"\s+appeared[.!\s]*$");
+    static readonly Regex InicioSalvajePt=new Regex(
+        @"^\s*(?<intro>(?:apareceu\s+)?(?:um|uma)\s+)"+NombreEnAviso
+        +@"\s+selvagem(?:\s+apareceu)?[.!\s]*$");
+    static Match LeerInicioSalvaje(string linea){
+        string limpio=Regex.Replace(Normalizar(linea),@"^\s*\[(?:combate|battle|batalha)\]\s*","");
+        var m=InicioSalvajeEs.Match(limpio);
+        if(!m.Success)m=InicioSalvajeEn.Match(limpio);
+        if(!m.Success)m=InicioSalvajePt.Match(limpio);
+        return m;
+    }
     string RivalDelAviso(string texto){
-        var aviso=Regex.Match(Normalizar(texto),@"^\s*[¡!]?(?:(?:[il]{0,2}(?:una|un|n)|iljn)\s+)?([\p{L} .’'♂♀-]+?)\s+salva[jil]e\s*[!¡]?",RegexOptions.Multiline);
-        if(!aviso.Success)
-            aviso=Regex.Match(Normalizar(texto),@"\ba wild ([\p{L} .’'♂♀-]+?) appeared\b");
-        string especie;
-        return aviso.Success&&nombresCombate.TryGetValue(SinMarcaAlfa(aviso.Groups[1].Value),out especie)?especie:null;
+        foreach(var linea in texto.Split('\n')){
+            var aviso=LeerInicioSalvaje(linea);
+            string especie;
+            if(aviso.Success&&nombresCombate.TryGetValue(SinMarcaAlfa(QuitarMarcadoresRival(aviso.Groups["especie"].Value)),out especie))
+                return especie;
+        }
+        return null;
     }
     static readonly Regex FinCombate=new Regex(@"\b(?:escapas sin problemas|got away safely|has atrapado a|you caught)\b|\bya esta\b.{0,55}\batrapad[oa]\b");
     static bool EsInicioSalvaje(string linea){
-        return Regex.IsMatch(linea,@"\b(?:[i!]?(?:un|una)|iljn)\s+[\p{L} .’'♂♀-]+?\s+salva[jil]e[\s\W]*$|\ba wild .+ appeared\b");
+        var inicio=LeerInicioSalvaje(linea);
+        return inicio.Success&&(inicio.Groups["intro"].Success||inicio.Groups["articulo"].Success);
     }
     string RivalDelChat(string texto){
         string rival=null;
@@ -147,13 +170,23 @@ internal sealed partial class Dex {
     }
     string chatVerificado="";
     bool psEnPausa;
+    bool AlfaEnInicioDeChat(string texto,string rival){
+        bool alfa=false;
+        foreach(var linea in texto.Split('\n')){
+            if(FinCombate.IsMatch(Normalizar(linea))){alfa=false;continue;}
+            var m=LeerInicioSalvaje(linea);
+            if(m.Success)alfa=RivalDelAviso(linea)==rival&&AlfaEnTexto(m.Groups["especie"].Value,rival);
+        }
+        return alfa;
+    }
     void LimpiarCombate(){
         ReiniciarSafari();alfaEnCombate=false;
         espectadorConfirmado=false;rivalActivo=null;nivelRival=0;turnoDetectado=0;
         proximaLecturaChat=DateTime.MinValue;vigenciaCombate=DateTime.MinValue;
         salvajeConfirmado=pvpConfirmado=combateEntrenador=false;chatVerificado="";
         posibleBarraSinNombreDesde=DateTime.MinValue;
-        marcoIndividualAnterior=Rectangle.Empty;vistaIndividual=DateTime.MinValue;
+        marcoIndividualAnterior=marcoIntentoIndividual=Rectangle.Empty;
+        vistaIndividual=proximoIntentoIndividual=DateTime.MinValue;
         maximoRivales=0;censoAnterior=new Point[0];horaCensoAnterior=DateTime.MinValue;combateMultiple=capturaVisual=false;
         recontarAlVolver=false;
         estadoPorIcono=false;lecturasSinIcono=0;lecturasIconoCandidato=0;
@@ -338,11 +371,18 @@ internal sealed partial class Dex {
         using(var imagen=CapturarArea(cabecera))return EsTituloComercio(await Lectura.Texto(imagen,2,false));
     }
     Rectangle marcoIndividualAnterior;
-    DateTime vistaIndividual;
+    DateTime vistaIndividual,proximoIntentoIndividual;
+    Rectangle marcoIntentoIndividual;
     static bool EsMarcoIndividual(BarraRival rival,Rectangle juego,Rectangle banda){
         int x=banda.Left+rival.Marco.Left-juego.Left;
         int y=banda.Top+rival.Marco.Top-juego.Top;
-        return rival.TemaOscuro&&x>=juego.Width*.159&&x<=juego.Width*.204&&y>=juego.Height*.163&&y<=juego.Height*.191;
+        if(rival.TemaOscuro)
+            return x>=juego.Width*.159&&x<=juego.Width*.204&&y>=juego.Height*.163&&y<=juego.Height*.191;
+        // The light individual plate sits flush with the left edge of the
+        // battle viewport. Horde plates are narrower or occupy other slots.
+        return x>=juego.Width*.137&&x<=juego.Width*.173&&
+            y>=juego.Height*.156&&y<=juego.Height*.200&&
+            rival.Marco.Width>=juego.Width*.181&&rival.Marco.Width<=juego.Width*.216;
     }
     static Rectangle MarcoEnPantalla(BarraRival rival,Rectangle banda){
         var marco=rival.Marco;
@@ -361,11 +401,20 @@ internal sealed partial class Dex {
             int px=Math.Max(1,(int)Math.Round(juego.Height/1111.0*10));
             var rotulo=new Rectangle(juego.Left+x-px,juego.Top+y-px*4-1,
                 (int)Math.Round(rival.Marco.Width*.7),Math.Max(16,(int)Math.Round(juego.Height*.022)));
+            if(!rival.TemaOscuro){
+                int alto=Math.Max(12,(int)(juego.Height*.042));
+                rotulo=Rectangle.Intersect(juego,new Rectangle(juego.Left+x,juego.Top+y-alto,
+                    rival.Marco.Width,Math.Max(8,alto-(int)(juego.Height*.012))));
+            }
             if(!juego.Contains(rotulo)||Lectura.RotuloTapado(rotulo)||
                 panel.Visible&&panel.Bounds.IntersectsWith(rotulo))continue;
             using(var imagen=CapturarArea(rotulo)){
-                var nombre=RivalVisible(await Lectura.Texto(imagen,3),true);
-                if(nombre!=null)return nombre;
+                string texto=await Lectura.Texto(imagen,3);
+                if(RivalVisible(texto,true)!=null)return texto;
+                if(!rival.TemaOscuro){
+                    texto=await Lectura.TextoClaro(imagen,175);
+                    if(RivalVisible(texto,true)!=null)return texto;
+                }
             }
         }
         return null;
@@ -432,18 +481,35 @@ internal sealed partial class Dex {
                 MostrarCombateNoSalvaje();panel.Anclar(juego,banda,menu,chat);return true;
             }
         }
-        var candidatoIndividual=vivos.FirstOrDefault(b=>EsMarcoIndividual(b,juego,banda));
+        // A previously confirmed horde stays in the census. A left-side bar
+        // alone is not permission to replace its headcount with one.
+        var candidatosIndividuales=vivos.Where(b=>EsMarcoIndividual(b,juego,banda)&&
+            vivos.Length==1&&maximoRivales<=1&&!combateMultiple).ToArray();
+        var candidatoIndividual=candidatosIndividuales.FirstOrDefault();
         var marcoIndividual=candidatoIndividual==null?Rectangle.Empty:MarcoEnPantalla(candidatoIndividual,banda);
         var ahoraIndividual=DateTime.UtcNow;
         bool mismoIndividual=candidatoIndividual!=null&&salvajeConfirmado&&rivalActivo!=null&&
             ahoraIndividual-vistaIndividual<TimeSpan.FromSeconds(3)&&
             CoincideMarcoIndividual(marcoIndividual,marcoIndividualAnterior,juego);
-        string rivalIndividual=mismoIndividual?rivalActivo:await LeerRivalEnPosicionIndividual(vivos,juego,banda);
-        if(!SigueEnJuego(juego,version))return true;
+        string rivalIndividual=mismoIndividual?rivalActivo:null;
+        string cabeceraIndividual="";
+        if(candidatoIndividual==null){
+            marcoIntentoIndividual=Rectangle.Empty;
+            proximoIntentoIndividual=DateTime.MinValue;
+        }else if(!mismoIndividual&&!pvpConfirmado&&
+            (ahoraIndividual>=proximoIntentoIndividual||!CoincideMarcoIndividual(marcoIndividual,marcoIntentoIndividual,juego))){
+            // Keep the normal asynchronous frame cadence. If OCR missed this
+            // plate, try it again shortly without restarting or busy-waiting.
+            marcoIntentoIndividual=marcoIndividual;
+            cabeceraIndividual=await LeerRivalEnPosicionIndividual(candidatosIndividuales,juego,banda)??"";
+            rivalIndividual=RivalVisible(cabeceraIndividual,true);
+            if(!SigueEnJuego(juego,version))return true;
+            proximoIntentoIndividual=DateTime.UtcNow.AddMilliseconds(380);
+        }
         if(rivalIndividual!=null&&candidatoIndividual!=null){
             vivos=new[]{candidatoIndividual};
             maximoRivales=1;recontarAlVolver=false;tapado=false;
-            marcoIndividualAnterior=marcoIndividual;vistaIndividual=DateTime.UtcNow;
+            if(!mismoIndividual){marcoIndividualAnterior=marcoIndividual;vistaIndividual=DateTime.UtcNow;}
         }else if(candidatoIndividual!=null&&vivos.Length==1&&!combateMultiple&&!recontarAlVolver){
             marcoIndividualAnterior=marcoIndividual;vistaIndividual=DateTime.UtcNow;
         }
@@ -522,6 +588,8 @@ internal sealed partial class Dex {
             if(!SigueEnJuego(juego,version))return true;
             rivalHud=RivalVisible(cabecera,true);
         }
+        if(rivalHud==rivalIndividual&&!string.IsNullOrEmpty(cabeceraIndividual)&&
+            (RivalVisible(cabecera,true)==null||AlfaEnTexto(cabeceraIndividual,rivalIndividual)))cabecera=cabeceraIndividual;
         if(rivalHud==null&&marcoOscuro){
             var estrecha=new Rectangle(rotulo.Left+1,rotulo.Top+rotulo.Height*2/9,
                 Math.Max(12,(int)(rotulo.Width*.62)),Math.Max(8,(int)(rotulo.Height*.70)));
@@ -668,7 +736,8 @@ internal sealed partial class Dex {
         salvajeConfirmado=true;
         vigenciaCombate=DateTime.UtcNow.AddSeconds(3);
         if(encuentro==rival)capturaVisual=false;
-        alfaEnCombate=alfaEnCombate||AlfaEnTexto(cabecera,rival)||AlfaEnTexto(textoMenu,rival)||AlfaEnTexto(dialogoInicial,rival);
+        alfaEnCombate=alfaEnCombate||AlfaEnTexto(cabecera,rival)||AlfaEnTexto(textoMenu,rival)||AlfaEnTexto(dialogoInicial,rival)||
+            AlfaEnInicioDeChat(chatVerificado,rival);
         if(alfaEnCombate)Actualizar();
         pvpConfirmado=combateEntrenador=false;
         if(turnoLeido>0&&!introduccion){

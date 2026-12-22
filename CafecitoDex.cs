@@ -29,6 +29,7 @@ internal sealed partial class Dex : Form {
     readonly PanelJuego panel=new PanelJuego();
     readonly NotifyIcon bandeja=new NotifyIcon();
     ToolStripMenuItem salirDex;
+    ContextMenuStrip menuIdiomas;
     bool cerrandoDex;
     readonly ComboBox colores=Combo();
     
@@ -72,8 +73,11 @@ internal sealed partial class Dex : Form {
     }
     public Dex(){
         Text="Cafecito Chill · Ajustes de Cafecito Dex"; Font=new Font("Segoe UI",9.5f);ClientSize=new Size(555,535);MinimumSize=new Size(530,420);TopMost=true;
+        int guardadoIdioma;
+        int.TryParse(Convert.ToString(LeerPreferencia("Idioma154",0)),out guardadoIdioma);
+        Idioma.Actual=Environment.GetCommandLineArgs().Any(arg=>arg.StartsWith("--",StringComparison.Ordinal))?0:Math.Max(0,Math.Min(2,guardadoIdioma));
         var dir=AppDomain.CurrentDomain.BaseDirectory;
-        foreach(var archivo in new[]{"especies.tsv","rutas.tsv","tipos.tsv","ubicaciones.tsv","subzonas.tsv"})
+        foreach(var archivo in new[]{"especies.tsv","rutas.tsv","tipos.tsv","ubicaciones.tsv","subzonas.tsv","hordas-ev.tsv","idiomas.tsv"})
             if(!File.Exists(Path.Combine(dir,archivo)))
                 throw new FileNotFoundException("Falta "+archivo+". Extrae todos los archivos del ZIP en una misma carpeta y abre CafecitoDex.exe desde allí.");
         foreach(var c in LeerTabla(dir,"especies.tsv",2)){
@@ -217,11 +221,22 @@ internal sealed partial class Dex : Form {
             GuardarPreferencia("HordasPrimero",valor?1:0);
             panel.CambiarSenuelo();
         };
+        var idioma=Combo();
+        idioma.Items.AddRange(new[]{"Español","English","Português"});
+        idioma.SelectedIndex=Idioma.Actual;
+        idioma.SelectedIndexChanged+=(s,e)=>{
+            Idioma.Actual=idioma.SelectedIndex;
+            GuardarPreferencia("Idioma154",Idioma.Actual);
+            Idioma.Refrescar(this);
+            Idioma.RefrescarPaneles(new[]{menuIdiomas, panel.MenuTemas});
+            panel.Invalidate();
+        };
+        Fila(opciones,Nota("Idioma"),idioma);
         Fila(opciones,Nota("Tema de color"),colores);
         opciones.Controls.Add(Nota("Arrastra el encabezado para mover la tarjeta. Usa la flecha para contraerla y la rueda para recorrer la lista."));
         opciones.Controls.Add(Nota("Cafecito Chill · Diseño de Cafecito Dex"));
         opciones.Controls.Add(Nota("Fuentes: MMOBreeder (rutas y avisos), PokéMMO Tools / PokéMMO Hub (tasas base) y PikaMMO (avisos). Créditos y enlaces en README.md."));
-        var menu=new ContextMenuStrip();
+        var menu=new ContextMenuStrip();menuIdiomas=menu;
         Action colorearMenu=()=>menu.Renderer=new ToolStripProfessionalRenderer(new ColoresMenu(colores.SelectedIndex)){RoundedEdges=false};
         colorearMenu();
         colores.SelectedIndexChanged+=(s,e)=>colorearMenu();
@@ -263,12 +278,25 @@ internal sealed partial class Dex : Form {
         bandeja.DoubleClick+=(s,e)=>AbrirAjustes();
         PrepararAvisos(opciones);
         ConstruirInterfaz(opciones);
+        Idioma.Vincular(this);
+        Idioma.Menus(menu.Items);
+        Idioma.Menus(menuTemas.Items);
+        tabla.CellFormatting+=(s,e)=>{if(e.Value is string)e.Value=Idioma.T((string)e.Value);};
     }
     void ReiniciarLectura(){
         if(cerrandoDex||IsDisposed)return;
+        var area=ObtenerAreaJuego();
+        var hud=new Rectangle(area.Left,area.Top,Math.Min(440,area.Width),Math.Min(76,area.Height));
+        if(gps.Checked&&!area.IsEmpty&&Lectura.RotuloTapado(hud)){
+            // Do not discard confirmed context or the current battle because the HUD is obscured.
+            reintentarLectura=DateTime.MinValue;
+            if(!panel.EnCaptura)PausarLecturaUbicacion(area,hud,false);
+            return;
+        }
         revision++;
         LimpiarCombate();
         lecturaZona.Reiniciar();
+        panel.ContextoEvs("",-1,null);
         ultimaRutaLegible=null;
         ultimaExploracion=ultimaPesca=DateTime.MinValue;
         reintentarLectura=proximaUbicacionEnCombate=DateTime.MinValue;
@@ -343,9 +371,11 @@ internal sealed partial class Dex : Form {
             }
             return;
         }
+        panel.RestaurarVistaExploracion();
         valido=false;Actualizar();
         await LeerUbicacion(juego,version,false);
-        if(!IsDisposed&&ObtenerAreaJuego()==juego&&lecturaZona.TieneZona&&!lecturaZona.Pendiente(DateTime.UtcNow))
+        if(!IsDisposed&&ObtenerAreaJuego()==juego&&lecturaZona.TieneZona&&!lecturaZona.Pendiente(DateTime.UtcNow)
+            &&(!gps.Checked||!Lectura.RotuloTapado(new Rectangle(juego.Left,juego.Top,Math.Min(440,juego.Width),Math.Min(76,juego.Height)))))
             ultimaExploracion=DateTime.UtcNow;
     }
     static bool EsRutaCorta(string numero){return numero!=null&&numero.Length==1;}
@@ -355,17 +385,26 @@ internal sealed partial class Dex : Form {
             new[]{principal,alterna}.All(n=>n==null||n==completa||EsRutaCorta(n)&&completa.StartsWith(n,StringComparison.Ordinal));
     }
 
+    void PausarLecturaUbicacion(Rectangle juego,Rectangle hud,bool soloContexto){
+        lecturaZona.Pausar();
+        ultimaExploracion=DateTime.MinValue;
+        if(soloContexto)return;
+        panel.UbicacionCubierta();
+        panel.Anclar(juego,zonas.Values.Concat(new[]{hud}).ToArray());
+    }
     async System.Threading.Tasks.Task LeerUbicacion(Rectangle juego,int version,bool soloContexto){
         var hud=new Rectangle(juego.Left,juego.Top,Math.Min(440,juego.Width),Math.Min(76,juego.Height));
-        bool tapado=gps.Checked&&Lectura.RotuloTapado(hud);
-        string texto=tapado?"":await LeerArea(hud,juego);
+        if(gps.Checked&&Lectura.RotuloTapado(hud)){
+            PausarLecturaUbicacion(juego,hud,soloContexto);return;
+        }
+        string texto=await LeerArea(hud,juego);
         if(version!=revision||IsDisposed||ObtenerAreaJuego()!=juego)return;
         string ciudad=gps.Checked?NombreZona(texto):null;
         string lectura=gps.Checked?NumeroRuta(texto):null;
         string pistaRegion=gps.Checked?RegionExplicita(texto)??RegionDeLugar(ciudad):null;
         string alternativa=null;
         Rectangle zonaMarcada;
-        if(gps.Checked&&ciudad==null&&!tapado&&(lectura==null||pistaRegion==null)){
+        if(gps.Checked&&ciudad==null&&(lectura==null||pistaRegion==null)){
             var regionDirecta=RegionDeRuta(lectura,null);
             bool rutaClara=lectura!=null&&regionDirecta!=null&&!Regex.IsMatch(lectura,@"(.)\1")&&Regex.IsMatch(Normalizar(PrimeraLinea(texto)),@"\b(?:ch|canal|channel)\s*\d+\b");
             if(rutaClara)alternativa=lectura;
@@ -390,7 +429,7 @@ internal sealed partial class Dex : Form {
                 if(pistaRegion==null)pistaRegion=RegionDeLugar(ciudad);
             }
         }
-        if(gps.Checked&&!tapado&&lectura==null&&alternativa==null&&
+        if(gps.Checked&&lectura==null&&alternativa==null&&
             PuedeSerPisoDudoso(ciudad,lecturaZona.Ciudad,region.Text)){
             var sector=Rectangle.Intersect(hud,new Rectangle(hud.Left,hud.Top+3,Math.Min(415,hud.Width),38));
             if(sector.Width>0&&sector.Height>0&&(!panel.Visible||!panel.Bounds.IntersectsWith(sector))){
@@ -403,7 +442,7 @@ internal sealed partial class Dex : Form {
                 }
             }
         }
-        if(gps.Checked&&!tapado&&(ciudad==null||!Ubicaciones.Any(f=>f[1]==BaseZona(ciudad)))&&
+        if(gps.Checked&&(ciudad==null||!Ubicaciones.Any(f=>f[1]==BaseZona(ciudad)))&&
             (lectura==null&&alternativa==null||EsRutaCorta(lectura)||EsRutaCorta(alternativa))&&
             (!panel.Visible||!panel.Bounds.IntersectsWith(hud))){
             using(var imagen=CapturarArea(hud)){
@@ -425,6 +464,9 @@ internal sealed partial class Dex : Form {
             }
         }
         if(version!=revision||IsDisposed||ObtenerAreaJuego()!=juego)return;
+        if(gps.Checked&&Lectura.RotuloTapado(hud)){
+            PausarLecturaUbicacion(juego,hud,soloContexto);return;
+        }
         bool numeroCoincidente=lectura!=null&&lectura==alternativa;
         var ahora=DateTime.UtcNow;
         bool lecturaVencida=lecturaZona.Pendiente(ahora);
@@ -515,6 +557,37 @@ internal sealed partial class Dex : Form {
     [STAThread] public static int Main(string[] args){
         Lectura.ConfigurarMonitores();Application.EnableVisualStyles();
         try{using(var form=new Dex()){
+            if(args.Contains("--route-sprites-test"))return form.panel.PruebaSpritesRuta()?0:86;
+            if(args.Contains("--ev-manual-region-test"))return form.panel.ProbarRegionEvManual()?0:94;
+            if(args.Contains("--occlusion-test"))return form.panel.ProbarUbicacionCubierta()?0:93;
+            if(args.Contains("--tabs-test"))return form.panel.ProbarPestanasFijas()?0:87;
+            if(args.Contains("--plateado-test")){
+                const string hud="Monte Plateado (Zona Externa) CIUDAD · CH 5\nJue 01:45 · Invierno · Despejado";
+                const string exterior="Monte Plateado (Exterior)";
+                foreach(string entrada in new[]{hud,"Monte Plateado (Zona Externa","Monte Plateado Zona Externa CIUDAD CH 5","Mt. Silver (Outside) CITY CH 5","Mt. Silver (Outer Area) CITY CH 5"}){
+                    string lugar=NombreZona(entrada);
+                    if(lugar==null||!PisoCatalogado(lugar,"Johto")||ResolverSubzona("Johto",lugar)!=exterior)return 88;
+                }
+                if(RegionDelHud(hud)!="Johto"||ColumnaHora(hud)!=7||Estacion(hud)!="Invierno"||
+                    ResolverSubzona("Johto",NombreZona("Cueva del Monte Plateado (1F) SUBTERRÁNEO CH 5"))!="Cueva del Monte Plateado (1F)")return 89;
+                form.ConfirmarRegion("Johto");
+                form.panel.HordasPrimero=false;
+                form.PintarZona(NombreZona(hud),null,ColumnaHora(hud),Estacion(hud),"",false);
+                if(!form.panel.ProbarFilasPlateado(false))return 90;
+                form.panel.HordasPrimero=true;
+                form.PintarZona(NombreZona(hud),null,ColumnaHora(hud),Estacion(hud),"",false);
+                if(!form.panel.ProbarFilasPlateado(true))return 91;
+                var tabla=form.catalogoPorZona["Johto|"+exterior];
+                return Filtrar(tabla,"Hierba",6,"Invierno").Any(x=>x[0]=="Sneasel")?92:0;
+            }
+            if(args.Contains("--ev-test")){
+                if(!form.panel.PruebaEvs())return 84;
+                foreach(int modo in new[]{1,2}){
+                    Idioma.Actual=modo;Idioma.Refrescar(form);
+                    if(Idioma.T("En combate. Buena suerte.")=="En combate. Buena suerte."||Idioma.T("Velocidad")=="Velocidad")return 85;
+                }
+                Idioma.Actual=0;return 0;
+            }
             if(args.Length>0&&args[0]=="--alfa-test"){
                 if(form.RivalVisible("Alpha Lucario Lv. 64")!="Lucario"||form.RivalDelAviso("¡Un Lucario Alfa salvaje!")!="Lucario"
                     ||!AlfaEnTexto("Lucario (Alfa) Nv. 64","Lucario")||AlfaEnTexto("Ruinas Alfa","Lucario"))return 81;
